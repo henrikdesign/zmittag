@@ -65,6 +65,8 @@ HOURS = {
     ),
     # Restaurant Viadukt: Mittagessen 11:30–14:30 (Angabe auf restaurant-viadukt.ch/mittag)
     "viadukt": Hours(weekly=_week("11:30-14:30", "11:30-14:30")),
+    # Westhive Kitchen Hardturm (neben Nose): warme Küche Mo–Fr 11:30–14:00 (westhive.com)
+    "westhive": Hours(weekly=_week("11:30-14:00", "11:30-14:00")),
     # Foodtrucks vor dem Toni-Areal: werktags 11:30–13:30, nur während des Semesters.
     "foodtrucks": Hours(
         weekly=_week("11:30-13:30", "11:30-13:30"),
@@ -104,6 +106,7 @@ VENUES = [
     Venue("tonino", "Bistro Tonino", "Tonino", "🍝", "ChIJtaRUREgKkEcRB4gR75Ei5uU"),
     Venue("topolino", "Migros Topolino", "Topolino", "🧡", "ChIJ52NUNUgKkEcRTJagh3J3bLo"),
     Venue("viadukt", "Restaurant Viadukt", "Viadukt", "🌉", "ChIJ83nLYxUKkEcRZjj6fpa85JQ"),
+    Venue("westhive", "Westhive Kitchen", "Westhive", "🥗", "ChIJZ8UC5loLkEcR72jSjfJkqXg"),
     Venue("foodtrucks", "Foodtrucks Toni-Areal", "Foodtrucks", "🚚"),
 ]
 VENUE_BY_ID = {v.id: v for v in VENUES}
@@ -119,6 +122,9 @@ class Fixed:
     hint: str
     place_id: Optional[str]
     hours: Hours
+    seats: bool = True        # False = nur Take-away / keine Sitzplätze
+    changing: bool = False    # wechselnde Tageskarte, die nicht online steht
+    url: str = ""             # Website des Lokals (für Karte/Tageskarte)
 
     @property
     def route(self) -> str:
@@ -140,14 +146,17 @@ GROUPS = {
     "meze": "🥙 Mezze & Markt",
     "kantine": "🥗 Kantine & Buffet",
     "viadukt": "🧺 Markthalle im Viadukt",
+    "andere": "🍽️ Restaurants & Hotels",
 }
+XMAS = (date(2026, 12, 21), date(2027, 1, 3))
 FIXED = [
     Fixed("Bill's Burger", "burger", "Burger, Wraps", "ChIJI_buNg0LkEcRM9RyrkBUjKE",
-          Hours(_days("0-4 11:00-14:00"), closed=[(date(2026, 12, 21), date(2026, 12, 23))])),
+          Hours(_days("0-4 11:00-14:00"), closed=[XMAS]), url="https://www.billsburger.ch/"),
     Fixed("Burgermeister", "burger", "Escher Wyss", "ChIJl_roH6ILkEcRlO0VYUmaVNc", Hours(_days("0-6 11:00-22:30"))),
     Fixed("Wurst & Moritz", "burger", "Currywurst", "ChIJFWaUMkAKkEcRsn-E7jkauPE", Hours(_days("0-6 11:00-22:00"))),
     Fixed("Spoon Hardturm", "asia", "Thai", "ChIJfeIrE5wLkEcRmw2Y_GBO3Zs", Hours(_days("0-4 11:00-14:00"))),
-    Fixed("naanu", "asia", "Indisch/Nepal", "ChIJ0YuoUEgKkEcRpI39OaBrBYg", Hours(_days("0-4 10:00-14:00"))),
+    Fixed("naanu", "asia", "Indisch/Nepal", "ChIJ0YuoUEgKkEcRpI39OaBrBYg", Hours(_days("0-4 10:00-14:00"), closed=[XMAS]),
+          url="https://naanu.ch/takeout/"),
     Fixed("Banh Mi", "asia", "Vietnam, Limmatstr.", "ChIJxZuHJmsKkEcRA_DAbMyzTfc", Hours(_days("0-4 11:30-14:00"))),
     Fixed("kaisin.", "asia", "Poke Bowls", "ChIJO4AORB0LkEcRnW8vk-9TTmI", Hours(_days("0-4 11:30-20:00"))),
     Fixed("Kitchen Republic", "asia", "Fusion, Sushi", "ChIJD3RIGEAKkEcR5sp9CoR-nEo", Hours(_days("0-6 11:00-22:00"))),
@@ -159,14 +168,30 @@ FIXED = [
     Fixed("PUCI'S", "viadukt", "frische Pasta, Pizza al taglio", "ChIJcRmvGhYLkEcRhVHMN3MipVg", Hours(_days("0-5 09:00-20:00"))),
     Fixed("The Pie Shop", "viadukt", "Pies, Shepherd's Pie", "ChIJUdwPMmsKkEcRlbQlsX6VDmU", Hours(_days("0-5 09:00-20:00"))),
     Fixed("mi-tê", "viadukt", "vietnamesisch, Pho, Bowls", "ChIJkbDrVY4LkEcR97Rhe5GAK1o", Hours(_days("0-5 11:30-20:00"))),
-    Fixed("Mini Metzg", "viadukt", "Metzg, Tatar, Take-away", "ChIJu2mxYqoLkEcRxWjxqineY9g", Hours(_days("0-5 09:00-20:00"))),
+    Fixed("Mini Metzg", "viadukt", "Metzg, Tatar, Take-away", "ChIJu2mxYqoLkEcRxWjxqineY9g", Hours(_days("0-5 09:00-20:00")), seats=False),
     Fixed("The Bagel Shop", "viadukt", "Sauerteig-Bagels", "ChIJBR6j8AQLkEcRTZSS5-lcQfo", Hours(_days("0-4 10:00-15:30"))),
-    Fixed("les halles", "meze", "Moules & Frites", "ChIJ__KkZD8KkEcRtFIpA8nkRbc", Hours(_days("0-4 11:30-23:59"))),
+    # les halles: Küche mittags Mo–Fr 11:45–13:45; zu 24.–27.12.2026 und 31.12.2026–3.1.2027 (les-halles.ch)
+    Fixed("les halles", "meze", "Moules & Frites, wechselnde Karte", "ChIJ__KkZD8KkEcRtFIpA8nkRbc",
+          Hours(_days("0-4 11:45-13:45"), closed=[(date(2026, 12, 24), date(2026, 12, 27)), (date(2026, 12, 31), date(2027, 1, 3))]),
+          changing=True, url="https://www.les-halles.ch/"),
     Fixed("Lunch 5", "kantine", "3 Menüs, Salatbar", "ChIJi4RU80YKkEcRh9Gjomisv8U", Hours(_days("0-4 07:00-15:00"))),
-    Fixed("Roots Kitchen", "kantine", "vegan, Tagesmenü", "ChIJf7Wo8NQLkEcRJDAvFiJsHSo",
-          Hours(_days("0-4 11:30-14:00"), closed=[(date(2026, 12, 21), date(2026, 12, 23))])),
+    Fixed("Roots Kitchen", "kantine", "vegan, Tagesmenü & Salatbuffet", "ChIJf7Wo8NQLkEcRJDAvFiJsHSo",
+          Hours(_days("0-4 11:30-14:00"), closed=[(date(2026, 12, 21), date(2026, 12, 23))]), changing=True),
     Fixed("Kantine Bom e Belli", "kantine", "3 Tagesmenüs", "ChIJo3J7mT8KkEcR8zeO07QoZyc", Hours(_days("0-4 11:30-14:00"))),
-    Fixed("Westhive Kitchen", "kantine", "neben Nose", "ChIJZ8UC5loLkEcR72jSjfJkqXg", Hours(_days("0-4 07:30-17:00"))),
+    Fixed("Salotto", "kantine", "Lunch-Café, wechselnde Karte", "ChIJneRPrUgKkEcR9NRDJrOewEA",
+          Hours(_days("0-4 10:00-15:00")), changing=True),
+    Fixed("Quartier5", "italia", "Pizza, Grill", "ChIJcU_qIQALkEcRrwhQ8Ss_Cw0", Hours(_days("0-4 11:30-14:30"))),
+    Fixed("Himalaya Burger & Co.", "burger", "tibetische Burger, Momos", "ChIJ1di50y0LkEcRHGxa2sUQyGQ",
+          Hours(_days("0-4 10:00-20:00"))),
+    Fixed("Route twenty-six", "andere", "Steakhouse im Sheraton", "ChIJxXD7ZEgKkEcR1f3dtFZLpqo",
+          Hours(_days("0-4 11:30-14:00") | _days("5-6 12:00-14:00"))),
+    Fixed("Pizzeria Fortuna", "italia", "Pizza, Pasta", "ChIJlRgaGhILkEcRU8Z2JAqh3Gg", Hours(_days("0-4 10:00-14:00"))),
+    Fixed("The Flave Of Zurich", "andere", "im Novotel, Burger, Brasato", "ChIJZVdqdVgLkEcROpYGNHNxQXA",
+          Hours(_days("0-6 07:00-23:00"))),
+    Fixed("Nooch Steinfels", "asia", "Asian Kitchen, Sushi", "ChIJyxjjDEAKkEcRpPZ0Vwvz-as",
+          Hours(_days("0-5 11:00-23:00") | _days("6-6 12:00-22:00")), url="https://www.nooch.ch/de/zuerich-steinfels"),
+    Fixed("Atelier Five", "andere", "nur abends: Swiss Tapas, Fondue", "ChIJw1OVnDgKkEcRkGqvJqPJj3M",
+          Hours(_days("1-5 17:00-21:30"))),
 ]
 
 # Foodtruck-Plan (ZHdK-Seite, Stand Dez. 2026). Wechselt selten -> von Hand pflegen.
@@ -194,7 +219,11 @@ COORDS = {
     "anne.": (47.3889005, 8.5266568), "Markthalle": (47.3875900, 8.5260717),
     "les halles": (47.3878294, 8.5186164), "Lunch 5": (47.3920150, 8.5150050),
     "Roots Kitchen": (47.3923227, 8.5103773), "Kantine Bom e Belli": (47.3867205, 8.5206275),
-    "Westhive Kitchen": (47.3933493, 8.5121607),
+    "westhive": (47.3933493, 8.5121607),
+    "Salotto": (47.393454, 8.511219), "Quartier5": (47.3939462, 8.5130885),
+    "Himalaya Burger & Co.": (47.3922255, 8.5126895), "Route twenty-six": (47.3904831, 8.5101754),
+    "Pizzeria Fortuna": (47.3900822, 8.5178609), "The Flave Of Zurich": (47.3891345, 8.5167546),
+    "Nooch Steinfels": (47.3886254, 8.5212134), "Atelier Five": (47.3881449, 8.5142843),
     "Gyoza Yokocho": (47.3877458, 8.5266014), "PUCI'S": (47.3879200, 8.5265303),
     "The Pie Shop": (47.3877363, 8.5264440), "mi-tê": (47.3877458, 8.5262795),
     "Mini Metzg": (47.3876000, 8.5263500), "The Bagel Shop": (47.3870141, 8.5246761),
@@ -241,6 +270,8 @@ _WALK_M = {
     "Lunch 5": 486,
     "Roots Kitchen": 140,
     "Kantine Bom e Belli": 1380,
-    "Westhive Kitchen": 128,
+    "westhive": 128,
+    "Salotto": 52, "Quartier5": 229, "Himalaya Burger & Co.": 288, "Route twenty-six": 463,
+    "Pizzeria Fortuna": 844, "The Flave Of Zurich": 880, "Nooch Steinfels": 1272, "Atelier Five": 916,
 }
 WALK = {k: (max(1, round(m / WALK_M_PER_MIN)), m) for k, m in _WALK_M.items()}

@@ -71,7 +71,7 @@ def main(argv=None) -> int:
         logging.info("Seite geschrieben: %s", path)
 
     # Nur Quellen mit Datum zählen: Viadukt zeigt immer "die Woche" und könnte in Ferien veraltet sein.
-    dated = ("molki", "tonino", "topolino")
+    dated = ("molki", "tonino", "topolino", "westhive")
     if not any(vd.ok and vd.open and vd.dishes for vd in days if vd.venue_id in dated):
         logging.info("Alle Lokale geschlossen oder ohne Menü – kein Post (Ferien/Feiertag).")
         _alert_if_errors(days)

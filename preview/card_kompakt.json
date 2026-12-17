@@ -11,7 +11,7 @@
     "msteams": {
      "width": "Full"
     },
-    "fallbackText": "Zmittag – Molki: Schlossberger Käsegnocchi, Tonino: Casarecce, Topolino: Lachsfilet, Viadukt: Weissweinrisotto",
+    "fallbackText": "Zmittag – Molki: Schlossberger Käsegnocchi, Tonino: Casarecce, Topolino: Lachsfilet, Viadukt: Weissweinrisotto, Westhive: Grilliertes Lachsfilet an Weissweinsauce, Pilawreis & Fenchel",
     "body": [
      {
       "type": "ColumnSet",
@@ -73,7 +73,7 @@
       "items": [
        {
         "type": "TextBlock",
-        "text": "🎓 **Mensa Molki (ZHdK)** · 11:00–14:00 · 🚶 6 Min. · [📍 Route](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Mensa%20Molki%20%28ZHdK%29%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJv39sDBALkEcR7c4A9mf_4EA)",
+        "text": "🎓 **Mensa Molki (ZHdK)** · 11:00–14:00 · 🚶 5 Min. · [📍 Route](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Mensa%20Molki%20%28ZHdK%29%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJv39sDBALkEcR7c4A9mf_4EA)",
         "wrap": true,
         "spacing": "None"
        },
@@ -268,7 +268,7 @@
       "items": [
        {
         "type": "TextBlock",
-        "text": "🍝 **Bistro Tonino** · 09:00–15:00 · 🚶 7 Min. · [📍 Route](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Bistro%20Tonino%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJtaRUREgKkEcRB4gR75Ei5uU)",
+        "text": "🍝 **Bistro Tonino** · 09:00–15:00 · 🚶 6 Min. · [📍 Route](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Bistro%20Tonino%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJtaRUREgKkEcRB4gR75Ei5uU)",
         "wrap": true,
         "spacing": "None"
        },
@@ -525,7 +525,7 @@
       "items": [
        {
         "type": "TextBlock",
-        "text": "🧡 **Migros Topolino** · 11:00–14:00 · 🚶 15 Min. · [📍 Route](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Migros%20Topolino%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJ52NUNUgKkEcRTJagh3J3bLo)",
+        "text": "🧡 **Migros Topolino** · 11:00–14:00 · 🚶 6 Min. · [📍 Route](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Migros%20Topolino%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJ52NUNUgKkEcRTJagh3J3bLo)",
         "wrap": true,
         "spacing": "None"
        },
@@ -713,7 +713,7 @@
       "items": [
        {
         "type": "TextBlock",
-        "text": "🌉 **Restaurant Viadukt** · 11:30–14:30 · 🚶 21 Min. · [📍 Route](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Restaurant%20Viadukt%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJ83nLYxUKkEcRZjj6fpa85JQ)",
+        "text": "🌉 **Restaurant Viadukt** · 11:30–14:30 · 🚶 19 Min. · [📍 Route](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Restaurant%20Viadukt%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJ83nLYxUKkEcRZjj6fpa85JQ)",
         "wrap": true,
         "spacing": "None"
        },
@@ -940,8 +940,118 @@
       ]
      },
      {
+      "type": "Container",
+      "spacing": "Medium",
+      "separator": true,
+      "items": [
+       {
+        "type": "TextBlock",
+        "text": "🥗 **Westhive Kitchen** · 11:30–14:00 · 🚶 2 Min. · [📍 Route](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Westhive%20Kitchen%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJZ8UC5loLkEcR72jSjfJkqXg)",
+        "wrap": true,
+        "spacing": "None"
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "Small",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "48px",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "🍽️",
+            "wrap": true,
+            "horizontalAlignment": "Center"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "**Grilliertes Lachsfilet an Weissweinsauce, Pilawreis & Fenchel**",
+            "wrap": true,
+            "spacing": "None"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "20.90",
+            "wrap": true,
+            "weight": "Bolder",
+            "horizontalAlignment": "Right"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "Small",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "48px",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "🍽️",
+            "wrap": true,
+            "horizontalAlignment": "Center"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "**Avocado-Feta**",
+            "wrap": true,
+            "spacing": "None"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "14.90",
+            "wrap": true,
+            "weight": "Bolder",
+            "horizontalAlignment": "Right"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "TextBlock",
+        "text": "🥣 Suppe: Gemüsecurry · 7.00",
+        "wrap": true,
+        "size": "Small",
+        "isSubtle": true
+       }
+      ]
+     },
+     {
       "type": "TextBlock",
-      "text": "🚚 **Foodtrucks Toni-Areal** · 11:30–13:30 · 🚶 7 Min.\n\nMundo del Gusto (Burger), Topden (Momos), Wesley's Kitchen (Bao, Katsu)",
+      "text": "🚚 **Foodtrucks Toni-Areal** · 11:30–13:30 · 🚶 6 Min.\n\nMundo del Gusto (Burger), Topden (Momos), Wesley's Kitchen (Bao, Katsu)",
       "wrap": true,
       "spacing": "Medium",
       "separator": true
@@ -959,21 +1069,21 @@
        },
        {
         "type": "TextBlock",
-        "text": "**🍔 Burger & Wurst:** [Bill's Burger](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Bill%27s%20Burger%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJI_buNg0LkEcRM9RyrkBUjKE) · [Burgermeister](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Burgermeister%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJl_roH6ILkEcRlO0VYUmaVNc) · [Wurst & Moritz](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Wurst%20%26%20Moritz%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJFWaUMkAKkEcRsn-E7jkauPE)",
+        "text": "**🍔 Burger & Wurst:** [Bill's Burger](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Bill%27s%20Burger%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJI_buNg0LkEcRM9RyrkBUjKE) · [Burgermeister](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Burgermeister%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJl_roH6ILkEcRlO0VYUmaVNc) · [Wurst & Moritz](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Wurst%20%26%20Moritz%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJFWaUMkAKkEcRsn-E7jkauPE) · [Himalaya Burger & Co.](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Himalaya%20Burger%20%26%20Co.%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJ1di50y0LkEcRHGxa2sUQyGQ)",
         "wrap": true,
         "size": "Small",
         "spacing": "Small"
        },
        {
         "type": "TextBlock",
-        "text": "**🍜 Asiatisch:** [Spoon Hardturm](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Spoon%20Hardturm%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJfeIrE5wLkEcRmw2Y_GBO3Zs) · [naanu](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=naanu%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJ0YuoUEgKkEcRpI39OaBrBYg) · [Banh Mi](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Banh%20Mi%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJxZuHJmsKkEcRA_DAbMyzTfc) · [kaisin.](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=kaisin.%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJO4AORB0LkEcRnW8vk-9TTmI) · [Kitchen Republic](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Kitchen%20Republic%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJD3RIGEAKkEcR5sp9CoR-nEo)",
+        "text": "**🍜 Asiatisch:** [Spoon Hardturm](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Spoon%20Hardturm%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJfeIrE5wLkEcRmw2Y_GBO3Zs) · [naanu](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=naanu%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJ0YuoUEgKkEcRpI39OaBrBYg) · [Banh Mi](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Banh%20Mi%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJxZuHJmsKkEcRA_DAbMyzTfc) · [kaisin.](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=kaisin.%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJO4AORB0LkEcRnW8vk-9TTmI) · [Kitchen Republic](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Kitchen%20Republic%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJD3RIGEAKkEcR5sp9CoR-nEo) · [Nooch Steinfels](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Nooch%20Steinfels%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJyxjjDEAKkEcRpPZ0Vwvz-as)",
         "wrap": true,
         "size": "Small",
         "spacing": "Small"
        },
        {
         "type": "TextBlock",
-        "text": "**🍕 Italienisch:** [Antonio](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Antonio%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJzb62DEYKkEcR5rMrCOUTefE) · [Ribelli](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Ribelli%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJn1qbYEgKkEcR653mMljM7mE)",
+        "text": "**🍕 Italienisch:** [Antonio](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Antonio%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJzb62DEYKkEcR5rMrCOUTefE) · [Ribelli](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Ribelli%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJn1qbYEgKkEcR653mMljM7mE) · [Quartier5](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Quartier5%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJcU_qIQALkEcRrwhQ8Ss_Cw0) · [Pizzeria Fortuna](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Pizzeria%20Fortuna%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJlRgaGhILkEcRU8Z2JAqh3Gg)",
         "wrap": true,
         "size": "Small",
         "spacing": "Small"
@@ -987,7 +1097,7 @@
        },
        {
         "type": "TextBlock",
-        "text": "**🥗 Kantine & Buffet:** [Lunch 5](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Lunch%205%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJi4RU80YKkEcRh9Gjomisv8U) · [Roots Kitchen](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Roots%20Kitchen%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJf7Wo8NQLkEcRJDAvFiJsHSo) · [Kantine Bom e Belli](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Kantine%20Bom%20e%20Belli%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJo3J7mT8KkEcR8zeO07QoZyc) · [Westhive Kitchen](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Westhive%20Kitchen%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJZ8UC5loLkEcR72jSjfJkqXg)",
+        "text": "**🥗 Kantine & Buffet:** [Lunch 5](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Lunch%205%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJi4RU80YKkEcRh9Gjomisv8U) · [Roots Kitchen](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Roots%20Kitchen%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJf7Wo8NQLkEcRJDAvFiJsHSo) · [Kantine Bom e Belli](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Kantine%20Bom%20e%20Belli%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJo3J7mT8KkEcR8zeO07QoZyc) · [Salotto](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Salotto%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJneRPrUgKkEcR9NRDJrOewEA)",
         "wrap": true,
         "size": "Small",
         "spacing": "Small"
@@ -995,6 +1105,13 @@
        {
         "type": "TextBlock",
         "text": "**🧺 Markthalle im Viadukt:** [Markthalle](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Markthalle%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJzfXvJGsKkEcRXdxK_k7BqT4) · [Gyoza Yokocho](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Gyoza%20Yokocho%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJvS9h_SILkEcRfmSZCS6ofNU) · [PUCI'S](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=PUCI%27S%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJcRmvGhYLkEcRhVHMN3MipVg) · [The Pie Shop](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=The%20Pie%20Shop%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJUdwPMmsKkEcRlbQlsX6VDmU) · [mi-tê](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=mi-t%C3%AA%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJkbDrVY4LkEcR97Rhe5GAK1o) · [Mini Metzg](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Mini%20Metzg%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJu2mxYqoLkEcRxWjxqineY9g) · [The Bagel Shop](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=The%20Bagel%20Shop%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJBR6j8AQLkEcRTZSS5-lcQfo)",
+        "wrap": true,
+        "size": "Small",
+        "spacing": "Small"
+       },
+       {
+        "type": "TextBlock",
+        "text": "**🍽️ Restaurants & Hotels:** [Route twenty-six](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Route%20twenty-six%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJxXD7ZEgKkEcR1f3dtFZLpqo) · [The Flave Of Zurich](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=The%20Flave%20Of%20Zurich%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJZVdqdVgLkEcROpYGNHNxQXA) · [Atelier Five](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Atelier%20Five%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJw1OVnDgKkEcRkGqvJqPJj3M)",
         "wrap": true,
         "size": "Small",
         "spacing": "Small"
@@ -1031,6 +1148,11 @@
       "type": "Action.OpenUrl",
       "title": "Viadukt",
       "url": "https://www.restaurant-viadukt.ch/mittag"
+     },
+     {
+      "type": "Action.OpenUrl",
+      "title": "Westhive",
+      "url": "https://www.westhive.com/de/eat-drink/westhive-kitchen-zuerich-hardturm/"
      }
     ]
    }

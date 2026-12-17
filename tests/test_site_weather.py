@@ -26,7 +26,12 @@ def test_site_data_and_html(fake_web):
     days = collect(THU, *fake_web)
     data = site.build_data(days, THU, weather=weather.summarize(_wx([3] * 6, [0] * 6)))
     ps = {p["id"]: p for p in data["places"]}
-    assert len(ps) == 5 + 23
+    assert len(ps) == 6 + 30
+    wh = ps["westhive"]
+    assert wh["kind"] == "daily" and wh["dishes"][0]["price"].startswith("20.90") and wh["walk"] == 2
+    bills = ps["fx-bills-burger"]
+    assert len(bills["dishes"]) > 20 and bills["minPrice"] == 10.90 and bills["source"].startswith("https://www.billsburger.ch")
+    assert ps["foodtrucks"]["seats"] is False and ps["fx-mini-metzg"]["seats"] is False and ps["fx-salotto"]["changing"]
     assert ps["molki"]["minPrice"] == 14.8 and ps["molki"]["walk"] == 5 and ps["molki"]["meters"] == 436
     assert ps["fx-bills-burger"]["walk"] == 3 and ps["fx-bills-burger"]["open"]
     assert ps["topolino"]["minPrice"] == 12.5

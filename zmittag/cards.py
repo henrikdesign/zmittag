@@ -254,8 +254,8 @@ def card_schaufenster(days: list[VenueDay], weather: Optional[dict] = None) -> d
                 "type": "ColumnSet", "spacing": "Small", "columns": [
                     {"type": "Column", "width": "stretch", "items": [
                         _txt(f"**{h.name}**", size="Medium", spacing="None"),
-                        _txt(" · ".join(s for s in [h.description, h.included] if s) or " ",
-                             isSubtle=True, spacing="None"),
+                        *([_txt(" · ".join(s for s in [h.description, h.included] if s), isSubtle=True, spacing="None")]
+                          if (h.description or h.included) else []),
                         *([_txt(tags(h), size="Small", color="Good", spacing="None")] if tags(h) else []),
                     ]},
                     {"type": "Column", "width": "auto", "items": [

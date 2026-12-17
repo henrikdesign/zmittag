@@ -77,6 +77,7 @@ def fake_web(molki_day_html, molki_week_html, tonino_day_html, topolino_runs):
         "bistro-tonino/menu/day": tonino_day_html,
         "topolino/info-menueplan": TOPOLINO_PAGE_HTML,
         "restaurant-viadukt.ch/mittag": (FIX / "viadukt_mittag_kw51.html").read_text(encoding="utf-8"),
+        "westhive-kitchen-zuerich-hardturm": (FIX / "westhive_hardturm_2026-12-17.html").read_text(encoding="utf-8"),
     }
     calls = []
 

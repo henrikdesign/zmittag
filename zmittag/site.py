@@ -5,6 +5,7 @@ python -m zmittag --site public/   schreibt public/index.html (für GitHub Pages
 from __future__ import annotations
 
 import json
+import re
 import math
 from datetime import date
 from pathlib import Path
@@ -48,6 +49,31 @@ def _min_price(dishes: list[Dish]) -> Optional[float]:
     return min(p) if p else None
 
 
+MENUS_FILE = Path(__file__).parent / "data" / "menus.json"
+
+
+SIDE_RE = re.compile(r"beilage|sides|extra|hinweis|vorspeise|naan|dessert|getränk", re.I)
+
+
+def load_menus() -> dict:
+    """Feste Speisekarten (von den Websites der Lokale abgeschrieben, mit Quelle und Stand)."""
+    try:
+        return json.loads(MENUS_FILE.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+
+
+def _menu_dishes(m: dict) -> list[dict]:
+    out = []
+    for sec, items in m.get("sections", []):
+        for name, desc, price, tag in items:
+            out.append({"name": name, "line": sec, "desc": desc, "incl": "",
+                        "price": f"{price:.2f}" if price else "", "img": None,
+                        "vegan": tag == "vegan", "veg": tag in ("veg", "vegan"),
+                        "climate": False, "origin": "", "soup": False, "p": price})
+    return out
+
+
 def build_data(days: list[VenueDay], d: date,
                image: Callable[[Optional[str]], Optional[str]] = lambda u: u,
                weather: Optional[dict] = None) -> dict:
@@ -62,22 +88,29 @@ def build_data(days: list[VenueDay], d: date,
             "open": bool(vd.open and vd.ok), "hours": vd.hours,
             "status": ("" if vd.ok else "Menü konnte heute nicht gelesen werden.")
                       or ("" if vd.open else (vd.note if vd.note.startswith("Heute") else "Heute geschlossen.")),
-            "note": vd.note if vd.venue_id in ("topolino", "viadukt") else "",
+            "note": vd.note if vd.venue_id in ("topolino", "viadukt", "westhive") else "",
             "source": vd.source_url, "route": v.route if v.place_id else None,
             "dishes": [_dish(x, image) for x in vd.dishes] if vd.ok else [],
             "minPrice": _min_price(vd.dishes) if vd.ok and vd.open else None,
+            "seats": vd.venue_id != "foodtrucks",
         })
+    menus = load_menus()
     for f in FIXED:
         lat, lng = COORDS[f.name]
         h = f.hours.for_day(d)
+        m = menus.get(f.name) or {}
+        md = _menu_dishes(m)
+        # "ab"-Preis: günstigstes Hauptgericht, ohne Beilagen, Vorspeisen und Hinweise
+        prices = [x["p"] for x in md if x["p"] and not SIDE_RE.search(x["line"])]
         places.append({
             "id": "fx-" + f.name.lower().replace(" ", "-").replace("'", "").replace(".", ""),
             "name": f.name, "short": f.name, "emoji": GROUPS[f.group].split()[0],
             "kind": "fixed", "group": GROUPS[f.group].split(" ", 1)[1], "hint": f.hint,
             "lat": lat, "lng": lng, "walk": walk(f.name, lat, lng)[0], "meters": walk(f.name, lat, lng)[1],
             "open": h is not None, "hours": f"{h[0]:%H:%M}–{h[1]:%H:%M}" if h else "",
-            "status": "" if h else "Heute geschlossen.", "route": f.route, "dishes": [],
-            "minPrice": None,
+            "status": "" if h else "Heute geschlossen.", "route": f.route, "dishes": md,
+            "minPrice": min(prices) if prices else None, "seats": f.seats, "changing": f.changing,
+            "source": m.get("source") or f.url, "menuNote": m.get("note", ""), "menuAsOf": m.get("as_of", ""),
         })
     return {
         "date": d.isoformat(), "dateLabel": cards.de_date(d),

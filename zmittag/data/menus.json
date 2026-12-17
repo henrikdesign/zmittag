@@ -1,0 +1,1099 @@
+{
+ "Bill's Burger": {
+  "source": "https://www.billsburger.ch/",
+  "sections": [
+   [
+    "Specials",
+    [
+     [
+      "Grilled Caesar Salad Bowl",
+      "Pouletoberschenkelsteak, Speck, Avocado, Lattich, Croutons, Grana Padano",
+      18.9,
+      ""
+     ],
+     [
+      "Grilled Crispy Caesar Salad",
+      "Crispy Pouletoberschenkel, Avocado, Cherrytomaten, Caesar Dressing",
+      18.9,
+      ""
+     ],
+     [
+      "Grilled Tofu Caesar Salad",
+      "Geräucherter Tofu, Avocado, Cherrytomaten, Croutons",
+      18.9,
+      "veg"
+     ],
+     [
+      "Naked Beef Burger Cheese Bowl",
+      "Rindfleisch, Cheddar, Lattich, Cole Slaw",
+      17.9,
+      ""
+     ],
+     [
+      "Naked Beef Burger Bowl",
+      "Rindfleisch, Lattich, Cole Slaw",
+      16.9,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Angus Beef Burgers",
+    [
+     [
+      "Angus Beef Burger",
+      "Rindfleisch (CH), Lattich, Tomaten, Chimichurri, Relish",
+      16.9,
+      ""
+     ],
+     [
+      "Double Angus Beef Burger",
+      "",
+      25.9,
+      ""
+     ],
+     [
+      "Angus Cheeseburger",
+      "mit Cheddar",
+      17.9,
+      ""
+     ],
+     [
+      "Double Angus Cheeseburger",
+      "",
+      26.9,
+      ""
+     ],
+     [
+      "Naked Beef Burger",
+      "ohne Brot, mit Cole Slaw",
+      16.9,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Vegi-Burger",
+    [
+     [
+      "Crispy no Chicken Burger",
+      "Vegi-Patty, Tartarsauce",
+      15.9,
+      "veg"
+     ],
+     [
+      "Double Crispy no Chicken Burger",
+      "",
+      19.9,
+      "veg"
+     ],
+     [
+      "Crispy no Chicken Cheese",
+      "mit Cheddar",
+      16.9,
+      "veg"
+     ],
+     [
+      "Double Crispy no Chicken Cheese",
+      "",
+      20.9,
+      "veg"
+     ],
+     [
+      "Beyond Meat Burger",
+      "",
+      16.9,
+      "veg"
+     ],
+     [
+      "Beyond Meat Cheese Burger",
+      "",
+      17.9,
+      "veg"
+     ]
+    ]
+   ],
+   [
+    "Special Burgers & Hot Sandwiches",
+    [
+     [
+      "The Classic",
+      "Rindfleisch, Zwiebeln, Essiggurke, Ketchup, Senf",
+      10.9,
+      ""
+     ],
+     [
+      "The Classic Cheese",
+      "",
+      11.9,
+      ""
+     ],
+     [
+      "Smash Burger",
+      "Rindfleisch, BBQ Sauce, Cole Slaw",
+      18.9,
+      ""
+     ],
+     [
+      "Smash Burger Cheese",
+      "",
+      19.9,
+      ""
+     ],
+     [
+      "Pulled Turkey Burger",
+      "Truthahn (HU)",
+      16.9,
+      ""
+     ],
+     [
+      "Jamaican Jerk Poulet",
+      "Pouletbrust, rauchige Peperonicreme",
+      16.9,
+      ""
+     ],
+     [
+      "Grilled Cubano Sandwich",
+      "Schweinshals, Bauernschinken, Cheddar",
+      19.5,
+      ""
+     ],
+     [
+      "Grilled Chicken Cubano Sandwich",
+      "Pouletoberschenkel, Cole Slaw, Honig-Thymian-Creme",
+      18.5,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Beilagen",
+    [
+     [
+      "Classic Fries",
+      "",
+      5.9,
+      "veg"
+     ],
+     [
+      "Chili Cheese Fries",
+      "mit Jalapeños",
+      9.4,
+      "veg"
+     ]
+    ]
+   ]
+  ],
+  "as_of": "2026-12-17"
+ },
+ "Burgermeister": {
+  "source": "https://burger-meister.ch/food/",
+  "sections": [
+   [
+    "Raclette Special (Winter)",
+    [
+     [
+      "Raclette Burger",
+      "Beef, Kaltbach Raclette, Rösti, Sour Cream",
+      19.9,
+      ""
+     ],
+     [
+      "Veggie Raclette Burger",
+      "Redefine Meat, Raclette, Rösti",
+      19.9,
+      "veg"
+     ],
+     [
+      "Raclette Fries",
+      "",
+      11.9,
+      "veg"
+     ]
+    ]
+   ],
+   [
+    "Beef",
+    [
+     [
+      "Classic",
+      "Beef, Ketchup, Mayo, Salat, Gurke, Tomate",
+      13.9,
+      ""
+     ],
+     [
+      "Smash",
+      "Smashed Beef, 4x Cheddar",
+      16.9,
+      ""
+     ],
+     [
+      "Cheese",
+      "Beef, 2x Cheddar",
+      15.9,
+      ""
+     ],
+     [
+      "Chili Cheese",
+      "Beef, 2x Cheddar, Jalapeños, Chili Sauce",
+      16.9,
+      ""
+     ],
+     [
+      "BBQ",
+      "Beef, Bacon, BBQ Sauce, Zwiebelconfit",
+      17.5,
+      ""
+     ],
+     [
+      "Truffle",
+      "Beef, Trüffelmayo",
+      19.9,
+      ""
+     ],
+     [
+      "Avocado",
+      "Beef, Bacon, Guacamole",
+      19.5,
+      ""
+     ],
+     [
+      "House Meister",
+      "2x Beef, Bacon, 4x Cheddar, Jalapeños",
+      26.9,
+      ""
+     ],
+     [
+      "Meister Deal",
+      "Classic oder Crispy Plant + Beilage + Getränk",
+      19.9,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Chicken & Veggie",
+    [
+     [
+      "Chicken",
+      "Crispy Pouletbrust",
+      19.5,
+      ""
+     ],
+     [
+      "Veggie Smash",
+      "Redefine Meat, 4x Cheddar",
+      17.5,
+      "veg"
+     ],
+     [
+      "Crispy Plant",
+      "Plant-Based Patty, Guacamole, vegane Mayo",
+      15.9,
+      "vegan"
+     ]
+    ]
+   ],
+   [
+    "Sides & Salate",
+    [
+     [
+      "Fries",
+      "",
+      5.9,
+      "veg"
+     ],
+     [
+      "Sweet Potato Fries",
+      "mit Sour Cream",
+      8.9,
+      "veg"
+     ],
+     [
+      "Cheese Fries",
+      "",
+      10.5,
+      "veg"
+     ],
+     [
+      "Chili Cheese Fries",
+      "Chili con Carne, Cheese Sauce",
+      13.9,
+      ""
+     ],
+     [
+      "Truffle Fries",
+      "",
+      11.5,
+      "veg"
+     ],
+     [
+      "Chicken Nuggets",
+      "5 Stk. (9 Stk. 8.90)",
+      5.9,
+      ""
+     ],
+     [
+      "Meister Salad mit Chicken",
+      "",
+      19.9,
+      ""
+     ],
+     [
+      "Meister Salad mit Crispy Plant",
+      "",
+      19.9,
+      "vegan"
+     ],
+     [
+      "Side Salad",
+      "",
+      5.9,
+      "vegan"
+     ]
+    ]
+   ],
+   [
+    "Hinweis",
+    [
+     [
+      "Make it a Menu",
+      "Beilage + Getränk zu jedem Burger",
+      8.9,
+      ""
+     ]
+    ]
+   ]
+  ],
+  "as_of": "2026-12-17"
+ },
+ "Wurst & Moritz": {
+  "source": "https://www.wurstundmoritz.com/",
+  "note": "Weitere Würste (Bratwurst, vegane Würste, Süsskartoffel-Fries, Salat) stehen in der Karte als PDF – dort sind die Texte als Grafik gesetzt und nicht auslesbar.",
+  "sections": [
+   [
+    "Menüs",
+    [
+     [
+      "Seriöser Moritz",
+      "Currywurst, Pommes, All-you-can-Drink",
+      18.5,
+      ""
+     ],
+     [
+      "Hitzigi Heidi",
+      "Scharfe vegane Currywurst, Pommes, All-you-can-Drink",
+      19.5,
+      "vegan"
+     ],
+     [
+      "Moritz uf dä Gass",
+      "Currywurst, Pommes, Bier",
+      19.5,
+      ""
+     ],
+     [
+      "Goldigä Moritz",
+      "Currywurst, Pommes, Blattgold, 1 dl Prosecco",
+      35.0,
+      ""
+     ]
+    ]
+   ]
+  ],
+  "as_of": "2026-12-17"
+ },
+ "naanu": {
+  "source": "https://naanu.ch/takeout/",
+  "sections": [
+   [
+    "Vorspeisen",
+    [
+     [
+      "Dhal",
+      "Linsensuppe aus gelben Linsen",
+      9.5,
+      "vegan"
+     ],
+     [
+      "Samosa",
+      "Kartoffel-Teigtaschen, Salat, Dip",
+      8.5,
+      "vegan"
+     ],
+     [
+      "naanu-Vada",
+      "Linsengebäck, Salat, Dip",
+      8.5,
+      "vegan"
+     ],
+     [
+      "Paneer Pakora",
+      "Paneer im Kichererbsenteig",
+      8.5,
+      "veg"
+     ],
+     [
+      "Vegetarische Pakora",
+      "Gemüse im Kichererbsenteig",
+      8.5,
+      "vegan"
+     ],
+     [
+      "Vorspeisen-Mix mit Fleisch",
+      "für 3–4 Personen",
+      31.5,
+      ""
+     ],
+     [
+      "Vorspeisen-Mix Vegetarisch",
+      "für 3–4 Personen",
+      26.5,
+      "veg"
+     ],
+     [
+      "Vorspeisen-Mix Vegan",
+      "für 3–4 Personen",
+      23.5,
+      "vegan"
+     ]
+    ]
+   ],
+   [
+    "Momos",
+    [
+     [
+      "Momo vegan",
+      "Tofu und Gemüse, 5 Stück",
+      13.5,
+      "vegan"
+     ],
+     [
+      "Momo Paneer",
+      "Paneer und Spinat, 5 Stück",
+      14.5,
+      "veg"
+     ],
+     [
+      "Momo mit Poulet",
+      "5 Stück",
+      14.5,
+      ""
+     ],
+     [
+      "Momo mit Yak-Fleisch",
+      "Schweizer Yak, 5 Stück",
+      16.0,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Tandoori",
+    [
+     [
+      "Tandoori Chicken",
+      "Pouletoberschenkel, Tomatensauce",
+      30.5,
+      ""
+     ],
+     [
+      "Paneer Tikka",
+      "grillierter Frischkäse",
+      30.5,
+      "veg"
+     ],
+     [
+      "Fish Tikka",
+      "Lachsfilet",
+      32.5,
+      ""
+     ],
+     [
+      "Lamm Tikka",
+      "Lammnierstücke",
+      32.5,
+      ""
+     ],
+     [
+      "Lamm Loin",
+      "an Rum-Sauce",
+      32.5,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Biryani",
+    [
+     [
+      "Biryani mit Saisongemüse",
+      "wahlweise mit Tofu oder Paneer",
+      28.5,
+      "vegan"
+     ],
+     [
+      "Biryani mit Poulet",
+      "",
+      28.5,
+      ""
+     ],
+     [
+      "Biryani mit Rind",
+      "",
+      30.5,
+      ""
+     ],
+     [
+      "Biryani mit Lamm",
+      "",
+      32.5,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Poulet",
+    [
+     [
+      "Butter Chicken",
+      "",
+      30.5,
+      ""
+     ],
+     [
+      "Chicken Tikka Masala",
+      "",
+      30.5,
+      ""
+     ],
+     [
+      "Chicken Madras Curry",
+      "",
+      30.5,
+      ""
+     ],
+     [
+      "Chicken Jalfrezi",
+      "",
+      30.5,
+      ""
+     ],
+     [
+      "Chili Chicken",
+      "",
+      30.5,
+      ""
+     ],
+     [
+      "Chicken Dum ka Murg",
+      "Kokosmilch, Pfefferminz",
+      30.5,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Rind",
+    [
+     [
+      "Rind Chattinadu",
+      "Rindsvoressen",
+      32.5,
+      ""
+     ],
+     [
+      "Rind Kokosnuss Curry",
+      "",
+      32.5,
+      ""
+     ],
+     [
+      "Rind Korma",
+      "",
+      32.5,
+      ""
+     ],
+     [
+      "Rind Vindaloo",
+      "",
+      32.5,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Lamm",
+    [
+     [
+      "Lamm Roganjosh",
+      "",
+      34.5,
+      ""
+     ],
+     [
+      "Lamm Kokosnuss-Curry",
+      "",
+      34.5,
+      ""
+     ],
+     [
+      "Lamm Vindaloo",
+      "",
+      34.5,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Gemüse & Linsen",
+    [
+     [
+      "Dhal Tadka",
+      "",
+      27.5,
+      "vegan"
+     ],
+     [
+      "Aloo Gobi",
+      "Kartoffeln, Blumenkohl",
+      29.5,
+      "vegan"
+     ],
+     [
+      "Malai Kofta",
+      "Kichererbsenbällchen",
+      29.5,
+      "vegan"
+     ],
+     [
+      "Sabji Malabar",
+      "Saisongemüse mit Kokos",
+      29.5,
+      "vegan"
+     ],
+     [
+      "Bhindi Masala",
+      "Okraschoten",
+      29.5,
+      "vegan"
+     ],
+     [
+      "Baingan Bharta",
+      "Auberginenmousse",
+      29.5,
+      "vegan"
+     ]
+    ]
+   ],
+   [
+    "Seitan",
+    [
+     [
+      "Mutter Seitan",
+      "",
+      30.5,
+      "vegan"
+     ],
+     [
+      "Seitan Makhani",
+      "",
+      30.5,
+      "vegan"
+     ],
+     [
+      "Seitan Madras Curry",
+      "",
+      30.5,
+      "vegan"
+     ],
+     [
+      "Palak Seitan",
+      "",
+      30.5,
+      "vegan"
+     ],
+     [
+      "Seitan Kokosnuss Curry",
+      "",
+      30.5,
+      "vegan"
+     ],
+     [
+      "Seitan Vindaloo",
+      "",
+      28.5,
+      "vegan"
+     ]
+    ]
+   ],
+   [
+    "Tofu",
+    [
+     [
+      "Tofu Makhni",
+      "",
+      29.5,
+      "vegan"
+     ],
+     [
+      "Mutter Tofu",
+      "",
+      29.5,
+      "vegan"
+     ],
+     [
+      "Palak Tofu",
+      "",
+      29.5,
+      "vegan"
+     ],
+     [
+      "Tofu Madras Curry",
+      "",
+      27.5,
+      "vegan"
+     ],
+     [
+      "Chilli Tofu",
+      "",
+      29.5,
+      "vegan"
+     ],
+     [
+      "Tofu Vindaloo",
+      "",
+      29.5,
+      "vegan"
+     ]
+    ]
+   ],
+   [
+    "Paneer",
+    [
+     [
+      "Mutter Paneer",
+      "",
+      28.5,
+      "veg"
+     ],
+     [
+      "Paneer Makhni",
+      "",
+      28.5,
+      "veg"
+     ],
+     [
+      "Paneer Jalfrezi",
+      "",
+      28.5,
+      "veg"
+     ],
+     [
+      "Palak Paneer",
+      "",
+      30.5,
+      "veg"
+     ],
+     [
+      "Paneer Butter Masala",
+      "",
+      30.5,
+      "veg"
+     ],
+     [
+      "Chili Paneer",
+      "",
+      30.5,
+      "veg"
+     ],
+     [
+      "Shahi Paneer",
+      "",
+      30.5,
+      "veg"
+     ]
+    ]
+   ],
+   [
+    "Salatteller",
+    [
+     [
+      "Samosa-Pakora-Salatteller",
+      "",
+      24.5,
+      "vegan"
+     ],
+     [
+      "Paneer Salatteller",
+      "",
+      25.5,
+      "veg"
+     ],
+     [
+      "Lachs-Salatteller",
+      "",
+      27.5,
+      ""
+     ],
+     [
+      "Poulet-Salatteller",
+      "",
+      28.5,
+      ""
+     ],
+     [
+      "Lamm-Salatteller",
+      "",
+      29.5,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Naan & Beilagen",
+    [
+     [
+      "Butter Naan",
+      "",
+      4.5,
+      "veg"
+     ],
+     [
+      "Knoblauch Naan",
+      "",
+      5.5,
+      "veg"
+     ],
+     [
+      "Paneer Naan",
+      "",
+      6.5,
+      "veg"
+     ],
+     [
+      "Chapati",
+      "",
+      5.0,
+      "vegan"
+     ],
+     [
+      "Basmati- oder Kurkumareis",
+      "",
+      5.5,
+      "vegan"
+     ]
+    ]
+   ]
+  ],
+  "note": "Takeaway-Karte (gilt mittags und abends). Betriebsferien 21.12.2026–3.1.2027.",
+  "as_of": "2026-12-17"
+ },
+ "Banh Mi": {
+  "source": "https://limmatladen.ch/",
+  "sections": [
+   [
+    "Bun (Reisnudeln)",
+    [
+     [
+      "Bun Rindfleisch mit Zitronengras",
+      "Pickles, Gurken, Minze, Koriander, Sojasauce",
+      null,
+      ""
+     ],
+     [
+      "Bun Poulet",
+      "",
+      null,
+      ""
+     ],
+     [
+      "Bun Pulled Pork Carnitas",
+      "",
+      null,
+      ""
+     ],
+     [
+      "Bun Tofu",
+      "",
+      null,
+      "vegan"
+     ],
+     [
+      "Bun Planted",
+      "",
+      null,
+      "vegan"
+     ]
+    ]
+   ],
+   [
+    "Banh Mi (Baguette)",
+    [
+     [
+      "Banh Mi Rindfleisch mit Zitronengras",
+      "Pickles, Gurken, Koriander, Chili-Mayo",
+      null,
+      ""
+     ],
+     [
+      "Banh Mi Poulet",
+      "",
+      null,
+      ""
+     ],
+     [
+      "Banh Mi Pulled Pork Carnitas",
+      "",
+      null,
+      ""
+     ],
+     [
+      "Banh Mi Tofu",
+      "",
+      null,
+      "veg"
+     ],
+     [
+      "Banh Mi Planted",
+      "",
+      null,
+      "veg"
+     ]
+    ]
+   ]
+  ],
+  "note": "Preise stehen nicht auf der Website. Zur Orientierung: bei Just Eat (Lieferung) 21.50–22.50.",
+  "as_of": "2026-12-17"
+ },
+ "Kitchen Republic": {
+  "source": "https://www.kitchen-republic.ch/de/zuerich-west/menu",
+  "sections": [
+   [
+    "Lunch – Sushi-Menüs",
+    [
+     [
+      "Bento Farmer Chicken",
+      "2 Crispy Sushi, 2 Inside Out, 2 Makis, Poulet, Reis, Salat",
+      23.9,
+      ""
+     ],
+     [
+      "Bento Ocean Fish",
+      "wie oben, mit gebratenem Lachs",
+      23.9,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Lunch – Asian Specials",
+    [
+     [
+      "Red Lentil Curry",
+      "Wokgemüse, Jasminreis, Papadam",
+      18.9,
+      "veg"
+     ],
+     [
+      "Oyster Chicken Noodles",
+      "Glasnudeln, Poulet, Ei, Wokgemüse",
+      21.9,
+      ""
+     ],
+     [
+      "Shrimps Sweet & Sour",
+      "Tempura-Shrimps, Ananas, Jasminreis",
+      23.9,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Lunch-Menüs (mit Getränk)",
+    [
+     [
+      "The Butcher Menu",
+      "Bacon-Cheeseburger, Brioche, Cheddar, BBQ",
+      26.9,
+      ""
+     ],
+     [
+      "Vietnamese Papaya Salad Menu",
+      "mit Tiger Shrimps",
+      26.9,
+      ""
+     ],
+     [
+      "Korean Fried Cauliflower Menu",
+      "6 Stück, Sides, Sauce",
+      24.9,
+      "veg"
+     ]
+    ]
+   ]
+  ],
+  "note": "Hier die Lunch-Karte. Die ganze Karte (Sushi, Poke, Burger, Dumplings …) steht auf der Website.",
+  "as_of": "2026-12-17"
+ },
+ "kaisin.": {
+  "source": "https://kaisin.ch/menu/",
+  "sections": [
+   [
+    "Signature Bowls",
+    [
+     [
+      "Kind of Spicy",
+      "Lachs, Sushi-Reis, Algensalat, Mango, Edamame, Wasabi-Lime",
+      23.9,
+      ""
+     ],
+     [
+      "Asian Caesar Salad",
+      "Pulled Chicken, Sushi-Reis, Lattich, Asian Caesar",
+      23.9,
+      ""
+     ],
+     [
+      "Spicy Chicken",
+      "Pulled Chicken, Ingwer-Guacamole, Sriracha, Feta",
+      23.9,
+      ""
+     ],
+     [
+      "Miso Chicken",
+      "Pulled Chicken, Federkohl, Umami-Aubergine, Miso",
+      23.9,
+      ""
+     ],
+     [
+      "Beef O.G.",
+      "",
+      24.9,
+      ""
+     ],
+     [
+      "Miso Salmon",
+      "Miso-Lachs, Süsskartoffeln, Ponzu-Lime",
+      24.9,
+      ""
+     ],
+     [
+      "The Green Curry",
+      "Pulled Chicken, Aubergine, Broccoli, Green Curry",
+      23.9,
+      ""
+     ],
+     [
+      "The Tofu",
+      "Kräuter-Tofu, Federkohl, Edamame, Miso",
+      19.9,
+      "vegan"
+     ]
+    ]
+   ]
+  ],
+  "note": "Preise für Large; Bowls auch selbst zusammenstellbar (Create your own).",
+  "as_of": "2026-12-17"
+ }
+}

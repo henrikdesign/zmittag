@@ -28,6 +28,7 @@ pages = {
     "bistro-tonino/menu/day": c.rsc_html(c.fixture_text("tonino_day_2026-12-17.rsc")),
     "topolino/info-menueplan": c.TOPOLINO_PAGE_HTML,
     "restaurant-viadukt.ch/mittag": (ROOT / "tests/fixtures/viadukt_mittag_kw51.html").read_text(encoding="utf-8"),
+    "westhive-kitchen-zuerich-hardturm": (ROOT / "tests/fixtures/westhive_hardturm_2026-12-17.html").read_text(encoding="utf-8"),
 }
 pdf = c.make_topolino_pdf(json.loads((ROOT / "tests/fixtures/topolino_kw51_runs.json").read_text()))
 

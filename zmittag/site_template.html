@@ -34,11 +34,11 @@ a{color:inherit}
 .brand .n{color:#e10e15;font-weight:600;letter-spacing:-.5px}
 .brand .z{color:#c8c8c8}
 .day{color:var(--red);font-size:clamp(30px,5vw,56px);margin-top:10px}
-.wx{display:flex;align-items:center;gap:10px;text-align:right;flex:none}
+.wx{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;font-size:12px;line-height:16px;color:var(--sub);white-space:nowrap}
 .wx svg{width:52px;height:52px;display:block}
-.wx .t{font-size:28px;line-height:1}
-.wx .s{font-size:12px;color:var(--sub)}
-.side{display:flex;align-items:center;gap:18px;flex:none}
+.wx b{color:var(--ink);font-weight:600}
+.spinbtn span{line-height:16px}
+.side{display:flex;align-items:flex-start;gap:22px;flex:none}
 .spinbtn{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--sub)}
 .spinbtn svg{width:52px;height:52px;display:block;animation:wspin 12s linear infinite}
 .spinbtn:hover svg{animation-duration:2s}
@@ -61,7 +61,7 @@ a{color:inherit}
 .wheel-opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:13px;margin-bottom:6px}
 .wheel-opts button{background:none;border:1px solid #444;padding:6px 10px;color:var(--sub)}
 .wheel-opts button[aria-pressed="true"]{border-color:#bc00d7;background:#bc00d7;color:#fff}
-@media (max-width:560px){.side{gap:10px}.wx .s{display:none}.wx .t{font-size:22px}.spinbtn svg,.wx svg{width:40px;height:40px}.spinbtn span{display:none}}
+@media (max-width:560px){.side{gap:12px}.spinbtn svg,.wx svg{width:40px;height:40px}.spinbtn span{display:none}}
 .warn{display:none;border:1px solid var(--red);color:var(--ink);padding:10px 14px;margin:0 0 14px;font-size:15px}
 .warn.on{display:flex;gap:10px;align-items:center}
 .warn b{color:var(--red)}
@@ -87,7 +87,7 @@ a{color:inherit}
 .ctrl{position:absolute;right:12px;top:12px;display:grid;gap:6px;z-index:3}
 .ctrl button{width:44px;height:44px;background:#000;border:1px solid #444;font-size:20px;line-height:1}
 .ctrl button:hover{border-color:var(--ink)}
-.legend{position:absolute;left:12px;top:12px;font-size:12px;color:var(--sub);display:flex;gap:14px;flex-wrap:wrap;background:rgba(0,0,0,.65);padding:6px 10px;z-index:2}
+.legend{position:absolute;left:max(20px,calc((100% - 1440px) / 2 + 20px));top:12px;font-size:12px;color:var(--sub);display:flex;gap:14px;flex-wrap:wrap;background:rgba(0,0,0,.65);padding:6px 10px;z-index:2}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .credit{position:absolute;right:12px;bottom:8px;font-size:11px;color:#777;z-index:2}
 .pin{cursor:pointer}
@@ -102,6 +102,10 @@ a{color:inherit}
 .pop .x{position:absolute;right:6px;top:4px;background:none;border:0;font-size:24px;width:40px;height:40px;color:var(--sub)}
 .pop .x:hover{color:var(--ink)}
 .pop h2{color:var(--red);font-size:26px;padding-right:30px}
+.pop .menu{max-height:min(46vh,380px);overflow-y:auto;overscroll-behavior:contain;border-bottom:1px solid #222;margin-right:-6px;padding-right:6px}
+.pop .menu h3.sec{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--sub);font-weight:600;margin:12px 0 2px}
+.pop .menu .dish{grid-template-columns:minmax(0,1fr)}
+.pop .mnote{font-size:11px;color:#888;margin-top:6px}
 .pop .meta{color:var(--sub);font-size:13px;margin:6px 0 10px}
 .pop .acts{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0 4px;font-size:14px}
 .pop .acts a{text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:1px}
@@ -141,10 +145,10 @@ a{color:inherit}
 <style>
 .listhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 30px;padding:26px 0 8px}
 .listhead h2{color:var(--red);font-size:clamp(28px,3.5vw,44px)}
-.opts{display:flex;flex-direction:column;gap:2px;align-items:flex-end}
+.opts{display:flex;flex-direction:column;gap:2px;align-items:stretch}
 @media(max-width:700px){.opts{align-items:flex-start}}
 .seg{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center;font-size:15px}
-.seg span{color:var(--sub);font-size:12px;margin-right:2px}
+.seg span{color:var(--sub);font-size:12px;flex:0 0 64px}
 .seg button{background:none;border:0;border-bottom:1px solid transparent;padding:8px 0 3px;min-height:40px}
 .seg button[aria-pressed=true]{border-bottom-color:var(--ink)}
 .seg button:hover{color:var(--red)}
@@ -174,12 +178,13 @@ a{color:inherit}
     <button id="f-open" data-f="open" aria-pressed="true">Jetzt offen</button>
     <button id="f-daily" data-f="daily" aria-pressed="false">Mit Tagesmenü</button>
     <button id="f-veg" data-f="veg" aria-pressed="false">Vegi</button>
+    <button id="f-seats" data-f="seats" aria-pressed="false" title="Lokale mit Sitzplätzen – ohne reine Take-aways und Foodtrucks">Vor Ort essen</button>
     <button id="f-all" data-f="all" aria-pressed="false">Alle</button>
    </div>
   </div>
  </div>
  <div class="rows" id="rows"></div>
- <p class="foot" id="foot">Preise für Externe (CHF), „ab“ = günstigstes Hauptgericht. Gehzeit: Fussweg ab Nose, berechnet mit einem Routenplaner auf OpenStreetMap-Daten. Beliebtheit = 👍 von Kolleginnen und Kollegen. Angaben ohne Gewähr – massgebend ist das Angebot vor Ort.</p>
+ <p class="foot" id="foot">Preise in CHF (Mensen: Preis für Externe), „ab“ = günstigstes Hauptgericht. Feste Karten sind von den Websites der Lokale übernommen (Stand im Fenster). „Vor Ort essen“ blendet reine Take-aways und Foodtrucks aus. Gehzeit: Fussweg ab Nose, berechnet mit einem Routenplaner auf OpenStreetMap-Daten. Beliebtheit = 👍 von Kolleginnen und Kollegen. Angaben ohne Gewähr – massgebend ist das Angebot vor Ort.</p>
 </section>
 
 <script>
@@ -208,8 +213,9 @@ const ICONS = {
 };
 const W = D.weather;
 if (W) {
-  $("wx").innerHTML = `<div><div class="t">${esc(W.tmin === W.tmax ? W.tmax : W.tmin + "–" + W.tmax)}°</div><div class="s">${esc(W.text)} · 11–14 Uhr</div></div>
-    <svg viewBox="0 0 52 52" role="img" aria-label="${esc(W.text)}">${ICONS[W.icon] || ICONS.cloud}</svg>`;
+  $("wx").innerHTML = `<svg viewBox="0 0 52 52" role="img" aria-label="${esc(W.text)}">${ICONS[W.icon] || ICONS.cloud}</svg>
+    <span><b>${esc(W.tmin === W.tmax ? W.tmax : W.tmin + "–" + W.tmax)}°</b> ${esc(W.text)}</span>`;
+  $("wx").title = `Wetter über Mittag (11–14 Uhr): ${W.text}, ${W.tmin}–${W.tmax} °C`;
   if (W.warn) { const w = $("warn"); w.classList.add("on"); w.innerHTML = `<b>☔</b><span>${esc(W.warn)}</span>`; }
 }
 
@@ -374,14 +380,21 @@ function popHTML(p) {
   let body;
   if (p.status) body = `<p class="closed">${esc(p.status)}</p>`;
   else if (p.kind === "trucks") body = p.dishes.map(d => `<div class="dish noimg"><div><b>${esc(d.name)}</b></div></div>`).join("");
+  else if (p.kind === "fixed" && p.dishes.length) {
+    let sec = null, html = "";
+    for (const d of p.dishes) { if (d.line !== sec) { sec = d.line; html += `<h3 class="sec">${esc(sec)}</h3>`; } html += dishHTML({...d, line: ""}); }
+    body = `<div class="menu" tabindex="0" aria-label="Karte ${esc(p.name)}">${html}</div>`
+      + `<div class="mnote">${p.menuNote ? esc(p.menuNote) + " " : ""}Karte von der Website des Lokals, Stand ${esc(p.menuAsOf.split("-").reverse().join("."))}.</div>`;
+  }
   else if (p.dishes.length) body = p.dishes.map(dishHTML).join("");
-  else body = `<p class="closed">Feste Karte – kein Tagesmenü online.</p>`;
+  else if (p.changing) body = `<p class="closed">Wechselnde Tageskarte – steht nicht online. Am besten vor Ort schauen.</p>`;
+  else body = `<p class="closed">Feste Karte – Speisekarte noch nicht erfasst.${p.source ? "" : ""}</p>`;
   const n = count(p.id);
   return `<button class="x" id="popX" aria-label="Schliessen">×</button><h2 id="popTitle">${esc(p.name)}</h2><div class="meta">${meta}</div>${body}
    ${p.note ? `<div class="d" style="font-size:12px;color:#888;margin-top:6px">${esc(p.note)}</div>` : ""}
    <div class="acts"><button class="like" id="popLike" aria-pressed="${mine.has(p.id)}">👍 ${n || ""} Mag ich</button>
    ${p.route ? `<a href="${esc(p.route)}" target="_blank" rel="noopener">Fussweg ab Nose</a>` : ""}
-   ${p.source ? `<a href="${esc(p.source)}" target="_blank" rel="noopener">Original</a>` : ""}</div>`;
+   ${p.source ? `<a href="${esc(p.source)}" target="_blank" rel="noopener">${p.kind === "fixed" ? "Website" : "Original"}</a>` : ""}</div>`;
 }
 function refreshPop() {
   const p = places.find(x => x.id === selected); if (!p) return;
@@ -419,6 +432,7 @@ let sortBy = "walk", filter = "open";
 try { sortBy = localStorage.getItem("zm-sort") || sortBy; filter = localStorage.getItem("zm-filter") || filter; } catch (e) {}
 const visible = p => filter === "all" ? true : filter === "open" ? p.open
   : filter === "daily" ? (p.kind === "daily" && p.open && p.dishes.length > 0)
+  : filter === "seats" ? (p.open && p.seats !== false)
   : (p.open && (p.dishes.some(d => d.veg) || /vegan|vegi/i.test(p.hint || "")));
 const SORT = {
   walk: (a, b) => a.walk - b.walk || a.name.localeCompare(b.name, "de"),
@@ -431,7 +445,7 @@ function renderList() {
   $("count").textContent = `${vis.length} Lokale${filter === "open" ? " offen" : ""}`;
   $("rows").innerHTML = vis.map(p => {
     const sub = p.kind === "fixed" ? `${p.group} · ${p.hint}` : (p.status || p.dishes.filter(d => !d.soup).slice(0, 3).map(d => d.name).join(" · "));
-    const kind = p.kind === "fixed" ? "feste Karte" : p.kind === "trucks" ? "Foodtrucks" : "Tagesmenü";
+    const kind = p.kind === "fixed" ? (p.changing ? "wechselnde Karte" : "feste Karte") : p.kind === "trucks" ? "Foodtrucks" : "Tagesmenü";
     return `<button class="row${p.open ? "" : " off"}" data-id="${esc(p.id)}">
       <span><span class="nm">${esc(p.name)}</span><br><span class="k">${kind}${p.hours ? " · " + esc(p.hours) : ""}</span></span>
       <span class="sub">${esc(sub)}</span>
