@@ -86,3 +86,11 @@ def test_page_has_spin_wheel_next_to_weather(tmp_path):
     assert 'id="spinbtn"' in side and 'id="wx"' in side
     for c in ("#e30003", "#e48420", "#7100cb", "#e400e4", "#bc00d7", "#64dbe4", "#e4de00", "#d0c597"):
         assert c in html
+
+
+def test_every_place_has_a_web_link(fake_web):
+    ps = site.build_data(collect(THU, *fake_web), THU)["places"]
+    assert all(p["web"].startswith("http") for p in ps)
+    by = {p["id"]: p for p in ps}
+    assert by["fx-bills-burger"]["web"] == "https://www.billsburger.ch/" and not by["fx-bills-burger"]["webMaps"]
+    assert by["fx-antonio"]["webMaps"] and "query_place_id=" in by["fx-antonio"]["web"]

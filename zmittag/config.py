@@ -94,7 +94,8 @@ class Venue:
     short: str
     emoji: str
     place_id: Optional[str] = None   # Google Place ID für den Route-Link
-    walk_min: Optional[int] = None   # Gehzeit ab Hardturmstrasse 171 – bitte selbst messen und eintragen
+    walk_min: Optional[int] = None
+    url: str = ""                    # Website des Lokals   # Gehzeit ab Hardturmstrasse 171 – bitte selbst messen und eintragen
 
     @property
     def route(self) -> str:
@@ -102,12 +103,12 @@ class Venue:
 
 
 VENUES = [
-    Venue("molki", "Mensa Molki (ZHdK)", "Molki", "🎓", "ChIJv39sDBALkEcR7c4A9mf_4EA"),
-    Venue("tonino", "Bistro Tonino", "Tonino", "🍝", "ChIJtaRUREgKkEcRB4gR75Ei5uU"),
-    Venue("topolino", "Migros Topolino", "Topolino", "🧡", "ChIJ52NUNUgKkEcRTJagh3J3bLo"),
-    Venue("viadukt", "Restaurant Viadukt", "Viadukt", "🌉", "ChIJ83nLYxUKkEcRZjj6fpa85JQ"),
-    Venue("westhive", "Westhive Kitchen", "Westhive", "🥗", "ChIJZ8UC5loLkEcR72jSjfJkqXg"),
-    Venue("foodtrucks", "Foodtrucks Toni-Areal", "Foodtrucks", "🚚"),
+    Venue("molki", "Mensa Molki (ZHdK)", "Molki", "🎓", "ChIJv39sDBALkEcR7c4A9mf_4EA", url="https://www.zfv.ch/de/essen-gehen/gastronomie-im-toni-areal"),
+    Venue("tonino", "Bistro Tonino", "Tonino", "🍝", "ChIJtaRUREgKkEcRB4gR75Ei5uU", url="https://www.zfv.ch/de/essen-gehen/bistro-tonino"),
+    Venue("topolino", "Migros Topolino", "Topolino", "🧡", "ChIJ52NUNUgKkEcRTJagh3J3bLo", url="https://www.betriebsrestaurants-migros.ch/landingpages/topolino/info-menueplan"),
+    Venue("viadukt", "Restaurant Viadukt", "Viadukt", "🌉", "ChIJ83nLYxUKkEcRZjj6fpa85JQ", url="https://www.restaurant-viadukt.ch/"),
+    Venue("westhive", "Westhive Kitchen", "Westhive", "🥗", "ChIJZ8UC5loLkEcR72jSjfJkqXg", url="https://www.westhive.com/de/eat-drink/westhive-kitchen-zuerich-hardturm/"),
+    Venue("foodtrucks", "Foodtrucks Toni-Areal", "Foodtrucks", "🚚", url="https://www.zhdk.ch/campustoniareal/gastronomie"),
 ]
 VENUE_BY_ID = {v.id: v for v in VENUES}
 
@@ -153,52 +154,53 @@ XMAS = (date(2026, 12, 21), date(2027, 1, 3))
 FIXED = [
     Fixed("Bill's Burger", "burger", "Burger, Wraps", "ChIJI_buNg0LkEcRM9RyrkBUjKE",
           Hours(_days("0-4 11:00-14:00"), closed=[XMAS]), url="https://www.billsburger.ch/"),
-    Fixed("Burgermeister", "burger", "Escher Wyss", "ChIJl_roH6ILkEcRlO0VYUmaVNc", Hours(_days("0-6 11:00-22:30"))),
-    Fixed("Wurst & Moritz", "burger", "Currywurst", "ChIJFWaUMkAKkEcRsn-E7jkauPE", Hours(_days("0-6 11:00-22:00"))),
+    Fixed("Burgermeister", "burger", "Escher Wyss", "ChIJl_roH6ILkEcRlO0VYUmaVNc", Hours(_days("0-6 11:00-22:30")), url="https://burger-meister.ch/"),
+    Fixed("Wurst & Moritz", "burger", "Currywurst", "ChIJFWaUMkAKkEcRsn-E7jkauPE", Hours(_days("0-6 11:00-22:00")), url="https://www.wurstundmoritz.com/"),
     Fixed("Spoon Hardturm", "asia", "Thai", "ChIJfeIrE5wLkEcRmw2Y_GBO3Zs", Hours(_days("0-4 11:00-14:00"))),
     Fixed("naanu", "asia", "Indisch/Nepal", "ChIJ0YuoUEgKkEcRpI39OaBrBYg", Hours(_days("0-4 10:00-14:00"), closed=[XMAS]),
           url="https://naanu.ch/takeout/"),
-    Fixed("Banh Mi", "asia", "Vietnam, Limmatstr.", "ChIJxZuHJmsKkEcRA_DAbMyzTfc", Hours(_days("0-4 11:30-14:00"))),
-    Fixed("kaisin.", "asia", "Poke Bowls", "ChIJO4AORB0LkEcRnW8vk-9TTmI", Hours(_days("0-4 11:30-20:00"))),
-    Fixed("Kitchen Republic", "asia", "Fusion, Sushi", "ChIJD3RIGEAKkEcR5sp9CoR-nEo", Hours(_days("0-6 11:00-22:00"))),
+    Fixed("Banh Mi", "asia", "Vietnam, Limmatstr.", "ChIJxZuHJmsKkEcRA_DAbMyzTfc", Hours(_days("0-4 11:30-14:00")), url="https://limmatladen.ch/"),
+    Fixed("kaisin.", "asia", "Poke Bowls", "ChIJO4AORB0LkEcRnW8vk-9TTmI", Hours(_days("0-4 11:30-20:00")), url="https://kaisin.ch/"),
+    Fixed("Kitchen Republic", "asia", "Fusion, Sushi", "ChIJD3RIGEAKkEcR5sp9CoR-nEo", Hours(_days("0-6 11:00-22:00")), url="https://www.kitchen-republic.ch/de/zuerich-west"),
     Fixed("Antonio", "italia", "Pizza", "ChIJzb62DEYKkEcR5rMrCOUTefE", Hours(_days("0-4 11:30-14:00"))),
-    Fixed("Ribelli", "italia", "im 25hours", "ChIJn1qbYEgKkEcR653mMljM7mE", Hours(_days("0-6 12:00-23:00"))),
+    Fixed("Ribelli", "italia", "im 25hours", "ChIJn1qbYEgKkEcR653mMljM7mE", Hours(_days("0-6 12:00-23:00")), url="https://25hours-hotels.com/en/restaurants-bars/zurich/ribelli"),
     Fixed("anne.", "meze", "türkische Mezze", "ChIJJ8vkfLALkEcRUinUWkZR7K4", Hours(_days("0-4 11:30-13:30"))),
-    Fixed("Markthalle", "viadukt", "Restaurant, Tagesgerichte", "ChIJzfXvJGsKkEcRXdxK_k7BqT4", Hours(_days("0-5 11:30-23:00"))),
-    Fixed("Gyoza Yokocho", "viadukt", "Gyoza, japanische Bowls", "ChIJvS9h_SILkEcRfmSZCS6ofNU", Hours(_days("0-5 11:00-19:30"))),
-    Fixed("PUCI'S", "viadukt", "frische Pasta, Pizza al taglio", "ChIJcRmvGhYLkEcRhVHMN3MipVg", Hours(_days("0-5 09:00-20:00"))),
-    Fixed("The Pie Shop", "viadukt", "Pies, Shepherd's Pie", "ChIJUdwPMmsKkEcRlbQlsX6VDmU", Hours(_days("0-5 09:00-20:00"))),
-    Fixed("mi-tê", "viadukt", "vietnamesisch, Pho, Bowls", "ChIJkbDrVY4LkEcR97Rhe5GAK1o", Hours(_days("0-5 11:30-20:00"))),
-    Fixed("Mini Metzg", "viadukt", "Metzg, Tatar, Take-away", "ChIJu2mxYqoLkEcRxWjxqineY9g", Hours(_days("0-5 09:00-20:00")), seats=False),
-    Fixed("The Bagel Shop", "viadukt", "Sauerteig-Bagels", "ChIJBR6j8AQLkEcRTZSS5-lcQfo", Hours(_days("0-4 10:00-15:30"))),
+    Fixed("Markthalle", "viadukt", "Restaurant, Tagesgerichte", "ChIJzfXvJGsKkEcRXdxK_k7BqT4", Hours(_days("0-5 11:30-23:00")), url="https://www.restaurant-markthalle.ch/"),
+    Fixed("Gyoza Yokocho", "viadukt", "Gyoza, japanische Bowls", "ChIJvS9h_SILkEcRfmSZCS6ofNU", Hours(_days("0-5 11:00-19:30")), url="https://im-viadukt.ch/bogen/gyoza-yokocho"),
+    Fixed("PUCI'S", "viadukt", "frische Pasta, Pizza al taglio", "ChIJcRmvGhYLkEcRhVHMN3MipVg", Hours(_days("0-5 09:00-20:00")), url="https://im-viadukt.ch/bogen/pasta-mercato"),
+    Fixed("The Pie Shop", "viadukt", "Pies, Shepherd's Pie", "ChIJUdwPMmsKkEcRlbQlsX6VDmU", Hours(_days("0-5 09:00-20:00")), url="https://im-viadukt.ch/bogen/the-pie-shop"),
+    Fixed("mi-tê", "viadukt", "vietnamesisch, Pho, Bowls", "ChIJkbDrVY4LkEcR97Rhe5GAK1o", Hours(_days("0-5 11:30-20:00")), url="https://im-viadukt.ch/bogen/mi-te"),
+    Fixed("Mini Metzg", "viadukt", "Metzg, Tatar, Take-away", "ChIJu2mxYqoLkEcRxWjxqineY9g", Hours(_days("0-5 09:00-20:00")), seats=False, url="https://im-viadukt.ch/bogen/sudhang-mini-metzg"),
+    Fixed("The Bagel Shop", "viadukt", "Sauerteig-Bagels", "ChIJBR6j8AQLkEcRTZSS5-lcQfo", Hours(_days("0-4 10:00-15:30")), url="https://im-viadukt.ch/bogen/the-bagel-shop"),
     # les halles: Küche mittags Mo–Fr 11:45–13:45; zu 24.–27.12.2026 und 31.12.2026–3.1.2027 (les-halles.ch)
     Fixed("les halles", "meze", "Moules & Frites, wechselnde Karte", "ChIJ__KkZD8KkEcRtFIpA8nkRbc",
           Hours(_days("0-4 11:45-13:45"), closed=[(date(2026, 12, 24), date(2026, 12, 27)), (date(2026, 12, 31), date(2027, 1, 3))]),
           changing=True, url="https://www.les-halles.ch/"),
-    Fixed("Lunch 5", "kantine", "3 Menüs, Salatbar", "ChIJi4RU80YKkEcRh9Gjomisv8U", Hours(_days("0-4 07:00-15:00"))),
+    Fixed("Lunch 5", "kantine", "3 Menüs, Salatbar", "ChIJi4RU80YKkEcRh9Gjomisv8U", Hours(_days("0-4 07:00-15:00")), url="https://www.lunch-5.ch/"),
     Fixed("Roots Kitchen", "kantine", "vegan, Tagesmenü & Salatbuffet", "ChIJf7Wo8NQLkEcRJDAvFiJsHSo",
           Hours(_days("0-4 11:30-14:00"), closed=[(date(2026, 12, 21), date(2026, 12, 23))]), changing=True),
-    Fixed("Kantine Bom e Belli", "kantine", "3 Tagesmenüs", "ChIJo3J7mT8KkEcR8zeO07QoZyc", Hours(_days("0-4 11:30-14:00"))),
+    Fixed("Kantine Bom e Belli", "kantine", "3 Tagesmenüs", "ChIJo3J7mT8KkEcR8zeO07QoZyc", Hours(_days("0-4 11:30-14:00")),
+          url="https://www.zuerich.com/de/besuchen/restaurants/restaurant-kantine"),
     Fixed("Salotto", "kantine", "Lunch-Café, wechselnde Karte", "ChIJneRPrUgKkEcR9NRDJrOewEA",
-          Hours(_days("0-4 10:00-15:00")), changing=True),
-    Fixed("Quartier5", "italia", "Pizza, Grill", "ChIJcU_qIQALkEcRrwhQ8Ss_Cw0", Hours(_days("0-4 11:30-14:30"))),
+          Hours(_days("0-4 10:00-15:00")), changing=True, url="https://salotto-zurich.com/"),
+    Fixed("Quartier5", "italia", "Pizza, Grill", "ChIJcU_qIQALkEcRrwhQ8Ss_Cw0", Hours(_days("0-4 11:30-14:30")), url="https://quartier5.ch/"),
     Fixed("Himalaya Burger & Co.", "burger", "tibetische Burger, Momos", "ChIJ1di50y0LkEcRHGxa2sUQyGQ",
           Hours(_days("0-4 10:00-20:00"))),
     Fixed("Route twenty-six", "andere", "Steakhouse im Sheraton", "ChIJxXD7ZEgKkEcR1f3dtFZLpqo",
-          Hours(_days("0-4 11:30-14:00") | _days("5-6 12:00-14:00"))),
+          Hours(_days("0-4 11:30-14:00") | _days("5-6 12:00-14:00")), url="https://www.marriott.com/de/hotels/zrhzs-sheraton-zurich-hotel/dining/"),
     # Puls 5, Giessereistrasse 18 – Lokale und Mittagszeiten laut puls5.ch/restaurants
     Fixed("Pizzeria Fortuna", "puls5", "Pizza, Pasta, Mittagsmenü wechselt wöchentlich", "ChIJlRgaGhILkEcRU8Z2JAqh3Gg",
-          Hours(_days("0-4 11:00-14:00")), changing=True, url="https://puls5.ch/restaurants"),
+          Hours(_days("0-4 11:00-14:00")), changing=True, url="https://www.restaurant-fortuna.ch/"),
     Fixed("Angkor", "puls5", "asiatisch: Kambodscha, Thai, Japan", "ChIJmXpx0UAKkEcRgXAl-W1ymbM",
-          Hours(_days("0-4 11:30-14:00")), url="https://puls5.ch/restaurants"),
+          Hours(_days("0-4 11:30-14:00")), url="http://www.restaurant-angkor.ch/"),
     Fixed("Marmar", "puls5", "orientalisch, Mezze", "ChIJPXRIP0ALkEcR3MkFNpdlZnU",
-          Hours(_days("0-4 10:30-21:00")), url="https://puls5.ch/restaurants"),
+          Hours(_days("0-4 10:30-21:00")), url="https://www.mar-mar.ch/"),
     Fixed("La Penisola", "puls5", "Paninoteca, Pizza – to go", "ChIJmXpx0UAKkEcRX6mqve1JEHE",
           Hours(_days("0-4 10:00-20:00")), seats=False, url="https://puls5.ch/restaurants"),
     Fixed("Noodle House", "puls5", "asiatische Nudeln, Lunch-Buffet", "ChIJ1aYCGKYLkEcRabDALtn2bbI",
           Hours(_days("0-4 11:30-15:00")), url="https://puls5.ch/restaurants"),
     Fixed("The Flave Of Zurich", "andere", "im Novotel, Burger, Brasato", "ChIJZVdqdVgLkEcROpYGNHNxQXA",
-          Hours(_days("0-6 07:00-23:00"))),
+          Hours(_days("0-6 07:00-23:00")), url="https://www.zuerich.com/en/visit/restaurants/the-flave-of-zurich"),
     Fixed("Nooch Steinfels", "asia", "Asian Kitchen, Sushi", "ChIJyxjjDEAKkEcRpPZ0Vwvz-as",
           Hours(_days("0-5 11:00-23:00") | _days("6-6 12:00-22:00")), url="https://www.nooch.ch/de/zuerich-steinfels"),
 ]
@@ -285,3 +287,10 @@ _WALK_M = {
     "Pizzeria Fortuna": 844, "Angkor": 818, "Marmar": 800, "La Penisola": 763, "Noodle House": 813, "The Flave Of Zurich": 880, "Nooch Steinfels": 1272,
 }
 WALK = {k: (max(1, round(m / WALK_M_PER_MIN)), m) for k, m in _WALK_M.items()}
+
+
+def maps_url(name: str, place_id: Optional[str]) -> str:
+    """Google-Maps-Eintrag des Lokals (wenn es keine eigene Website gibt)."""
+    from urllib.parse import quote
+    u = "https://www.google.com/maps/search/?api=1&query=" + quote(name + ", Zürich")
+    return u + ("&query_place_id=" + place_id if place_id else "")

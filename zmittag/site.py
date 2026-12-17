@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from . import cards
-from .config import COORDS, FIXED, GROUPS, HOURS, OFFICE_LATLNG, VENUE_BY_ID, WALK
+from .config import maps_url, COORDS, FIXED, GROUPS, HOURS, OFFICE_LATLNG, VENUE_BY_ID, WALK
 from .models import Dish, VenueDay
 
 HERE = Path(__file__).resolve().parent
@@ -93,6 +93,7 @@ def build_data(days: list[VenueDay], d: date,
             "dishes": [_dish(x, image) for x in vd.dishes] if vd.ok else [],
             "minPrice": _min_price(vd.dishes) if vd.ok and vd.open else None,
             "seats": vd.venue_id != "foodtrucks",
+            "web": v.url or maps_url(v.name, v.place_id), "webMaps": not v.url,
         })
     menus = load_menus()
     for f in FIXED:
@@ -111,6 +112,7 @@ def build_data(days: list[VenueDay], d: date,
             "status": "" if h else "Heute geschlossen.", "route": f.route, "dishes": md,
             "minPrice": min(prices) if prices else None, "seats": f.seats, "changing": f.changing,
             "source": m.get("source") or f.url, "menuNote": m.get("note", ""), "menuAsOf": m.get("as_of", ""),
+            "web": f.url or maps_url(f.name, f.place_id), "webMaps": not f.url,
         })
     return {
         "date": d.isoformat(), "dateLabel": cards.de_date(d),

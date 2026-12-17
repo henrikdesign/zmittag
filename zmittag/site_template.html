@@ -181,7 +181,6 @@ a{color:inherit}
     <button id="f-today" data-f="today" aria-pressed="true">Heute offen</button>
     <button id="f-open" data-f="open" aria-pressed="false">Jetzt offen</button>
     <button id="f-daily" data-f="daily" aria-pressed="false">Mit Tagesmenü</button>
-    <button id="f-veg" data-f="veg" aria-pressed="false">Vegi</button>
     <button id="f-seats" data-f="seats" aria-pressed="false" title="Lokale mit Sitzplätzen – ohne reine Take-aways und Foodtrucks">Vor Ort essen</button>
     <button id="f-all" data-f="all" aria-pressed="false">Alle</button>
    </div>
@@ -399,7 +398,8 @@ function popHTML(p) {
    ${p.note ? `<div class="d" style="font-size:12px;color:#888;margin-top:6px">${esc(p.note)}</div>` : ""}
    <div class="acts"><button class="like" id="popLike" aria-pressed="${mine.has(p.id)}">👍 ${n || ""} Mag ich</button>
    ${p.route ? `<a href="${esc(p.route)}" target="_blank" rel="noopener">Fussweg ab Nose</a>` : ""}
-   ${p.source ? `<a href="${esc(p.source)}" target="_blank" rel="noopener">${p.kind === "fixed" ? "Website" : "Original"}</a>` : ""}</div>`;
+   ${p.web ? `<a href="${esc(p.web)}" target="_blank" rel="noopener">${p.webMaps ? "Google Maps" : "Website"}</a>` : ""}
+   ${p.source && p.source !== p.web ? `<a href="${esc(p.source)}" target="_blank" rel="noopener">${p.kind === "fixed" ? "Speisekarte" : "Menü (Quelle)"}</a>` : ""}</div>`;
 }
 function refreshPop() {
   const p = places.find(x => x.id === selected); if (!p) return;
@@ -444,7 +444,7 @@ setInterval(() => { if (filter === "open") { renderList(); } }, 60000);
 const visible = p => filter === "all" ? true : filter === "today" ? p.open : filter === "open" ? openNow(p)
   : filter === "daily" ? (p.kind === "daily" && p.open && p.dishes.length > 0)
   : filter === "seats" ? (p.open && p.seats !== false)
-  : (p.open && (p.dishes.some(d => d.veg) || /vegan|vegi/i.test(p.hint || "")));
+  : p.open;
 const SORT = {
   walk: (a, b) => a.walk - b.walk || a.name.localeCompare(b.name, "de"),
   name: (a, b) => a.name.localeCompare(b.name, "de"),
