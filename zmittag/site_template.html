@@ -320,6 +320,10 @@ for (let i = 0; i < places.length; i++) for (let j = i + 1; j < places.length; j
   if (d < 20) { const ang = d ? Math.atan2(b._y - a._y, b._x - a._x) : j; const push = (20 - d) / 2;
     a._x -= Math.cos(ang) * push; a._y -= Math.sin(ang) * push; b._x += Math.cos(ang) * push; b._y += Math.sin(ang) * push; }
 }
+// Kein Pin direkt auf dem Nose-Punkt: zu nahe Pins (z. B. Salotto im selben Haus) ein Stück wegschieben
+for (const p of places) { if (p.kind === "trucks") continue;
+  // rechts neben dem Punkt steht das Logo: solche Pins kommen direkt über den Nose-Punkt
+  if (Math.hypot(p._x, p._y) < 40) { p._x = 0; p._y = -30; } }
 const pinEls = {};
 for (const p of places) {
   const g = el("g", {class:"pin", tabindex:"0", role:"button", "aria-label":p.name}, gPins);
