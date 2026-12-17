@@ -82,7 +82,8 @@ a{color:inherit}
 
 <style>
 .mapwrap{position:relative;height:62vh;min-height:380px;background:#050505;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;touch-action:none}
-#map{width:100%;height:100%;display:block;cursor:grab}
+#map{width:100%;height:100%;display:block;cursor:grab;user-select:none;-webkit-user-select:none}
+.mapwrap text{user-select:none;-webkit-user-select:none}
 #map.drag{cursor:grabbing}
 .ctrl{position:absolute;right:12px;top:12px;display:grid;gap:6px;z-index:3}
 .ctrl button{width:44px;height:44px;background:#000;border:1px solid #444;font-size:20px;line-height:1}
@@ -184,7 +185,7 @@ a{color:inherit}
   </div>
  </div>
  <div class="rows" id="rows"></div>
- <p class="foot" id="foot">Preise in CHF (Mensen: Preis für Externe), „ab“ = günstigstes Hauptgericht. Feste Karten sind von den Websites der Lokale übernommen (Stand im Fenster). „Vor Ort essen“ blendet reine Take-aways und Foodtrucks aus. Gehzeit: Fussweg ab Nose, berechnet mit einem Routenplaner auf OpenStreetMap-Daten. Beliebtheit = 👍 von Kolleginnen und Kollegen. Angaben ohne Gewähr – massgebend ist das Angebot vor Ort.</p>
+ <p class="foot" id="foot">Preise in CHF (Mensen: Preis für Externe), „ab“ = günstigstes Hauptgericht. Feste Karten sind von den Websites der Lokale übernommen (Stand im Fenster). „Vor Ort essen“ blendet reine Take-aways und Foodtrucks aus. Gehzeit: Fussweg ab Nose, berechnet mit einem Routenplaner auf OpenStreetMap-Daten. Beliebtheit = 👍 von Kolleginnen und Kollegen. Angaben ohne Gewähr – massgebend ist das Angebot vor Ort. <span id="fontinfo"></span></p>
 </section>
 
 <script>
@@ -510,6 +511,12 @@ $("wheel-go").addEventListener("click", wGo);
 $("wheel").addEventListener("click", e => { if (e.target.id === "wheel") wClose(); });
 document.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => { if (!wSpin) { wMode = b.dataset.w; wDraw(); } }));
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("wheel").classList.contains("on")) wClose(); });
+// Welche Schrift ist aktiv? (lokal installierte Helvetica Neue LT Pro oder Ersatzschrift)
+(async () => {
+  let ok = false;
+  try { await document.fonts.load('300 16px "Nose Helvetica"'); ok = [...document.fonts].some(f => f.family.replace(/"/g, "") === "Nose Helvetica" && f.status === "loaded"); } catch (e) {}
+  $("fontinfo").textContent = ok ? "Schrift: Helvetica Neue LT Pro (auf diesem Gerät installiert)." : "Schrift: Ersatzschrift (Helvetica Neue LT Pro ist auf diesem Gerät nicht installiert oder nicht freigegeben).";
+})();
 sync(); home(); renderList();
 const h = decodeURIComponent(location.hash.slice(1));
 if (places.some(p => p.id === h)) open(h, true);
