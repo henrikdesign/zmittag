@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 import re
 import math
+import unicodedata
 from datetime import date
 from pathlib import Path
 from typing import Callable, Optional
@@ -74,6 +75,31 @@ def _menu_dishes(m: dict) -> list[dict]:
     return out
 
 
+def truck_id(name: str) -> str:
+    """Gleiche ID wie im Browser (truckId), damit Bewertungen am Truck hängen, nicht am Wochentag."""
+    base = unicodedata.normalize("NFD", name.split(" (")[0].lower())
+    return "truck-" + re.sub(r"[^a-z0-9]+", "-", base).strip("-")
+
+
+def _split_trucks(places: list[dict]) -> list[dict]:
+    """Jeder Foodtruck wird ein eigener Eintrag (eigener Pin, eigene Bewertung).
+    Ohne Trucks (z. B. Semesterferien) bleibt der Sammeleintrag mit Status stehen."""
+    out = []
+    for p in places:
+        if p["id"] != "foodtrucks" or not p["dishes"]:
+            out.append(p)
+            continue
+        for i, d in enumerate(p["dishes"]):
+            m = re.match(r"(.+?)\s*\((.+)\)\s*$", d["name"])
+            name, hint = (m.group(1), m.group(2)) if m else (d["name"], "")
+            out.append({**p, "id": truck_id(d["name"]), "name": name, "short": name, "hint": hint,
+                        "group": "Foodtruck vor dem Toni-Areal",
+                        # nebeneinander aufgereiht, ca. 12 m Abstand
+                        "lng": round(p["lng"] + (i - (len(p["dishes"]) - 1) / 2) * 0.00016, 7),
+                        "dishes": [], "note": ""})
+    return out
+
+
 def build_data(days: list[VenueDay], d: date,
                image: Callable[[Optional[str]], Optional[str]] = lambda u: u,
                weather: Optional[dict] = None) -> dict:
@@ -95,6 +121,7 @@ def build_data(days: list[VenueDay], d: date,
             "seats": vd.venue_id != "foodtrucks",
             "web": v.url or maps_url(v.name, v.place_id), "webMaps": not v.url,
         })
+    places = _split_trucks(places)
     menus = load_menus()
     for f in FIXED:
         lat, lng = COORDS[f.name]
