@@ -37,7 +37,7 @@ a{color:inherit}
 .top .side{grid-column:2;grid-row:1/3}
 @media(max-width:560px){.top .lead{display:contents}.top .brand{grid-column:1;grid-row:1}.top .side{grid-row:1}.top .day{grid-column:1/-1;grid-row:2;font-size:clamp(26px,8vw,34px)}}
 .brand{display:flex;align-items:baseline;gap:.3em;font-size:28px;line-height:1}
-.brand .n{height:.53em;width:auto;aspect-ratio:75/19.8;display:block;margin-bottom:-.02em}
+.brand .n{height:.52em;width:auto;aspect-ratio:75/18.6;display:block;overflow:visible}
 .brand .z{color:#c8c8c8}
 .day{color:#fff;font-size:clamp(30px,5vw,56px);margin-top:10px}
 .wx{text-decoration:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;font-size:12px;line-height:16px;color:var(--sub);white-space:nowrap}
@@ -79,7 +79,7 @@ a{color:inherit}
 <header class="wrap">
  <div class="top">
   <div class="lead">
-   <div class="brand"><svg class="n" viewBox="0 6.2 75 19.8" role="img" aria-label="nose"><path fill="#e10e15" d="M0,6.8h4.8v2.6h0c1.3-2.1,3.5-3,5.6-3,5.4,0,6.8,3,6.8,7.6v11.4h-5v-10.5c0-3-.8-4.6-3.3-4.6s-4,1.5-4,5.3v9.6H0V6.8ZM28,6.4c5.9,0,9.6,3.9,9.6,9.7s-3.8,9.7-9.6,9.7-9.6-3.9-9.6-9.7,3.7-9.7,9.6-9.7M28,22c3.5,0,4.6-2.9,4.6-5.9s-1.1-5.9-4.6-5.9-4.5,2.9-4.5,5.9,1.1,5.9,4.5,5.9M43.1,19.3c0,2.2,2,3,3.9,3s3.3-.6,3.3-2.3-2.1-2.1-5.7-2.8c-2.9-.7-5.9-1.6-5.9-4.9,0-4.7,4.1-5.9,8.1-5.9s7.7,1.4,8.2,5.9h-4.8c0-2-1.6-2.5-3.5-2.5s-2.8.2-2.8,1.8,2.9,2.1,5.7,2.7c2.9.7,5.9,1.8,5.9,5.2s-4.2,6.4-8.4,6.4-8.6-1.6-8.7-6.4h4.8v-.2h0ZM61.2,17.3c0,3.3,1.6,4.7,4.6,4.7s3.8-1.3,4-2.3h4.5c-1.4,4.3-4.5,6.2-8.7,6.2s-9.5-4-9.5-9.7,3.9-9.7,9.5-9.7,9.4,5.3,9,10.9h-13.4ZM69.5,14.1c-.5-2.6-1.5-3.9-4.1-3.9s-4.1,2.5-4.2,3.9h8.3Z"/></svg><span class="z">zmittag</span></div>
+   <div class="brand"><svg class="n" viewBox="0 6.8 75 18.6" role="img" aria-label="nose"><path fill="#e10e15" d="M0,6.8h4.8v2.6h0c1.3-2.1,3.5-3,5.6-3,5.4,0,6.8,3,6.8,7.6v11.4h-5v-10.5c0-3-.8-4.6-3.3-4.6s-4,1.5-4,5.3v9.6H0V6.8ZM28,6.4c5.9,0,9.6,3.9,9.6,9.7s-3.8,9.7-9.6,9.7-9.6-3.9-9.6-9.7,3.7-9.7,9.6-9.7M28,22c3.5,0,4.6-2.9,4.6-5.9s-1.1-5.9-4.6-5.9-4.5,2.9-4.5,5.9,1.1,5.9,4.5,5.9M43.1,19.3c0,2.2,2,3,3.9,3s3.3-.6,3.3-2.3-2.1-2.1-5.7-2.8c-2.9-.7-5.9-1.6-5.9-4.9,0-4.7,4.1-5.9,8.1-5.9s7.7,1.4,8.2,5.9h-4.8c0-2-1.6-2.5-3.5-2.5s-2.8.2-2.8,1.8,2.9,2.1,5.7,2.7c2.9.7,5.9,1.8,5.9,5.2s-4.2,6.4-8.4,6.4-8.6-1.6-8.7-6.4h4.8v-.2h0ZM61.2,17.3c0,3.3,1.6,4.7,4.6,4.7s3.8-1.3,4-2.3h4.5c-1.4,4.3-4.5,6.2-8.7,6.2s-9.5-4-9.5-9.7,3.9-9.7,9.5-9.7,9.4,5.3,9,10.9h-13.4ZM69.5,14.1c-.5-2.6-1.5-3.9-4.1-3.9s-4.1,2.5-4.2,3.9h8.3Z"/></svg><span class="z">zmittag</span></div>
    <h1 class="day" id="day"></h1>
   </div>
   <div class="side">
@@ -239,6 +239,19 @@ const NS = "http://www.w3.org/2000/svg";
 const WCOL = [["#e30003", "#fff"], ["#64dbe4", "#000"], ["#7100cb", "#fff"], ["#e4de00", "#000"], ["#e400e4", "#fff"], ["#d0c597", "#000"], ["#bc00d7", "#fff"], ["#e48420", "#000"]];   // Farben der animierten Nose-Marke (nose.ch)
 const places = D.places || [];
 $("day").textContent = D.dateLabel || "";
+// Logo und "zmittag": das n des Logos genau so hoch wie das z – gemessen in der tatsächlich geladenen Schrift
+function fitBrand() {
+  try {
+    const z = document.querySelector(".brand .z"), logo = document.querySelector(".brand .n");
+    const c = document.createElement("canvas").getContext("2d"), cs = getComputedStyle(z);
+    c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const m = c.measureText("z"), zh = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+    // Bildausschnitt = genau das n (6.8 bis 25.4): Bildhöhe = Höhe des z, Unterkante = Grundlinie
+    if (zh > 0) logo.style.height = zh.toFixed(2) + "px";
+  } catch (e) {}
+}
+fitBrand();
+document.fonts?.ready.then(fitBrand);
 $("credit").textContent = M.credit || "";
 
 // ---------- Wetter
