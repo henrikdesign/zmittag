@@ -279,8 +279,8 @@ const offT = el("text", {fill:"#fff", "font-weight":"600"}, off); offT.textConte
 for (const p of places) { [p._x, p._y] = P(p.lat, p.lng); }
 // Foodtrucks stehen am selben Ort: als Stapel untereinander zeigen, Abstand in Bildschirm-Pixeln (siehe apply)
 const truckStack = places.filter(p => p.kind === "trucks");
-// nach oben gestapelt, weg von Molki und Tonino
-truckStack.forEach((p, i) => { p._ax = p._x; p._ay = p._y; p._dy = -(truckStack.length - 1 - i) * 22; });
+// nach oben gestapelt, weg von Molki und Tonino, leicht schräg parallel zur Strasse daneben (ca. 25° aus der Senkrechten)
+truckStack.forEach((p, i) => { const k = truckStack.length - 1 - i; p._ax = p._x; p._ay = p._y; p._dx = k * 22 * 0.42; p._dy = -k * 22 * 0.91; });
 for (let i = 0; i < places.length; i++) for (let j = i + 1; j < places.length; j++) {
   const a = places[i], b = places[j], d = Math.hypot(a._x - b._x, a._y - b._y);
   if (a.kind === "trucks" && b.kind === "trucks") continue;
@@ -314,7 +314,7 @@ function home() {
 function apply() {
   svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
   const s = scale();
-  for (const p of truckStack) { p._x = p._ax; p._y = p._ay + p._dy * s;
+  for (const p of truckStack) { p._x = p._ax + p._dx * s; p._y = p._ay + p._dy * s;
     const c = pinEls[p.id].querySelector(".dot"); c.setAttribute("cx", p._x); c.setAttribute("cy", p._y); }
   for (const g of Object.values(pinEls)) {
     const c = g.querySelector(".dot"), t = g.querySelector("text"), b = +c.dataset.base;
