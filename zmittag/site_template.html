@@ -163,7 +163,7 @@ a{color:inherit}
 .row .num small{display:block;color:var(--sub);font-size:11px}
 .row.off{opacity:.45}
 @media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) auto auto auto;gap:4px 10px}.row .sub{grid-column:1/-1;order:5}}
-.foot{font-size:12px;color:#777;padding:22px 0 40px;max-width:80ch}
+.foot{font-size:12px;color:#777;padding:22px 0 12px;max-width:80ch}
 </style>
 <section class="wrap" aria-label="Liste">
  <div class="listhead">
@@ -185,7 +185,8 @@ a{color:inherit}
   </div>
  </div>
  <div class="rows" id="rows"></div>
- <p class="foot" id="foot">Preise in CHF (Mensen: Preis für Externe), „ab“ = günstigstes Hauptgericht. Feste Karten sind von den Websites der Lokale übernommen (Stand im Fenster). „Vor Ort essen“ blendet reine Take-aways und Foodtrucks aus. Gehzeit: Fussweg ab Nose, berechnet mit einem Routenplaner auf OpenStreetMap-Daten. Beliebtheit = 👍 von Kolleginnen und Kollegen. Angaben ohne Gewähr – massgebend ist das Angebot vor Ort. <span id="fontinfo"></span></p>
+ <p class="foot" id="foot">Preise in CHF (Mensen: Preis für Externe), „ab“ = günstigstes Hauptgericht. Feste Karten sind von den Websites der Lokale übernommen (Stand im Fenster). „Vor Ort essen“ blendet reine Take-aways und Foodtrucks aus. Gehzeit: Fussweg ab Nose, berechnet mit einem Routenplaner auf OpenStreetMap-Daten. Beliebtheit = 👍 von Kolleginnen und Kollegen. Angaben ohne Gewähr – massgebend ist das Angebot vor Ort.</p>
+ <p id="fontinfo" style="font-size:13px;color:#ccc;border:1px solid #444;display:inline-block;padding:6px 10px;margin:0 0 40px"></p>
 </section>
 
 <script>
