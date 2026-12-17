@@ -14,7 +14,9 @@
 @font-face{font-family:"Nose Helvetica";font-weight:500;src:local("HelveticaNeueLTPro-Md"),local("Helvetica Neue LT Pro 65 Medium")}
 @font-face{font-family:"Nose Helvetica";font-weight:600;src:local("HelveticaNeueLTPro-Bd"),local("Helvetica Neue LT Pro 75 Bold")}
 @font-face{font-family:"Nose Helvetica";font-weight:700;src:local("HelveticaNeueLTPro-Bd"),local("Helvetica Neue LT Pro 75 Bold")}
-:root{color-scheme:dark;--bg:#000;--ink:#fff;--sub:#aaa;--line:#333;--red:#f00000;--panel:#111}
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--sub:#aaa;--line:#333;--red:#f00000;--panel:#111;--fill:#1a1a1a;--fill2:#2a2a2a;--r:10px}
+html{scrollbar-width:thin;scrollbar-color:#3a3a3a transparent}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#3a3a3a;border-radius:8px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "Nose Helvetica","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.6px;overflow-x:clip}
 h1,h2,h3{font-weight:300;line-height:1.05;margin:0}
@@ -31,7 +33,9 @@ a{color:inherit}
 <body>
 
 <style>
-.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:16px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0 16px;padding-top:18px;padding-bottom:16px}
+.top .side{grid-column:2;grid-row:1/3}
+@media(max-width:560px){.top .lead{display:contents}.top .brand{grid-column:1;grid-row:1}.top .side{grid-row:1}.top .day{grid-column:1/-1;grid-row:2;font-size:clamp(26px,8vw,34px)}}
 .brand{display:flex;align-items:baseline;gap:9px;font-size:24px}
 .brand .n{color:#e10e15;font-weight:600;letter-spacing:-.5px}
 .brand .z{color:#c8c8c8}
@@ -49,29 +53,32 @@ a{color:inherit}
 .spinbtn:hover{color:var(--ink)}
 .wheel-dlg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;padding:16px}
 .wheel-dlg.on{display:flex}
-.wheel-box{background:#000;border:1px solid var(--line);width:min(560px,100%);max-height:100%;overflow:auto;overflow-x:hidden;padding:20px;position:relative;text-align:center}
+.wheel-box{background:#0d0d0d;border:0;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.7);width:min(560px,100%);max-height:100%;overflow:auto;overflow-x:hidden;padding:20px;position:relative;text-align:center}
 .wheel-box h2{font-size:26px;text-align:left;padding-right:44px}
 .wheel-box h2 span{color:#64dbe4}
-.wheel-box .x{position:absolute;right:12px;top:12px;width:40px;height:40px;background:none;border:1px solid #444;font-size:18px}
+.wheel-box .x,.pop .x{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--fill);border:0;font-size:20px;line-height:1;color:var(--sub);display:flex;align-items:center;justify-content:center}
+.wheel-box .x:hover,.pop .x:hover{background:var(--fill2);color:var(--ink)}
 .wheel-stage{position:relative;width:min(440px,100%,calc(100vh - 290px));min-width:240px;margin:12px auto 8px;aspect-ratio:1;overflow:hidden}
 .wheel-stage svg.w{width:100%;height:100%;display:block;transition:transform 4.2s cubic-bezier(.12,.72,.08,1)}
 .wheel-stage .ptr{position:absolute;left:50%;top:0;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid #fff;filter:drop-shadow(0 2px 2px #000)}
 .wheel-stage .hub{position:absolute;left:50%;top:50%;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#000;border:2px solid #fff;color:#fff;font-size:clamp(13px,3.4vw,17px);display:flex;align-items:center;justify-content:center}
 .wheel-stage .hub:disabled{opacity:.6;cursor:default}
 .wheel-res{min-height:96px;font-size:15px;color:var(--sub)}
-.wheel-res b{display:block;font-weight:300;font-size:30px;color:#e30003;margin-bottom:4px}
-.wheel-res button{margin-top:10px;background:#e30003;border:0;color:#fff;padding:10px 16px}
+.wheel-res b{display:block;font-weight:300;font-size:32px;color:var(--ink);margin-bottom:4px}
+.wheel-res button{margin-top:12px;background:#e30003;border:0;border-radius:999px;color:#fff;padding:10px 20px}
+.wheel-res button:hover{background:#ff2a2a}
 .wheel-opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:13px;margin-bottom:6px}
-.wheel-opts button{background:none;border:1px solid #444;padding:6px 10px;color:var(--sub)}
-.wheel-opts button[aria-pressed="true"]{border-color:#bc00d7;background:#bc00d7;color:#fff}
+.wheel-opts button{background:var(--fill);border:0;border-radius:999px;padding:7px 14px;color:var(--sub)}
+.wheel-opts button:hover{color:var(--ink)}
+.wheel-opts button[aria-pressed="true"]{background:#fff;color:#000}
 @media (max-width:560px){.side{gap:12px}.spinbtn svg,.wx svg{width:40px;height:40px}.spinbtn span{display:none}}
-.warn{display:none;border:1px solid var(--red);color:var(--ink);padding:10px 14px;margin:0 0 14px;font-size:15px}
+.warn{display:none;border:0;border-left:3px solid var(--red);background:#1a0606;color:var(--ink);padding:10px 14px;margin:0 0 14px;font-size:15px}
 .warn.on{display:flex;gap:10px;align-items:center}
 .warn b{color:var(--red)}
 </style>
 <header class="wrap">
  <div class="top">
-  <div>
+  <div class="lead">
    <div class="brand"><span class="n">nose</span><span class="z">zmittag</span></div>
    <h1 class="day" id="day"></h1>
   </div>
@@ -89,9 +96,11 @@ a{color:inherit}
 .mapwrap text{user-select:none;-webkit-user-select:none}
 #map.drag{cursor:grabbing}
 .ctrl{position:absolute;right:12px;top:12px;display:grid;gap:6px;z-index:3}
-.ctrl button{width:44px;height:44px;background:#000;border:1px solid #444;font-size:20px;line-height:1}
-.ctrl button:hover{border-color:var(--ink)}
-.legend{position:absolute;left:max(20px,calc((100% - 1440px) / 2 + 20px));top:12px;font-size:12px;color:var(--sub);display:flex;gap:14px;flex-wrap:wrap;background:rgba(0,0,0,.65);padding:6px 10px;z-index:2}
+.ctrl{gap:0;background:rgba(26,26,26,.92);border-radius:var(--r);overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+.ctrl button{width:40px;height:40px;background:none;border:0;font-size:20px;line-height:1;color:#ddd}
+.ctrl button+button{border-top:1px solid #2c2c2c}
+.ctrl button:hover{background:var(--fill2);color:#fff}
+.legend{position:absolute;left:max(20px,calc((100% - 1440px) / 2 + 20px));top:12px;font-size:12px;color:var(--sub);display:flex;gap:14px;flex-wrap:wrap;padding:4px 0;z-index:2;text-shadow:0 0 4px #000,0 0 8px #000}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .credit{position:absolute;right:12px;bottom:8px;font-size:11px;color:#777;z-index:2}
 .pin{cursor:pointer}
@@ -99,35 +108,34 @@ a{color:inherit}
 .pin.dim{opacity:.22}
 .pin text,.office text,.street{pointer-events:none;paint-order:stroke;stroke:#000}
 .pin text{fill:#fff}
-.street{fill:#8a8a8a}
+.street{fill:#777;font-size:11px;letter-spacing:.3px}
 /* Popup */
-.pop{position:absolute;z-index:4;width:340px;max-height:calc(100% - 24px);overflow-y:auto;overflow-x:hidden;background:#0d0d0d;border:1px solid #444;box-shadow:0 8px 30px rgba(0,0,0,.6);padding:16px 16px 12px;display:none}
-.pop.on{display:block}
-.pop .x{position:absolute;right:6px;top:4px;background:none;border:0;font-size:24px;width:40px;height:40px;color:var(--sub)}
-.pop .x:hover{color:var(--ink)}
-.pop h2{color:var(--red);font-size:26px;padding-right:30px}
-.pop .menu{max-height:min(46vh,380px);overflow-y:auto;overscroll-behavior:contain;border-bottom:1px solid #222;margin-right:-6px;padding-right:6px}
-.pop .menu h3.sec{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--sub);font-weight:600;margin:12px 0 2px}
+.pop{position:absolute;z-index:4;width:340px;max-height:calc(100% - 24px);overflow:hidden;background:#121212;border:0;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.7);padding:16px 16px 12px;display:none}
+.pop.on{display:flex;flex-direction:column}
+.pop .body{overflow-y:auto;overflow-x:hidden;min-height:0;flex:1 1 auto;overscroll-behavior:contain;margin-right:-8px;padding-right:8px}
+.pop h2{color:var(--red);font-size:26px;padding-right:40px}
+.pop .menu{border-bottom:1px solid #222}
+.pop .menu h3.sec{font-size:13px;letter-spacing:.4px;color:var(--sub);font-weight:600;margin:14px 0 2px}
 .pop .menu .dish{grid-template-columns:minmax(0,1fr)}
 .pop .mnote{font-size:11px;color:#888;margin-top:6px}
 .pop .meta{color:var(--sub);font-size:13px;margin:6px 0 10px}
-.pop .acts{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0 4px;font-size:14px}
+.pop .acts{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:0;padding-top:12px;border-top:1px solid #222;font-size:14px;flex:none}
 .pop .acts a{text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:1px}
 .pop .acts a:hover{color:var(--red);border-color:var(--red)}
-.vote{background:none;border:1px solid #555;color:#fff;width:40px;height:36px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.vote{background:var(--fill);border:0;border-radius:50%;color:#fff;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .vote svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linejoin:round}
 .vote.down svg{transform:rotate(180deg)}
-.vote[aria-pressed=true]{border-color:#fff}
+.vote[aria-pressed=true]{background:#3a3a3a}
 .vote[aria-pressed=true] svg{fill:#fff}
-.vote:hover{border-color:#fff}
+.vote:hover{background:var(--fill2)}
 .votes{display:inline-flex;gap:6px;align-items:center;flex:0 0 auto}
 .score{min-width:44px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px;color:#fff}
 .score i{flex:0 0 auto;display:inline-block;width:12px;height:12px;border-radius:50%;box-sizing:border-box}
 .score.big i{width:16px;height:16px}
-@media(max-width:700px){.pop{left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto;max-height:70%}}
+@media(max-width:700px){.pop{left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto;max-height:72%}}
 .dish{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid #222}
 .dish.noimg{grid-template-columns:minmax(0,1fr)}
-.dish img{width:72px;height:54px;object-fit:cover;display:block;background:#222}
+.dish img{width:72px;height:54px;object-fit:cover;display:block;background:#222;border-radius:6px}
 .dish .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .dish .p{white-space:nowrap}
 .dish .d{color:var(--sub);font-size:13px}
@@ -140,7 +148,7 @@ a{color:inherit}
   <button class="x" id="wheel-x" type="button" aria-label="Schliessen">×</button>
   <div class="wheel-stage"><svg class="w" id="wheel-svg" viewBox="-100 -100 200 200" aria-hidden="true"></svg><div class="ptr"></div><button class="hub" id="wheel-go" type="button">Drehen</button></div>
   <div class="wheel-opts" role="group" aria-label="Was kommt aufs Rad">
-   <button type="button" data-w="open">Alle offenen</button><button type="button" data-w="near">≤ 10 Min.</button>
+   <button type="button" data-w="open">Alle offenen</button><button type="button" data-w="near">Bis 10 Min.</button><button type="button" id="wheel-new">Neu mischen</button>
   </div>
   <div class="wheel-res" id="wheel-res" aria-live="polite"></div>
  </div>
@@ -158,12 +166,12 @@ a{color:inherit}
 .listhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 30px;padding:26px 0 8px}
 .listhead h2{color:var(--red);font-size:clamp(28px,3.5vw,44px)}
 .opts{display:flex;flex-direction:column;gap:2px;align-items:stretch}
-@media(max-width:700px){.opts{align-items:flex-start}}
 .seg{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center;font-size:15px}
 .seg span{color:var(--sub);font-size:12px;flex:0 0 64px}
 .seg button{background:none;border:0;border-bottom:1px solid transparent;padding:8px 0 3px;min-height:40px}
 .seg button[aria-pressed=true]{border-bottom-color:var(--ink)}
 .seg button:hover{color:var(--red)}
+@media(max-width:700px){.opts{align-items:stretch;width:100%}.seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 16px;margin:0 -20px;padding:0 20px}.seg::-webkit-scrollbar{display:none}.seg span{flex:0 0 auto;margin-right:2px}.seg button{flex:0 0 auto;white-space:nowrap}}
 .rows{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) 90px 70px 56px;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #1d1d1d;padding:12px 0;min-height:52px}
 .row:hover .nm{color:var(--red)}
@@ -174,7 +182,14 @@ a{color:inherit}
 .row .num small{display:block;color:var(--sub);font-size:11px}
 .row.off{opacity:.45}
 @media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) auto auto auto;gap:4px 10px}.row .sub{grid-column:1/-1;order:5}}
-.foot{font-size:12px;color:#777;padding:22px 0 12px;max-width:80ch}
+.foot{font-size:13px;color:#888;padding:22px 0 6px;max-width:80ch}
+.more{font-size:12px;color:#777;max-width:80ch;margin:0 0 40px}
+.more summary{cursor:pointer;color:#999;padding:4px 0;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"+ "}
+.more[open] summary::before{content:"– "}
+.more summary:hover{color:var(--ink)}
+.more p{margin:6px 0}
 </style>
 <section class="wrap" aria-label="Liste">
  <div class="listhead">
@@ -195,8 +210,13 @@ a{color:inherit}
   </div>
  </div>
  <div class="rows" id="rows"></div>
- <p class="foot" id="foot">Preise in CHF (Mensen: Preis für Externe), „ab“ = günstigstes Hauptgericht. Speisekarten stammen von den Websites der Lokale (Stand im Fenster). „Vor Ort essen“ blendet reine Take-aways und Foodtrucks aus. Gehzeit: Fussweg ab Nose, berechnet mit einem Routenplaner auf OpenStreetMap-Daten. Beliebtheit = Daumen hoch minus Daumen runter von Kolleginnen und Kollegen; der Farbkreis zeigt den Anteil Daumen hoch (rot = wenige, dunkelgrün = fast alle). Angaben ohne Gewähr – massgebend ist das Angebot vor Ort.</p>
- <p id="fontinfo" style="font-size:13px;color:#ccc;border:1px solid #444;display:inline-block;padding:6px 10px;margin:0 0 40px"></p>
+ <p class="foot" id="foot">Angaben ohne Gewähr – massgebend ist das Angebot vor Ort.</p>
+ <details class="more"><summary>Wie funktioniert das?</summary>
+  <p>Preise in CHF (Mensen: Preis für Externe), „ab“ = günstigstes Hauptgericht. Speisekarten stammen von den Websites der Lokale (Stand im Fenster). „Vor Ort essen“ blendet reine Take-aways und Foodtrucks aus.</p>
+  <p>Gehzeit: Fussweg ab Nose, berechnet mit einem Routenplaner auf OpenStreetMap-Daten. Wetter: Open-Meteo, 11–14 Uhr; Klick aufs Wetter öffnet MeteoSchweiz.</p>
+  <p>Beliebtheit = Daumen hoch minus Daumen runter von Kolleginnen und Kollegen; der Farbkreis zeigt den Anteil Daumen hoch (rot = wenige, dunkelgrün = fast alle).</p>
+  <p id="fontinfo"></p>
+ </details>
 </section>
 
 <script>
@@ -241,7 +261,7 @@ const svg = $("map");
 const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; };
 el("rect", {x:-5000, y:-5000, width:10000, height:10000, fill:"#050505"});
 const gMap = el("g", {}), gLab = el("g", {}), gPins = el("g", {});
-const STYLE = {p:["#0c160c",0,1], w:["#0c1a24",0,1], R:["#0f2230",34,0], m:["#2d2d2d",6,0], r:["#3d3d3d",2.5,0], M:["#5e5e5e",11,0]};
+const STYLE = {p:["#0b140b",0,1], w:["#0b1822",0,1], R:["#0e202d",34,0], m:["#222",4,0], r:["#333",2,0], M:["#3c3c3c",7,0]};
 const ways = (M.enc || "").split("\n").filter(Boolean).map(line => {
   const [k, n, s] = line.split("|"); let x = 0, y = 0;
   const pts = s.split(";").map(t => { const [dx, dy] = t.split(",").map(Number); x += dx; y += dy; return [x, y]; });
@@ -394,7 +414,7 @@ function scoreColor(id) { const n = upN(id) + downN(id); if (!n) return null; co
 function scoreDot(id, big) {
   const c = scoreColor(id), sc = score(id), n = upN(id) + downN(id);
   const label = n ? `${upN(id)}× hoch, ${downN(id)}× runter` : "noch keine Bewertung";
-  return `<span class="score${big ? " big" : ""}" title="${label}" aria-label="Bewertung: ${label}"><i style="${c ? "background:" + c : "border:1px solid #666"}"></i>${n ? (sc > 0 ? "+" : "") + sc : "–"}</span>`;
+  return `<span class="score${big ? " big" : ""}" title="${label}" aria-label="Bewertung: ${label}"><i style="${c ? "background:" + c : "border:1px solid #666"}"></i>${n ? (sc > 0 ? "+" : "") + sc : ""}</span>`;
 }
 const THUMB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10h4zm0 0 4-8c1.7 0 3 1.3 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.3 8A2 2 0 0 1 19.2 21H7"/></svg>';
 function localCounts() { for (const k in ups) delete ups[k]; for (const k in downs) delete downs[k];
@@ -454,8 +474,8 @@ function popHTML(p) {
   else if (p.dishes.length) body = p.dishes.map(dishHTML).join("");
   else if (p.changing) body = `<p class="closed">Wechselnde Tageskarte – steht nicht online. Am besten vor Ort schauen.</p>`;
   else body = `<p class="closed">Speisekarte noch nicht erfasst.</p>`;
-  return `<button class="x" id="popX" aria-label="Schliessen">×</button><h2 id="popTitle">${esc(p.name)}</h2><div class="meta">${meta}</div>${body}
-   ${p.note ? `<div class="d" style="font-size:12px;color:#888;margin-top:6px">${esc(p.note)}</div>` : ""}
+  return `<button class="x" id="popX" aria-label="Schliessen">×</button><h2 id="popTitle">${esc(p.name)}</h2><div class="meta">${meta}</div><div class="body" tabindex="-1">${body}
+   ${p.note ? `<div class="d" style="font-size:12px;color:#888;margin:6px 0 10px">${esc(p.note)}</div>` : ""}</div>
    <div class="acts">${p.status ? "" : votesHTML(p.id)}
    ${p.route ? `<a href="${esc(p.route)}" target="_blank" rel="noopener">Fussweg ab Nose</a>` : ""}
    ${p.web ? `<a href="${esc(p.web)}" target="_blank" rel="noopener">${p.webMaps ? "Google Maps" : "Website"}</a>` : ""}
@@ -463,7 +483,7 @@ function popHTML(p) {
 }
 function refreshPop() {
   const p = places.find(x => x.id === selected); if (!p) return;
-  const pop = $("pop"), y = pop.scrollTop; pop.innerHTML = popHTML(p); pop.scrollTop = y;
+  const pop = $("pop"), b0 = pop.querySelector(".body"), y = b0 ? b0.scrollTop : 0; pop.innerHTML = popHTML(p); const b1 = pop.querySelector(".body"); if (b1) b1.scrollTop = y;
   $("popX").onclick = close; pop.querySelectorAll("button[data-v]").forEach(b => b.onclick = () => vote(b.dataset.id, +b.dataset.v));
 }
 function placePop() {
@@ -520,9 +540,9 @@ function renderList() {
     return `<button class="row${p.open ? "" : " off"}" data-id="${esc(p.id)}">
       <span><span class="nm">${esc(p.name)}</span><br><span class="k">${kind}</span></span>
       <span class="sub">${esc(sub)}</span>
-      <span class="num">${p.minPrice != null ? "ab " + p.minPrice.toFixed(2) : "–"}<small>CHF</small></span>
+      <span class="num">${p.minPrice != null ? `ab ${p.minPrice.toFixed(2)}<small>CHF</small>` : ""}</span>
       <span class="num">${p.walk} Min.<small>zu Fuss</small></span>
-      <span class="num lk">${scoreDot(p.id)}</span></button>`;
+      <span class="num lk">${upN(p.id) + downN(p.id) ? scoreDot(p.id) : ""}</span></button>`;
   }).join("");
   for (const p of places) pinEls[p.id].classList.toggle("dim", !visible(p));
   $("rows").querySelectorAll("[data-id]").forEach(b => b.addEventListener("click", () => {
@@ -540,23 +560,30 @@ seg("data-s", v => sortBy = v); seg("data-f", v => filter = v);
 
 // ---------- Glücksrad
 const WCOL = [["#e30003", "#fff"], ["#64dbe4", "#000"], ["#7100cb", "#fff"], ["#e4de00", "#000"], ["#e400e4", "#fff"], ["#d0c597", "#000"], ["#bc00d7", "#fff"], ["#e48420", "#000"]];   // Farben der animierten Nose-Marke (nose.ch)
-let wMode = "open", wRot = 0, wSpin = false, wList = [];
-const wPick = () => places.filter(p => p.open && (wMode === "near" ? p.walk <= 10 : true))
-  .sort((a, b) => a.name.localeCompare(b.name, "de"));
+let wMode = "open", wRot = 0, wSpin = false, wList = [], wTotal = 0;
+// Höchstens 12 Felder, sonst wird das Rad unlesbar: bei mehr Lokalen werden 12 zufällig gezogen (jedes Öffnen neu)
+const WMAX = 12;
+const wPick = () => { const all = places.filter(p => p.open && (wMode === "near" ? p.walk <= 10 : true)); wTotal = all.length;
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  return all.slice(0, WMAX).sort((a, b) => a.name.localeCompare(b.name, "de")); };
 function wDraw() {
   wList = wPick(); const n = wList.length, svg = $("wheel-svg");
   document.querySelectorAll("[data-w]").forEach(b => b.setAttribute("aria-pressed", b.dataset.w === wMode));
   $("wheel-go").disabled = n < 2;
   if (n < 2) { svg.innerHTML = '<circle r="98" fill="#111" stroke="#333"/>'; $("wheel-res").textContent = n ? "Nur " + wList[0].name + " – da gibt's nichts zu losen." : "Gerade ist nichts offen."; return; }
   const a = 2 * Math.PI / n, pt = t => `${(98 * Math.sin(t)).toFixed(2)} ${(-98 * Math.cos(t)).toFixed(2)}`;
-  const fs = Math.max(5.2, Math.min(10, 150 / n));
+  const fs = Math.max(7, Math.min(11, 150 / n));
+  // eine Schriftgrösse für alle Felder: so gross, dass auch der längste Name zwischen Nabe und Rand passt
+  const longest = Math.max(...wList.map(p => Math.min(p.name.length, 15)));
+  const fsAll = Math.max(6, Math.min(fs, 64 / (longest * .62)));
   svg.innerHTML = wList.map((p, i) => {
     let [c, ink] = WCOL[i % WCOL.length]; if (i === n - 1 && i % WCOL.length === 0) [c, ink] = WCOL[3];
-    const mid = (i + .5) * a * 180 / Math.PI, nm = p.name.length > 17 ? p.name.slice(0, 16) + "…" : p.name;
+    const mid = (i + .5) * a * 180 / Math.PI, nm = p.name.length > 15 ? p.name.slice(0, 14) + "…" : p.name;
     return `<path d="M0 0L${pt(i * a)}A98 98 0 ${a > Math.PI ? 1 : 0} 1 ${pt((i + 1) * a)}Z" fill="${c}" stroke="#000" stroke-width=".8"/>`
-      + `<text transform="${mid > 180 ? `rotate(${(mid + 90).toFixed(2)}) translate(-92 0)` : `rotate(${(mid - 90).toFixed(2)}) translate(92 0)`}" text-anchor="${mid > 180 ? "start" : "end"}" dominant-baseline="middle" fill="${ink}" font-size="${fs.toFixed(1)}" font-weight="600" letter-spacing=".2">${esc(nm)}</text>`;
+      + `<text transform="${mid > 180 ? `rotate(${(mid + 90).toFixed(2)}) translate(-92 0)` : `rotate(${(mid - 90).toFixed(2)}) translate(92 0)`}" text-anchor="${mid > 180 ? "start" : "end"}" dominant-baseline="middle" fill="${ink}" font-size="${fsAll.toFixed(1)}" font-weight="600" letter-spacing=".2">${esc(nm)}</text>`;
   }).join("") + '<circle r="98" fill="none" stroke="#fff" stroke-width="1.5"/>';
-  $("wheel-res").textContent = n + " Lokale im Rad. Viel Glück!";
+  $("wheel-new").hidden = wTotal <= n;
+  $("wheel-res").textContent = n + " Lokale im Rad" + (wTotal > n ? ` (zufällig aus ${wTotal})` : "") + ".";
 }
 function wOpen() { wDraw(); $("wheel").classList.add("on"); $("wheel-go").focus(); }
 function wClose() { $("wheel").classList.remove("on"); $("spinbtn").focus(); }
@@ -578,6 +605,7 @@ function wGo() {
 $("spinbtn").addEventListener("click", wOpen);
 $("wheel-x").addEventListener("click", wClose);
 $("wheel-go").addEventListener("click", wGo);
+$("wheel-new").addEventListener("click", () => { if (!wSpin) wDraw(); });
 $("wheel").addEventListener("click", e => { if (e.target.id === "wheel") wClose(); });
 document.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => { if (!wSpin) { wMode = b.dataset.w; wDraw(); } }));
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("wheel").classList.contains("on")) wClose(); });
