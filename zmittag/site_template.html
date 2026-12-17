@@ -37,7 +37,7 @@ a{color:inherit}
 .top .side{grid-column:2;grid-row:1/3}
 @media(max-width:560px){.top .lead{display:contents}.top .brand{grid-column:1;grid-row:1}.top .side{grid-row:1}.top .day{grid-column:1/-1;grid-row:2;font-size:clamp(26px,8vw,34px)}}
 .brand{display:flex;align-items:baseline;gap:9px;font-size:24px}
-.brand .n{color:#e10e15;font-weight:600;letter-spacing:-.5px}
+.brand .n{height:18px;width:68px;display:block}
 .brand .z{color:#c8c8c8}
 .day{color:#fff;font-size:clamp(30px,5vw,56px);margin-top:10px}
 .wx{text-decoration:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;font-size:12px;line-height:16px;color:var(--sub);white-space:nowrap}
@@ -79,7 +79,7 @@ a{color:inherit}
 <header class="wrap">
  <div class="top">
   <div class="lead">
-   <div class="brand"><span class="n">nose</span><span class="z">zmittag</span></div>
+   <div class="brand"><svg class="n" viewBox="0 6.2 75 19.8" role="img" aria-label="nose"><path fill="#e10e15" d="M0,6.8h4.8v2.6h0c1.3-2.1,3.5-3,5.6-3,5.4,0,6.8,3,6.8,7.6v11.4h-5v-10.5c0-3-.8-4.6-3.3-4.6s-4,1.5-4,5.3v9.6H0V6.8ZM28,6.4c5.9,0,9.6,3.9,9.6,9.7s-3.8,9.7-9.6,9.7-9.6-3.9-9.6-9.7,3.7-9.7,9.6-9.7M28,22c3.5,0,4.6-2.9,4.6-5.9s-1.1-5.9-4.6-5.9-4.5,2.9-4.5,5.9,1.1,5.9,4.5,5.9M43.1,19.3c0,2.2,2,3,3.9,3s3.3-.6,3.3-2.3-2.1-2.1-5.7-2.8c-2.9-.7-5.9-1.6-5.9-4.9,0-4.7,4.1-5.9,8.1-5.9s7.7,1.4,8.2,5.9h-4.8c0-2-1.6-2.5-3.5-2.5s-2.8.2-2.8,1.8,2.9,2.1,5.7,2.7c2.9.7,5.9,1.8,5.9,5.2s-4.2,6.4-8.4,6.4-8.6-1.6-8.7-6.4h4.8v-.2h0ZM61.2,17.3c0,3.3,1.6,4.7,4.6,4.7s3.8-1.3,4-2.3h4.5c-1.4,4.3-4.5,6.2-8.7,6.2s-9.5-4-9.5-9.7,3.9-9.7,9.5-9.7,9.4,5.3,9,10.9h-13.4ZM69.5,14.1c-.5-2.6-1.5-3.9-4.1-3.9s-4.1,2.5-4.2,3.9h8.3Z"/></svg><span class="z">zmittag</span></div>
    <h1 class="day" id="day"></h1>
   </div>
   <div class="side">
@@ -294,8 +294,10 @@ for (const [name, b] of Object.entries(best)) {
 }
 // Büro
 const off = el("g", {class:"office"}, gPins);
-const offR = el("rect", {fill:"#fff"}, off);
-const offT = el("text", {fill:"#fff", "font-weight":"600"}, off); offT.textContent = "Nose";
+const offR = el("rect", {fill:"#e10e15", stroke:"#000"}, off);
+// Nose-Logo (Wortmarke von nose.ch), rot mit schwarzem Rand für die Lesbarkeit auf der Karte
+const NOSE_LOGO = "M0,6.8h4.8v2.6h0c1.3-2.1,3.5-3,5.6-3,5.4,0,6.8,3,6.8,7.6v11.4h-5v-10.5c0-3-.8-4.6-3.3-4.6s-4,1.5-4,5.3v9.6H0V6.8ZM28,6.4c5.9,0,9.6,3.9,9.6,9.7s-3.8,9.7-9.6,9.7-9.6-3.9-9.6-9.7,3.7-9.7,9.6-9.7M28,22c3.5,0,4.6-2.9,4.6-5.9s-1.1-5.9-4.6-5.9-4.5,2.9-4.5,5.9,1.1,5.9,4.5,5.9M43.1,19.3c0,2.2,2,3,3.9,3s3.3-.6,3.3-2.3-2.1-2.1-5.7-2.8c-2.9-.7-5.9-1.6-5.9-4.9,0-4.7,4.1-5.9,8.1-5.9s7.7,1.4,8.2,5.9h-4.8c0-2-1.6-2.5-3.5-2.5s-2.8.2-2.8,1.8,2.9,2.1,5.7,2.7c2.9.7,5.9,1.8,5.9,5.2s-4.2,6.4-8.4,6.4-8.6-1.6-8.7-6.4h4.8v-.2h0ZM61.2,17.3c0,3.3,1.6,4.7,4.6,4.7s3.8-1.3,4-2.3h4.5c-1.4,4.3-4.5,6.2-8.7,6.2s-9.5-4-9.5-9.7,3.9-9.7,9.5-9.7,9.4,5.3,9,10.9h-13.4ZM69.5,14.1c-.5-2.6-1.5-3.9-4.1-3.9s-4.1,2.5-4.2,3.9h8.3Z";
+const offT = el("path", {d: NOSE_LOGO, fill:"#e10e15", stroke:"#000", "paint-order":"stroke", "stroke-linejoin":"round"}, off);
 
 // Pins (sehr nahe Punkte leicht auseinanderziehen)
 for (const p of places) { [p._x, p._y] = P(p.lat, p.lng); }
@@ -340,7 +342,7 @@ function declutter(s) {
   if (!labelOrder) labelOrder = [...places].sort((a, b) => (b.kind === "trucks") - (a.kind === "trucks") || a.walk - b.walk).map(p => pinEls[p.id]);
   const order = [...labelOrder].sort((a, b) => b.classList.contains("sel") - a.classList.contains("sel"));
   const placed = [], pad = 2 * s;
-  try { placed.push(offT.getBBox(), offR.getBBox()); } catch (e) {}
+  try { placed.push(off.getBBox()); } catch (e) {}
   // Punkte der anderen Pins gelten auch als belegt
   // (ausgeblendete Pins, z. B. heute geschlossene, zählen nicht)
   const dots = order.filter(g => getComputedStyle(g).display !== "none").map(g => { const c = g.querySelector(".dot"), r = +c.getAttribute("r"); return {g, x: +c.getAttribute("cx") - r, y: +c.getAttribute("cy") - r, width: 2 * r, height: 2 * r}; });
@@ -364,8 +366,10 @@ function apply() {
     t.style.fontSize = 12.5 * s + "px"; t.style.strokeWidth = 3 * s + "px";
     t.style.display = "";
   }
-  offR.setAttribute("x", -7 * s); offR.setAttribute("y", -7 * s); offR.setAttribute("width", 14 * s); offR.setAttribute("height", 14 * s);
-  offT.setAttribute("x", 12 * s); offT.setAttribute("y", 5 * s); offT.style.fontSize = 14 * s + "px"; offT.style.strokeWidth = 3 * s + "px";
+  offR.setAttribute("x", -7 * s); offR.setAttribute("y", -7 * s); offR.setAttribute("width", 14 * s); offR.setAttribute("height", 14 * s); offR.setAttribute("stroke-width", 1.5 * s);
+  // Logo 15 px hoch, links neben dem Quadrat beginnend; Buchstaben-Mitte auf Höhe des Quadrats
+  const ls = 15 * s / 19.4;
+  offT.setAttribute("transform", `translate(${12 * s} ${-16.1 * ls}) scale(${ls})`); offT.setAttribute("stroke-width", 3.5 * s / ls);
   gLab.querySelectorAll("text").forEach(t => { t.style.fontSize = 11 * s + "px"; t.style.strokeWidth = 2.5 * s + "px"; t.style.display = s > 1.6 ? "none" : ""; });
   declutter(s);
   placePop();
