@@ -27,7 +27,7 @@ def test_site_data_and_html(fake_web):
     data = site.build_data(days, THU, weather=weather.summarize(_wx([3] * 6, [0] * 6)))
     ps = {p["id"]: p for p in data["places"]}
     assert len(ps) == 5 + 23
-    assert ps["molki"]["minPrice"] == 14.8 and ps["molki"]["walk"] == 6 and ps["molki"]["meters"] == 436
+    assert ps["molki"]["minPrice"] == 14.8 and ps["molki"]["walk"] == 5 and ps["molki"]["meters"] == 436
     assert ps["fx-bills-burger"]["walk"] == 3 and ps["fx-bills-burger"]["open"]
     assert ps["topolino"]["minPrice"] == 12.5
     html = site.render(data)

@@ -201,36 +201,46 @@ COORDS = {
 }
 
 
-# Fusswege ab Nose (Minuten, Meter): OSRM-Routenplaner auf OpenStreetMap-Daten (Profil "zu Fuss",
-# routing.openstreetmap.de), berechnet am 17.12.2026. Neu berechnen, wenn Lokale dazukommen:
-#   python -m zmittag.walks
-WALK = {
-    "molki": (6, 436),
-    "tonino": (7, 485),
-    "topolino": (15, 1096),
-    "viadukt": (21, 1534),
-    "foodtrucks": (7, 494),
-    "Bill's Burger": (3, 221),
-    "Burgermeister": (15, 1095),
-    "Wurst & Moritz": (15, 1083),
-    "Spoon Hardturm": (6, 393),
-    "naanu": (7, 452),
-    "Banh Mi": (19, 1406),
-    "kaisin.": (17, 1228),
-    "Kitchen Republic": (17, 1245),
-    "Antonio": (4, 240),
-    "Ribelli": (6, 397),
-    "anne.": (20, 1461),
-    "Markthalle": (22, 1631),
-    "Gyoza Yokocho": (22, 1604),
-    "PUCI'S": (20, 1464),
-    "The Pie Shop": (22, 1615),
-    "mi-tê": (22, 1626),
-    "Mini Metzg": (21, 1532),
-    "The Bagel Shop": (22, 1613),
-    "les halles": (16, 1174),
-    "Lunch 5": (7, 486),
-    "Roots Kitchen": (2, 140),
-    "Kantine Bom e Belli": (19, 1380),
-    "Westhive Kitchen": (2, 128),
+# Fussweg-Tempo: 80 m pro Minute (4,8 km/h), ähnlich wie Karten-Apps rechnen.
+WALK_M_PER_MIN = 80
+
+# Eingang, wenn der Routenplaner sonst auf einem Hinterweg ankommt (Topolino: Eingang an der
+# Pfingstweidstrasse statt Weg hinter dem Gebäude an den Gleisen).
+ENTRANCE = {
+    "topolino": (47.3904615, 8.5087397),
 }
+
+# Fusswege ab Nose: Weglänge in Metern vom OSRM-Routenplaner auf OpenStreetMap-Daten (Profil "zu Fuss",
+# routing.openstreetmap.de), berechnet am 17.12.2026; Minuten = Meter / WALK_M_PER_MIN.
+# Neu berechnen, wenn Lokale dazukommen:  python -m zmittag.walks
+_WALK_M = {
+    "molki": 436,
+    "tonino": 485,
+    "topolino": 480,
+    "viadukt": 1534,
+    "foodtrucks": 494,
+    "Bill's Burger": 221,
+    "Burgermeister": 1095,
+    "Wurst & Moritz": 1083,
+    "Spoon Hardturm": 393,
+    "naanu": 452,
+    "Banh Mi": 1406,
+    "kaisin.": 1228,
+    "Kitchen Republic": 1245,
+    "Antonio": 240,
+    "Ribelli": 397,
+    "anne.": 1461,
+    "Markthalle": 1631,
+    "Gyoza Yokocho": 1604,
+    "PUCI'S": 1464,
+    "The Pie Shop": 1615,
+    "mi-tê": 1626,
+    "Mini Metzg": 1532,
+    "The Bagel Shop": 1613,
+    "les halles": 1174,
+    "Lunch 5": 486,
+    "Roots Kitchen": 140,
+    "Kantine Bom e Belli": 1380,
+    "Westhive Kitchen": 128,
+}
+WALK = {k: (max(1, round(m / WALK_M_PER_MIN)), m) for k, m in _WALK_M.items()}
