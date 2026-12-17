@@ -2,8 +2,12 @@
 from __future__ import annotations
 
 import json
+import logging
+import time
 from datetime import date
 from typing import Callable, Optional
+
+PAUSE = 3.0  # Sekunden zwischen Versuchen (Tests setzen 0)
 
 URL = ("https://api.open-meteo.com/v1/forecast?latitude=47.3933&longitude=8.5110"
        "&hourly=temperature_2m,precipitation_probability,precipitation,weather_code"
@@ -50,7 +54,13 @@ def summarize(payload: dict) -> Optional[dict]:
 
 
 def fetch(d: date, get_text: Callable[[str], str]) -> Optional[dict]:
-    try:
-        return summarize(json.loads(get_text(URL.format(d=d.isoformat()))))
-    except Exception:  # noqa: BLE001 – Wetter ist Zusatz
-        return None
+    for attempt in range(3):
+        try:
+            wx = summarize(json.loads(get_text(URL.format(d=d.isoformat()))))
+            if wx is None:
+                logging.warning("Wetter: Antwort ohne Stunden 11–14 Uhr")
+            return wx
+        except Exception as e:  # noqa: BLE001 – Wetter ist Zusatz, aber sichtbar protokollieren
+            logging.warning("Wetter (Versuch %d): %s: %s", attempt + 1, type(e).__name__, str(e)[:300])
+            time.sleep(PAUSE * (attempt + 1))
+    return None

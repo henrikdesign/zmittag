@@ -101,3 +101,9 @@ def fake_web(molki_day_html, molki_week_html, tonino_day_html, topolino_runs):
 
     get_text.calls = calls
     return get_text, get_bytes
+
+
+@pytest.fixture(autouse=True)
+def _no_weather_wait(monkeypatch):
+    from zmittag import weather
+    monkeypatch.setattr(weather, "PAUSE", 0)

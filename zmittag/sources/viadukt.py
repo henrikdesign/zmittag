@@ -60,7 +60,9 @@ def parse_day(page: str, d: date) -> list[Dish]:
     block = _block(page, DAYS[d.weekday()])
     if block is None:
         if 'class="dailymenu"' not in page:
-            raise ValueError("Viadukt: keine Tagesmenüs auf der Seite gefunden (Seite umgebaut?)")
+            t = re.search(r"<title>(.*?)</title>", page, re.S)
+            raise ValueError("Viadukt: keine Tagesmenüs auf der Seite gefunden (Seite umgebaut?) – "
+                             f"{len(page)} Zeichen, Titel: {(t.group(1).strip()[:80] if t else '–')}")
         return []
     lines = _lines(block)
     included = ""
