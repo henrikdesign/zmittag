@@ -1,0 +1,74 @@
+name: Zmittag
+
+on:
+  schedule:
+    # GitHub rechnet in UTC. Zwei Zeiten, damit es im Sommer UND im Winter 11:15 in Zürich ist;
+    # --only-at 11 lässt jeweils nur den passenden Lauf arbeiten.
+    - cron: "15 9 * * 1-5"    # Sommerzeit: 11:15 Zürich
+    - cron: "15 10 * * 1-5"   # Winterzeit: 11:15 Zürich
+  workflow_dispatch:
+    inputs:
+      design:
+        description: "Design (kompakt, schaufenster, lust)"
+        default: ""
+      dry_run:
+        description: "Nur anzeigen, nicht posten"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      built: ${{ steps.zm.outputs.built }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: python -m pytest -q
+      - name: Karte bauen und in Teams posten
+        id: zm
+        env:
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          ZMITTAG_DESIGN: ${{ inputs.design || vars.ZMITTAG_DESIGN || 'kompakt' }}
+          ZMITTAG_SITE_URL: ${{ vars.ZMITTAG_SITE_URL }}
+        run: |
+          ARGS="--out card.json --site public"
+          if [ "${{ github.event_name }}" = "schedule" ]; then ARGS="$ARGS --only-at 11"; fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          python -m zmittag $ARGS
+          # Nur wenn heute wirklich eine Seite entstanden ist, wird sie veröffentlicht
+          if [ -f public/index.html ]; then echo "built=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: karte
+          path: card.json
+          if-no-files-found: ignore
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.zm.outputs.built == 'true'
+        with:
+          path: public
+
+  # Die Karten-Seite auf GitHub Pages veröffentlichen (als Reiter im Teams-Kanal einbinden)
+  pages:
+    needs: run
+    if: needs.run.outputs.built == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

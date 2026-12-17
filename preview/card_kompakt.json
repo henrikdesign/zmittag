@@ -1,0 +1,1039 @@
+{
+ "type": "message",
+ "attachments": [
+  {
+   "contentType": "application/vnd.microsoft.card.adaptive",
+   "contentUrl": null,
+   "content": {
+    "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+    "type": "AdaptiveCard",
+    "version": "1.4",
+    "msteams": {
+     "width": "Full"
+    },
+    "fallbackText": "Zmittag – Molki: Schlossberger Käsegnocchi, Tonino: Casarecce, Topolino: Lachsfilet, Viadukt: Weissweinrisotto",
+    "body": [
+     {
+      "type": "ColumnSet",
+      "spacing": "None",
+      "columns": [
+       {
+        "type": "Column",
+        "width": "auto",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "nose",
+          "wrap": true,
+          "size": "ExtraLarge",
+          "weight": "Bolder",
+          "color": "Attention",
+          "spacing": "None"
+         }
+        ]
+       },
+       {
+        "type": "Column",
+        "width": "stretch",
+        "spacing": "Small",
+        "items": [
+         {
+          "type": "TextBlock",
+          "text": "zmittag",
+          "wrap": true,
+          "size": "ExtraLarge",
+          "weight": "Lighter",
+          "isSubtle": true,
+          "spacing": "None"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "TextBlock",
+      "text": "Donnerstag, 17. Dezember",
+      "wrap": true,
+      "size": "Large",
+      "weight": "Lighter",
+      "spacing": "Small"
+     },
+     {
+      "type": "TextBlock",
+      "text": "Was es heute rund ums Toni-Areal gibt",
+      "wrap": true,
+      "isSubtle": true,
+      "spacing": "None",
+      "size": "Small"
+     },
+     {
+      "type": "Container",
+      "spacing": "Medium",
+      "separator": true,
+      "items": [
+       {
+        "type": "TextBlock",
+        "text": "🎓 **Mensa Molki (ZHdK)** · 11:00–14:00 · 🚶 6 Min. · [📍 Route](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Mensa%20Molki%20%28ZHdK%29%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJv39sDBALkEcR7c4A9mf_4EA)",
+        "wrap": true,
+        "spacing": "None"
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "Small",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "48px",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "Image",
+            "url": "https://storage.googleapis.com/dish-images-prod/recipe-library-entry-media%2Fcmxg9bckf03uv0ds69punwvpb%2F2130fb45-34a3-4191-8465-1e119b3a8bad%2F1797501256222-5dxb8jn8o6j",
+            "width": "44px",
+            "altText": "Schlossberger Käsegnocchi"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "**Schlossberger Käsegnocchi**",
+            "wrap": true,
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "Karamellisierte Zwiebelsauce, Federkohl Chips, Baumnüsse",
+            "wrap": true,
+            "isSubtle": true,
+            "size": "Small",
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "🥕 vegi · 🌍 klimafreundlich",
+            "wrap": true,
+            "size": "Small",
+            "color": "Good",
+            "spacing": "None"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "16.90",
+            "wrap": true,
+            "weight": "Bolder",
+            "horizontalAlignment": "Right"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "Small",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "48px",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "Image",
+            "url": "https://storage.googleapis.com/dish-images-prod/recipe-library-entry-media%2Fcmxg9bdjt19sm0ds62unr6of3%2Fde1bb5cc-83d8-4cf5-9472-f9098ab0f214%2F1797501377724-zlajvc1v5sh",
+            "width": "44px",
+            "altText": "Mafe"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "**Mafe**",
+            "wrap": true,
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "Afrikanischer Erdnusseintopf, Basmati Reis",
+            "wrap": true,
+            "isSubtle": true,
+            "size": "Small",
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "🌱 vegan · 🌍 klimafreundlich",
+            "wrap": true,
+            "size": "Small",
+            "color": "Good",
+            "spacing": "None"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "14.80",
+            "wrap": true,
+            "weight": "Bolder",
+            "horizontalAlignment": "Right"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "Small",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "48px",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "Image",
+            "url": "https://storage.googleapis.com/dish-images-prod/recipe-library-entry-media%2Fcmxg9bew803vq0ds6r6uhpa46%2F21cd19e7-2dc9-43bf-8de8-6874f9f4c726%2F1797501412051-vlwdasukrd",
+            "width": "44px",
+            "altText": "Schweine Rahmschnitzel"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "**Schweine Rahmschnitzel**",
+            "wrap": true,
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "Spätzli, Kefen",
+            "wrap": true,
+            "isSubtle": true,
+            "size": "Small",
+            "spacing": "None"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "3.60 / 100 g",
+            "wrap": true,
+            "weight": "Bolder",
+            "horizontalAlignment": "Right"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "TextBlock",
+        "text": "🥣 Suppe: Kürbiscreme · 5.10",
+        "wrap": true,
+        "size": "Small",
+        "isSubtle": true
+       }
+      ]
+     },
+     {
+      "type": "Container",
+      "spacing": "Medium",
+      "separator": true,
+      "items": [
+       {
+        "type": "TextBlock",
+        "text": "🍝 **Bistro Tonino** · 09:00–15:00 · 🚶 7 Min. · [📍 Route](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Bistro%20Tonino%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJtaRUREgKkEcRB4gR75Ei5uU)",
+        "wrap": true,
+        "spacing": "None"
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "Small",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "48px",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "Image",
+            "url": "https://storage.googleapis.com/dish-images-prod/recipe-library-entry-media%2Fcmxiu0i3i01nz0ds6g3tfg2xm%2F630a5f1b-512a-46df-bae9-7b2bf032f8e2%2F1797418474748-at4qjrges1b",
+            "width": "44px",
+            "altText": "Casarecce"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "**Casarecce**",
+            "wrap": true,
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "Crème fraîche, Lauch, Birne, Haselnüsse",
+            "wrap": true,
+            "isSubtle": true,
+            "size": "Small",
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "🥕 vegi · 🌍 klimafreundlich",
+            "wrap": true,
+            "size": "Small",
+            "color": "Good",
+            "spacing": "None"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "16.50",
+            "wrap": true,
+            "weight": "Bolder",
+            "horizontalAlignment": "Right"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "Small",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "48px",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "Image",
+            "url": "https://storage.googleapis.com/dish-images-prod/recipe-library-entry-media%2Fcmxiu042r0ymc0ds623477eop%2F61755c45-9475-4be3-a983-54cf379e92d1%2F1797246239249-nec740nf8m9",
+            "width": "44px",
+            "altText": "Maccheroncelli Quadri"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "**Maccheroncelli Quadri**",
+            "wrap": true,
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "Pistazienpesto, Mini-Burrata, Cherrytomaten",
+            "wrap": true,
+            "isSubtle": true,
+            "size": "Small",
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "🥕 vegi · 🌍 klimafreundlich",
+            "wrap": true,
+            "size": "Small",
+            "color": "Good",
+            "spacing": "None"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "17.50",
+            "wrap": true,
+            "weight": "Bolder",
+            "horizontalAlignment": "Right"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "Small",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "48px",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "Image",
+            "url": "https://storage.googleapis.com/dish-images-prod/dish-media%2Fzfv%2Fa7ec161c-48c0-41c7-ac18-5cbd0116a5c0%2F2026-12-18-mittagsverpflegung-casa%2F1796984250469-mw4gwhaydt",
+            "width": "44px",
+            "altText": "Gnocchi alla Sorentina"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "**Gnocchi alla Sorentina**",
+            "wrap": true,
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "Kräutersalat",
+            "wrap": true,
+            "isSubtle": true,
+            "size": "Small",
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "🥕 vegi",
+            "wrap": true,
+            "size": "Small",
+            "color": "Good",
+            "spacing": "None"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "17.90",
+            "wrap": true,
+            "weight": "Bolder",
+            "horizontalAlignment": "Right"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "Small",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "48px",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "Image",
+            "url": "https://storage.googleapis.com/dish-images-prod/recipe-library-entry-media%2Fcmxiu0oht0ynl0ds6ef49pgtf%2F66309639-e8ea-4f26-9914-8c8d1e3b464c%2F1797246312038-wxyz6uh0q0k",
+            "width": "44px",
+            "altText": "Pinsa Puttanesca"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "**Pinsa Puttanesca**",
+            "wrap": true,
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "Mozzarella",
+            "wrap": true,
+            "isSubtle": true,
+            "size": "Small",
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "🥕 vegi",
+            "wrap": true,
+            "size": "Small",
+            "color": "Good",
+            "spacing": "None"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "19.90",
+            "wrap": true,
+            "weight": "Bolder",
+            "horizontalAlignment": "Right"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "Container",
+      "spacing": "Medium",
+      "separator": true,
+      "items": [
+       {
+        "type": "TextBlock",
+        "text": "🧡 **Migros Topolino** · 11:00–14:00 · 🚶 15 Min. · [📍 Route](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Migros%20Topolino%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJ52NUNUgKkEcRTJagh3J3bLo)",
+        "wrap": true,
+        "spacing": "None"
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "Small",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "48px",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "🍽️",
+            "wrap": true,
+            "horizontalAlignment": "Center"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "**Lachsfilet**",
+            "wrap": true,
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "Weissweinsauce, Safranrisotto, Ofentomate",
+            "wrap": true,
+            "isSubtle": true,
+            "size": "Small",
+            "spacing": "None"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "13.90",
+            "wrap": true,
+            "weight": "Bolder",
+            "horizontalAlignment": "Right"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "Small",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "48px",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "🍽️",
+            "wrap": true,
+            "horizontalAlignment": "Center"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "**Raclette**",
+            "wrap": true,
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "Kartoffeln, Brot, Speck, Cipollata, Cornichons, Mais, Silberzwiebeln",
+            "wrap": true,
+            "isSubtle": true,
+            "size": "Small",
+            "spacing": "None"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "22.50",
+            "wrap": true,
+            "weight": "Bolder",
+            "horizontalAlignment": "Right"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "Small",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "48px",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "🍽️",
+            "wrap": true,
+            "horizontalAlignment": "Center"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "**Vegiteller, Spiegelei**",
+            "wrap": true,
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "Rahmspinat, Salzkartoffeln",
+            "wrap": true,
+            "isSubtle": true,
+            "size": "Small",
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "🥕 vegi",
+            "wrap": true,
+            "size": "Small",
+            "color": "Good",
+            "spacing": "None"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "12.50",
+            "wrap": true,
+            "weight": "Bolder",
+            "horizontalAlignment": "Right"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "TextBlock",
+        "text": "Migros-Wochenplan; einzelne Menüs können abweichen.",
+        "wrap": true,
+        "size": "Small",
+        "isSubtle": true,
+        "spacing": "None"
+       }
+      ]
+     },
+     {
+      "type": "Container",
+      "spacing": "Medium",
+      "separator": true,
+      "items": [
+       {
+        "type": "TextBlock",
+        "text": "🌉 **Restaurant Viadukt** · 11:30–14:30 · 🚶 21 Min. · [📍 Route](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Restaurant%20Viadukt%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJ83nLYxUKkEcRZjj6fpa85JQ)",
+        "wrap": true,
+        "spacing": "None"
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "Small",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "48px",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "🍽️",
+            "wrap": true,
+            "horizontalAlignment": "Center"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "**Weissweinrisotto**",
+            "wrap": true,
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "mit Stracciatella di Burrata, Zitronenmelissenpesto und Pistazien · Suppe oder Salat",
+            "wrap": true,
+            "isSubtle": true,
+            "size": "Small",
+            "spacing": "None"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "25.00",
+            "wrap": true,
+            "weight": "Bolder",
+            "horizontalAlignment": "Right"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "Small",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "48px",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "🍽️",
+            "wrap": true,
+            "horizontalAlignment": "Center"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "**Lasagne Bolognese (Rind, Schwein, CH)**",
+            "wrap": true,
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "Suppe oder Salat",
+            "wrap": true,
+            "isSubtle": true,
+            "size": "Small",
+            "spacing": "None"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "27.00",
+            "wrap": true,
+            "weight": "Bolder",
+            "horizontalAlignment": "Right"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "Small",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "48px",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "🍽️",
+            "wrap": true,
+            "horizontalAlignment": "Center"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "**Gerösteter Romanesco**",
+            "wrap": true,
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "auf Gewürz-Ebly, mit roter Chermoula und Olivensalz · Suppe oder Salat",
+            "wrap": true,
+            "isSubtle": true,
+            "size": "Small",
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "🌱 vegan",
+            "wrap": true,
+            "size": "Small",
+            "color": "Good",
+            "spacing": "None"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "24.00",
+            "wrap": true,
+            "weight": "Bolder",
+            "horizontalAlignment": "Right"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "ColumnSet",
+        "spacing": "Small",
+        "columns": [
+         {
+          "type": "Column",
+          "width": "48px",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "🍽️",
+            "wrap": true,
+            "horizontalAlignment": "Center"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "**Schweinskotelett (CH)**",
+            "wrap": true,
+            "spacing": "None"
+           },
+           {
+            "type": "TextBlock",
+            "text": "mit Café de Paris, Fondantkartoffeln und Ofengemüse",
+            "wrap": true,
+            "isSubtle": true,
+            "size": "Small",
+            "spacing": "None"
+           }
+          ]
+         },
+         {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+           {
+            "type": "TextBlock",
+            "text": "39.00",
+            "wrap": true,
+            "weight": "Bolder",
+            "horizontalAlignment": "Right"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "TextBlock",
+      "text": "🚚 **Foodtrucks Toni-Areal** · 11:30–13:30 · 🚶 7 Min.\n\nMundo del Gusto (Burger), Topden (Momos), Wesley's Kitchen (Bao, Katsu)",
+      "wrap": true,
+      "spacing": "Medium",
+      "separator": true
+     },
+     {
+      "type": "Container",
+      "spacing": "Medium",
+      "separator": true,
+      "items": [
+       {
+        "type": "TextBlock",
+        "text": "**Immer da** – feste Karte, heute offen (Name antippen = Fussweg ab Nose)",
+        "wrap": true,
+        "spacing": "None"
+       },
+       {
+        "type": "TextBlock",
+        "text": "**🍔 Burger & Wurst:** [Bill's Burger](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Bill%27s%20Burger%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJI_buNg0LkEcRM9RyrkBUjKE) · [Burgermeister](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Burgermeister%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJl_roH6ILkEcRlO0VYUmaVNc) · [Wurst & Moritz](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Wurst%20%26%20Moritz%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJFWaUMkAKkEcRsn-E7jkauPE)",
+        "wrap": true,
+        "size": "Small",
+        "spacing": "Small"
+       },
+       {
+        "type": "TextBlock",
+        "text": "**🍜 Asiatisch:** [Spoon Hardturm](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Spoon%20Hardturm%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJfeIrE5wLkEcRmw2Y_GBO3Zs) · [naanu](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=naanu%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJ0YuoUEgKkEcRpI39OaBrBYg) · [Banh Mi](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Banh%20Mi%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJxZuHJmsKkEcRA_DAbMyzTfc) · [kaisin.](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=kaisin.%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJO4AORB0LkEcRnW8vk-9TTmI) · [Kitchen Republic](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Kitchen%20Republic%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJD3RIGEAKkEcR5sp9CoR-nEo)",
+        "wrap": true,
+        "size": "Small",
+        "spacing": "Small"
+       },
+       {
+        "type": "TextBlock",
+        "text": "**🍕 Italienisch:** [Antonio](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Antonio%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJzb62DEYKkEcR5rMrCOUTefE) · [Ribelli](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Ribelli%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJn1qbYEgKkEcR653mMljM7mE)",
+        "wrap": true,
+        "size": "Small",
+        "spacing": "Small"
+       },
+       {
+        "type": "TextBlock",
+        "text": "**🥙 Mezze & Markt:** [anne.](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=anne.%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJJ8vkfLALkEcRUinUWkZR7K4) · [les halles](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=les%20halles%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJ__KkZD8KkEcRtFIpA8nkRbc)",
+        "wrap": true,
+        "size": "Small",
+        "spacing": "Small"
+       },
+       {
+        "type": "TextBlock",
+        "text": "**🥗 Kantine & Buffet:** [Lunch 5](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Lunch%205%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJi4RU80YKkEcRh9Gjomisv8U) · [Roots Kitchen](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Roots%20Kitchen%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJf7Wo8NQLkEcRJDAvFiJsHSo) · [Kantine Bom e Belli](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Kantine%20Bom%20e%20Belli%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJo3J7mT8KkEcR8zeO07QoZyc) · [Westhive Kitchen](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Westhive%20Kitchen%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJZ8UC5loLkEcR72jSjfJkqXg)",
+        "wrap": true,
+        "size": "Small",
+        "spacing": "Small"
+       },
+       {
+        "type": "TextBlock",
+        "text": "**🧺 Markthalle im Viadukt:** [Markthalle](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Markthalle%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJzfXvJGsKkEcRXdxK_k7BqT4) · [Gyoza Yokocho](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Gyoza%20Yokocho%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJvS9h_SILkEcRfmSZCS6ofNU) · [PUCI'S](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=PUCI%27S%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJcRmvGhYLkEcRhVHMN3MipVg) · [The Pie Shop](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=The%20Pie%20Shop%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJUdwPMmsKkEcRlbQlsX6VDmU) · [mi-tê](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=mi-t%C3%AA%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJkbDrVY4LkEcR97Rhe5GAK1o) · [Mini Metzg](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Mini%20Metzg%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJu2mxYqoLkEcRxWjxqineY9g) · [The Bagel Shop](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=The%20Bagel%20Shop%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJBR6j8AQLkEcRTZSS5-lcQfo)",
+        "wrap": true,
+        "size": "Small",
+        "spacing": "Small"
+       }
+      ]
+     },
+     {
+      "type": "TextBlock",
+      "text": "Preise für Externe (CHF). Angaben ohne Gewähr – massgebend ist das Angebot vor Ort.",
+      "wrap": true,
+      "isSubtle": true,
+      "size": "Small",
+      "spacing": "Medium",
+      "separator": true
+     }
+    ],
+    "actions": [
+     {
+      "type": "Action.OpenUrl",
+      "title": "Molki",
+      "url": "https://app.food2050.ch/de/zfv/zhdk~toni-areal/mensa-molki/menu/day/mittagsverpflegung?date=2026-12-17"
+     },
+     {
+      "type": "Action.OpenUrl",
+      "title": "Tonino",
+      "url": "https://app.food2050.ch/de/zfv/zhdk~toni-areal/bistro-tonino/menu/day/mittagsverpflegung?date=2026-12-17"
+     },
+     {
+      "type": "Action.OpenUrl",
+      "title": "Topolino",
+      "url": "https://www.betriebsrestaurants-migros.ch/media/41bnggrw/menuplan-herdern.pdf"
+     },
+     {
+      "type": "Action.OpenUrl",
+      "title": "Viadukt",
+      "url": "https://www.restaurant-viadukt.ch/mittag"
+     }
+    ]
+   }
+  }
+ ]
+}

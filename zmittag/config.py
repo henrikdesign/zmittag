@@ -1,0 +1,236 @@
+"""Konfiguration der Lokale. Öffnungszeiten und Ferien hier pflegen.
+
+Stand der Angaben: 17.12.2026, geprüft auf
+- zfv.ch/de/essen-gehen/bistro-tonino und .../gastronomie-im-toni-areal
+- betriebsrestaurants-migros.ch/landingpages/topolino/info-menueplan
+- zhdk.ch/campustoniareal/gastronomie
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import date, time
+from typing import Optional
+
+FOOD2050_BASE = "https://app.food2050.ch/de/zfv/zhdk~toni-areal"
+MIGROS_TOPOLINO_PAGE = "https://www.betriebsrestaurants-migros.ch/landingpages/topolino/info-menueplan"
+ZHDK_GASTRO_PAGE = "https://www.zhdk.ch/campustoniareal/gastronomie"
+
+# Nose-Mitarbeitende zahlen den Preis "Externe" (dritte Preiskategorie bei food2050).
+FOOD2050_PRICE_INDEX = 2
+
+
+@dataclass
+class Hours:
+    # Wochentag 0=Mo … 4=Fr  ->  (von, bis); fehlt der Tag, ist geschlossen
+    weekly: dict[int, tuple[time, time]]
+    closed: list[tuple[date, date]] = field(default_factory=list)          # inkl. Grenzen
+    special: list[tuple[date, date, dict[int, tuple[time, time]]]] = field(default_factory=list)
+
+    def for_day(self, d: date) -> Optional[tuple[time, time]]:
+        for a, b in self.closed:
+            if a <= d <= b:
+                return None
+        for a, b, weekly in self.special:
+            if a <= d <= b:
+                return weekly.get(d.weekday())
+        return self.weekly.get(d.weekday())
+
+
+def _t(s: str) -> time:
+    h, m = s.split(":")
+    return time(int(h), int(m))
+
+
+def _week(mo_do: str, fr: str) -> dict[int, tuple[time, time]]:
+    a, b = mo_do.split("-")
+    c, e = fr.split("-")
+    w = {i: (_t(a), _t(b)) for i in range(4)}
+    w[4] = (_t(c), _t(e))
+    return w
+
+
+HOURS = {
+    # Mensa Molki: Mo–Fr 11:00–14:00 (Semester). Ferien erkennt der Sammler am leeren Menüplan.
+    "molki": Hours(weekly=_week("11:00-14:00", "11:00-14:00")),
+    # Bistro Tonino: Mo–Do 09–15, Fr 09–18; Betriebsferien 19.12.2026–03.01.2027.
+    # Mittagsmenü wird für 11:30–14:00 angezeigt (Annahme, Bistro ist ganztags offen).
+    "tonino": Hours(
+        weekly=_week("09:00-15:00", "09:00-18:00"),
+        closed=[(date(2026, 12, 19), date(2027, 1, 3))],
+    ),
+    # Topolino Restaurant: Mo–Do 11:00–14:00, Fr 11:00–13:30; 21.–31.12.2026 Mo–Fr 11:00–13:30.
+    "topolino": Hours(
+        weekly=_week("11:00-14:00", "11:00-13:30"),
+        special=[(date(2026, 12, 21), date(2026, 12, 31), _week("11:00-13:30", "11:00-13:30"))],
+    ),
+    # Restaurant Viadukt: Mittagessen 11:30–14:30 (Angabe auf restaurant-viadukt.ch/mittag)
+    "viadukt": Hours(weekly=_week("11:30-14:30", "11:30-14:30")),
+    # Foodtrucks vor dem Toni-Areal: werktags 11:30–13:30, nur während des Semesters.
+    "foodtrucks": Hours(
+        weekly=_week("11:30-13:30", "11:30-13:30"),
+        # ZHdK-Semesterferien hier eintragen (Weihnachtspause vorsorglich):
+        closed=[(date(2026, 12, 21), date(2027, 1, 3))],
+    ),
+}
+
+
+OFFICE = "Hardturmstrasse 171, 8005 Zürich"   # Start für die Fussroute
+
+
+def route_url(name: str, place_id: Optional[str]) -> str:
+    """Google-Maps-Fussroute ab Büro (offizielles Maps-URLs-Format, kein API-Schlüssel nötig)."""
+    from urllib.parse import quote
+    u = (f"https://www.google.com/maps/dir/?api=1&origin={quote(OFFICE)}"
+         f"&destination={quote(name + ', Zürich')}&travelmode=walking")
+    return u + (f"&destination_place_id={place_id}" if place_id else "")
+
+
+@dataclass
+class Venue:
+    id: str
+    name: str
+    short: str
+    emoji: str
+    place_id: Optional[str] = None   # Google Place ID für den Route-Link
+    walk_min: Optional[int] = None   # Gehzeit ab Hardturmstrasse 171 – bitte selbst messen und eintragen
+
+    @property
+    def route(self) -> str:
+        return route_url(self.name, self.place_id)
+
+
+VENUES = [
+    Venue("molki", "Mensa Molki (ZHdK)", "Molki", "🎓", "ChIJv39sDBALkEcR7c4A9mf_4EA"),
+    Venue("tonino", "Bistro Tonino", "Tonino", "🍝", "ChIJtaRUREgKkEcRB4gR75Ei5uU"),
+    Venue("topolino", "Migros Topolino", "Topolino", "🧡", "ChIJ52NUNUgKkEcRTJagh3J3bLo"),
+    Venue("viadukt", "Restaurant Viadukt", "Viadukt", "🌉", "ChIJ83nLYxUKkEcRZjj6fpa85JQ"),
+    Venue("foodtrucks", "Foodtrucks Toni-Areal", "Foodtrucks", "🚚"),
+]
+VENUE_BY_ID = {v.id: v for v in VENUES}
+
+
+# --------------------------------------------------------------------------- "Immer da"
+# Lokale mit fester Karte (kein Tagesmenü online). Erscheinen gruppiert und nur, wenn heute offen.
+# Öffnungszeiten: Google-Einträge, Stand 17.12.2026 – bei Änderungen hier anpassen.
+@dataclass
+class Fixed:
+    name: str
+    group: str
+    hint: str
+    place_id: Optional[str]
+    hours: Hours
+
+    @property
+    def route(self) -> str:
+        return route_url(self.name, self.place_id)
+
+
+def _days(spec: str) -> dict[int, tuple[time, time]]:
+    """'0-4 11:00-14:00' oder '0-6 11:00-22:00'."""
+    rng, hrs = spec.split()
+    a, b = (int(x) for x in rng.split("-"))
+    f, t = hrs.split("-")
+    return {i: (_t(f), _t(t)) for i in range(a, b + 1)}
+
+
+GROUPS = {
+    "burger": "🍔 Burger & Wurst",
+    "asia": "🍜 Asiatisch",
+    "italia": "🍕 Italienisch",
+    "meze": "🥙 Mezze & Markt",
+    "kantine": "🥗 Kantine & Buffet",
+    "viadukt": "🧺 Markthalle im Viadukt",
+}
+FIXED = [
+    Fixed("Bill's Burger", "burger", "Burger, Wraps", "ChIJI_buNg0LkEcRM9RyrkBUjKE",
+          Hours(_days("0-4 11:00-14:00"), closed=[(date(2026, 12, 21), date(2026, 12, 23))])),
+    Fixed("Burgermeister", "burger", "Escher Wyss", "ChIJl_roH6ILkEcRlO0VYUmaVNc", Hours(_days("0-6 11:00-22:30"))),
+    Fixed("Wurst & Moritz", "burger", "Currywurst", "ChIJFWaUMkAKkEcRsn-E7jkauPE", Hours(_days("0-6 11:00-22:00"))),
+    Fixed("Spoon Hardturm", "asia", "Thai", "ChIJfeIrE5wLkEcRmw2Y_GBO3Zs", Hours(_days("0-4 11:00-14:00"))),
+    Fixed("naanu", "asia", "Indisch/Nepal", "ChIJ0YuoUEgKkEcRpI39OaBrBYg", Hours(_days("0-4 10:00-14:00"))),
+    Fixed("Banh Mi", "asia", "Vietnam, Limmatstr.", "ChIJxZuHJmsKkEcRA_DAbMyzTfc", Hours(_days("0-4 11:30-14:00"))),
+    Fixed("kaisin.", "asia", "Poke Bowls", "ChIJO4AORB0LkEcRnW8vk-9TTmI", Hours(_days("0-4 11:30-20:00"))),
+    Fixed("Kitchen Republic", "asia", "Fusion, Sushi", "ChIJD3RIGEAKkEcR5sp9CoR-nEo", Hours(_days("0-6 11:00-22:00"))),
+    Fixed("Antonio", "italia", "Pizza", "ChIJzb62DEYKkEcR5rMrCOUTefE", Hours(_days("0-4 11:30-14:00"))),
+    Fixed("Ribelli", "italia", "im 25hours", "ChIJn1qbYEgKkEcR653mMljM7mE", Hours(_days("0-6 12:00-23:00"))),
+    Fixed("anne.", "meze", "türkische Mezze", "ChIJJ8vkfLALkEcRUinUWkZR7K4", Hours(_days("0-4 11:30-13:30"))),
+    Fixed("Markthalle", "viadukt", "Restaurant, Tagesgerichte", "ChIJzfXvJGsKkEcRXdxK_k7BqT4", Hours(_days("0-5 11:30-23:00"))),
+    Fixed("Gyoza Yokocho", "viadukt", "Gyoza, japanische Bowls", "ChIJvS9h_SILkEcRfmSZCS6ofNU", Hours(_days("0-5 11:00-19:30"))),
+    Fixed("PUCI'S", "viadukt", "frische Pasta, Pizza al taglio", "ChIJcRmvGhYLkEcRhVHMN3MipVg", Hours(_days("0-5 09:00-20:00"))),
+    Fixed("The Pie Shop", "viadukt", "Pies, Shepherd's Pie", "ChIJUdwPMmsKkEcRlbQlsX6VDmU", Hours(_days("0-5 09:00-20:00"))),
+    Fixed("mi-tê", "viadukt", "vietnamesisch, Pho, Bowls", "ChIJkbDrVY4LkEcR97Rhe5GAK1o", Hours(_days("0-5 11:30-20:00"))),
+    Fixed("Mini Metzg", "viadukt", "Metzg, Tatar, Take-away", "ChIJu2mxYqoLkEcRxWjxqineY9g", Hours(_days("0-5 09:00-20:00"))),
+    Fixed("The Bagel Shop", "viadukt", "Sauerteig-Bagels", "ChIJBR6j8AQLkEcRTZSS5-lcQfo", Hours(_days("0-4 10:00-15:30"))),
+    Fixed("les halles", "meze", "Moules & Frites", "ChIJ__KkZD8KkEcRtFIpA8nkRbc", Hours(_days("0-4 11:30-23:59"))),
+    Fixed("Lunch 5", "kantine", "3 Menüs, Salatbar", "ChIJi4RU80YKkEcRh9Gjomisv8U", Hours(_days("0-4 07:00-15:00"))),
+    Fixed("Roots Kitchen", "kantine", "vegan, Tagesmenü", "ChIJf7Wo8NQLkEcRJDAvFiJsHSo",
+          Hours(_days("0-4 11:30-14:00"), closed=[(date(2026, 12, 21), date(2026, 12, 23))])),
+    Fixed("Kantine Bom e Belli", "kantine", "3 Tagesmenüs", "ChIJo3J7mT8KkEcR8zeO07QoZyc", Hours(_days("0-4 11:30-14:00"))),
+    Fixed("Westhive Kitchen", "kantine", "neben Nose", "ChIJZ8UC5loLkEcR72jSjfJkqXg", Hours(_days("0-4 07:30-17:00"))),
+]
+
+# Foodtruck-Plan (ZHdK-Seite, Stand Dez. 2026). Wechselt selten -> von Hand pflegen.
+FOODTRUCKS = {
+    0: ["Deliz Asia", "Lobsang Momos", "Lucky's Thai Food"],
+    1: ["Hungry Pita", "Old Aleppo", "Phill's BBQ", "Tenz Momo"],
+    2: ["El Turpial (Arepas)", "Lamu Momo", "Lobsang Momos", "Oh my Greek"],
+    3: ["Mundo del Gusto (Burger)", "Topden (Momos)", "Wesley's Kitchen (Bao, Katsu)"],
+    4: ["Ada Lokma", "Deliz Asia", "Hungry Pita"],
+}
+
+
+# --------------------------------------------------------------------------- Karte
+# Koordinaten (WGS84) aus den Google-Einträgen, Stand 17.12.2026. Schlüssel = Venue-ID oder Fixed-Name.
+OFFICE_LATLNG = (47.3933464, 8.5110497)   # Nose AG, Hardturmstrasse 171
+COORDS = {
+    "molki": (47.3903918, 8.5115055), "tonino": (47.3901713, 8.5113302),
+    "topolino": (47.3898615, 8.5087397), "viadukt": (47.3862236, 8.5221000),
+    "foodtrucks": (47.3907696, 8.5122139),
+    "Bill's Burger": (47.3929791, 8.5120730), "Burgermeister": (47.3900349, 8.5222682),
+    "Wurst & Moritz": (47.3901512, 8.5223141), "Spoon Hardturm": (47.3909702, 8.5086244),
+    "naanu": (47.3908333, 8.5091667), "Banh Mi": (47.3882916, 8.5259895),
+    "kaisin.": (47.3876166, 8.5190889), "Kitchen Republic": (47.3889408, 8.5222619),
+    "Antonio": (47.3929430, 8.5134789), "Ribelli": (47.3910551, 8.5098308),
+    "anne.": (47.3889005, 8.5266568), "Markthalle": (47.3875900, 8.5260717),
+    "les halles": (47.3878294, 8.5186164), "Lunch 5": (47.3920150, 8.5150050),
+    "Roots Kitchen": (47.3923227, 8.5103773), "Kantine Bom e Belli": (47.3867205, 8.5206275),
+    "Westhive Kitchen": (47.3933493, 8.5121607),
+    "Gyoza Yokocho": (47.3877458, 8.5266014), "PUCI'S": (47.3879200, 8.5265303),
+    "The Pie Shop": (47.3877363, 8.5264440), "mi-tê": (47.3877458, 8.5262795),
+    "Mini Metzg": (47.3876000, 8.5263500), "The Bagel Shop": (47.3870141, 8.5246761),
+}
+
+
+# Fusswege ab Nose (Minuten, Meter): OSRM-Routenplaner auf OpenStreetMap-Daten (Profil "zu Fuss",
+# routing.openstreetmap.de), berechnet am 17.12.2026. Neu berechnen, wenn Lokale dazukommen:
+#   python -m zmittag.walks
+WALK = {
+    "molki": (6, 436),
+    "tonino": (7, 485),
+    "topolino": (15, 1096),
+    "viadukt": (21, 1534),
+    "foodtrucks": (7, 494),
+    "Bill's Burger": (3, 221),
+    "Burgermeister": (15, 1095),
+    "Wurst & Moritz": (15, 1083),
+    "Spoon Hardturm": (6, 393),
+    "naanu": (7, 452),
+    "Banh Mi": (19, 1406),
+    "kaisin.": (17, 1228),
+    "Kitchen Republic": (17, 1245),
+    "Antonio": (4, 240),
+    "Ribelli": (6, 397),
+    "anne.": (20, 1461),
+    "Markthalle": (22, 1631),
+    "Gyoza Yokocho": (22, 1604),
+    "PUCI'S": (20, 1464),
+    "The Pie Shop": (22, 1615),
+    "mi-tê": (22, 1626),
+    "Mini Metzg": (21, 1532),
+    "The Bagel Shop": (22, 1613),
+    "les halles": (16, 1174),
+    "Lunch 5": (7, 486),
+    "Roots Kitchen": (2, 140),
+    "Kantine Bom e Belli": (19, 1380),
+    "Westhive Kitchen": (2, 128),
+}

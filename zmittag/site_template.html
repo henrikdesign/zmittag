@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zmittag – Karte</title>
+<meta name="claude:search" content="Interaktive Mittagskarte für Nose AG in Zürich-West: schwarze Vektorkarte, auf Nose zentriert, mit roten Pins für jedes Lokal. Pin antippen öffnet ein Fenster mit dem heutigen Menü samt Foto und Preis. Darunter eine Liste, sortierbar nach Name, Preis, Entfernung und Beliebtheit, oben rechts das Wetter über Mittag mit Regenhinweis. Gestaltet im Stil von Nose Design Experience. Auch bekannt als Lunch-Map oder Restaurant-Finder.">
+<style>
+/* Helvetica Neue LT Pro: nur die lokal installierte Schrift wird benutzt (Desktop-Lizenz), es wird keine Schriftdatei mitgeliefert */
+@font-face{font-family:"Nose Helvetica";font-weight:200;src:local("HelveticaNeueLTPro-Th"),local("Helvetica Neue LT Pro 35 Thin")}
+@font-face{font-family:"Nose Helvetica";font-weight:300;src:local("HelveticaNeueLTPro-Lt"),local("Helvetica Neue LT Pro 45 Light")}
+@font-face{font-family:"Nose Helvetica";font-weight:400;src:local("HelveticaNeueLTPro-Roman"),local("Helvetica Neue LT Pro 55 Roman")}
+@font-face{font-family:"Nose Helvetica";font-weight:500;src:local("HelveticaNeueLTPro-Md"),local("Helvetica Neue LT Pro 65 Medium")}
+@font-face{font-family:"Nose Helvetica";font-weight:600;src:local("HelveticaNeueLTPro-Bd"),local("Helvetica Neue LT Pro 75 Bold")}
+@font-face{font-family:"Nose Helvetica";font-weight:700;src:local("HelveticaNeueLTPro-Bd"),local("Helvetica Neue LT Pro 75 Bold")}
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--sub:#aaa;--line:#333;--red:#f00000;--panel:#111}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.45 "Nose Helvetica","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.6px;overflow-x:clip}
+h1,h2,h3{font-weight:300;line-height:1.05;margin:0}
+b,strong{font-weight:600}
+button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:16px}
+.brand{display:flex;align-items:baseline;gap:9px;font-size:24px}
+.brand .n{color:#e10e15;font-weight:600;letter-spacing:-.5px}
+.brand .z{color:#c8c8c8}
+.day{color:var(--red);font-size:clamp(30px,5vw,56px);margin-top:10px}
+.wx{display:flex;align-items:center;gap:10px;text-align:right;flex:none}
+.wx svg{width:52px;height:52px;display:block}
+.wx .t{font-size:28px;line-height:1}
+.wx .s{font-size:12px;color:var(--sub)}
+.side{display:flex;align-items:center;gap:18px;flex:none}
+.spinbtn{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--sub)}
+.spinbtn svg{width:52px;height:52px;display:block;animation:wspin 12s linear infinite}
+.spinbtn:hover svg{animation-duration:2s}
+@keyframes wspin{to{transform:rotate(360deg)}}
+.spinbtn:hover{color:var(--ink)}
+.wheel-dlg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;padding:16px}
+.wheel-dlg.on{display:flex}
+.wheel-box{background:#000;border:1px solid var(--line);width:min(560px,100%);max-height:100%;overflow:auto;overflow-x:hidden;padding:20px;position:relative;text-align:center}
+.wheel-box h2{font-size:26px;text-align:left;padding-right:44px}
+.wheel-box h2 span{color:#64dbe4}
+.wheel-box .x{position:absolute;right:12px;top:12px;width:40px;height:40px;background:none;border:1px solid #444;font-size:18px}
+.wheel-stage{position:relative;width:min(440px,100%,calc(100vh - 290px));min-width:240px;margin:12px auto 8px;aspect-ratio:1;overflow:hidden}
+.wheel-stage svg.w{width:100%;height:100%;display:block;transition:transform 4.2s cubic-bezier(.12,.72,.08,1)}
+.wheel-stage .ptr{position:absolute;left:50%;top:0;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid #fff;filter:drop-shadow(0 2px 2px #000)}
+.wheel-stage .hub{position:absolute;left:50%;top:50%;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#000;border:2px solid #fff;color:#fff;font-size:clamp(13px,3.4vw,17px);display:flex;align-items:center;justify-content:center}
+.wheel-stage .hub:disabled{opacity:.6;cursor:default}
+.wheel-res{min-height:96px;font-size:15px;color:var(--sub)}
+.wheel-res b{display:block;font-weight:300;font-size:30px;color:#e30003;margin-bottom:4px}
+.wheel-res button{margin-top:10px;background:#e30003;border:0;color:#fff;padding:10px 16px}
+.wheel-opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:13px;margin-bottom:6px}
+.wheel-opts button{background:none;border:1px solid #444;padding:6px 10px;color:var(--sub)}
+.wheel-opts button[aria-pressed="true"]{border-color:#bc00d7;background:#bc00d7;color:#fff}
+@media (max-width:560px){.side{gap:10px}.wx .s{display:none}.wx .t{font-size:22px}.spinbtn svg,.wx svg{width:40px;height:40px}.spinbtn span{display:none}}
+.warn{display:none;border:1px solid var(--red);color:var(--ink);padding:10px 14px;margin:0 0 14px;font-size:15px}
+.warn.on{display:flex;gap:10px;align-items:center}
+.warn b{color:var(--red)}
+</style>
+<header class="wrap">
+ <div class="top">
+  <div>
+   <div class="brand"><span class="n">nose</span><span class="z">zmittag</span></div>
+   <h1 class="day" id="day"></h1>
+  </div>
+  <div class="side">
+   <button class="spinbtn" id="spinbtn" type="button" aria-haspopup="dialog" title="Restaurant auslosen"><svg viewBox="-26 -26 52 52" aria-hidden="true"><path d="M0 0L0.00 -24.00A24 24 0 0 1 16.97 -16.97Z" fill="#e30003"/><path d="M0 0L16.97 -16.97A24 24 0 0 1 24.00 0.00Z" fill="#64dbe4"/><path d="M0 0L24.00 0.00A24 24 0 0 1 16.97 16.97Z" fill="#7100cb"/><path d="M0 0L16.97 16.97A24 24 0 0 1 0.00 24.00Z" fill="#e4de00"/><path d="M0 0L0.00 24.00A24 24 0 0 1 -16.97 16.97Z" fill="#e400e4"/><path d="M0 0L-16.97 16.97A24 24 0 0 1 -24.00 0.00Z" fill="#d0c597"/><path d="M0 0L-24.00 0.00A24 24 0 0 1 -16.97 -16.97Z" fill="#bc00d7"/><path d="M0 0L-16.97 -16.97A24 24 0 0 1 -0.00 -24.00Z" fill="#e48420"/><circle r="6" fill="#000" stroke="#fff" stroke-width="1.5"/></svg><span>Auslosen</span></button>
+   <div class="wx" id="wx" aria-live="polite"></div>
+  </div>
+ </div>
+ <div class="warn" id="warn" role="alert"></div>
+</header>
+
+<style>
+.mapwrap{position:relative;height:62vh;min-height:380px;background:#050505;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;touch-action:none}
+#map{width:100%;height:100%;display:block;cursor:grab}
+#map.drag{cursor:grabbing}
+.ctrl{position:absolute;right:12px;top:12px;display:grid;gap:6px;z-index:3}
+.ctrl button{width:44px;height:44px;background:#000;border:1px solid #444;font-size:20px;line-height:1}
+.ctrl button:hover{border-color:var(--ink)}
+.legend{position:absolute;left:12px;top:12px;font-size:12px;color:var(--sub);display:flex;gap:14px;flex-wrap:wrap;background:rgba(0,0,0,.65);padding:6px 10px;z-index:2}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.credit{position:absolute;right:12px;bottom:8px;font-size:11px;color:#777;z-index:2}
+.pin{cursor:pointer}
+.pin:hover .dot,.pin.sel .dot{stroke:#fff}
+.pin.dim{opacity:.22}
+.pin text,.office text,.street{pointer-events:none;paint-order:stroke;stroke:#000}
+.pin text{fill:#fff}
+.street{fill:#8a8a8a}
+/* Popup */
+.pop{position:absolute;z-index:4;width:340px;max-height:calc(100% - 24px);overflow-y:auto;overflow-x:hidden;background:#0d0d0d;border:1px solid #444;box-shadow:0 8px 30px rgba(0,0,0,.6);padding:16px 16px 12px;display:none}
+.pop.on{display:block}
+.pop .x{position:absolute;right:6px;top:4px;background:none;border:0;font-size:24px;width:40px;height:40px;color:var(--sub)}
+.pop .x:hover{color:var(--ink)}
+.pop h2{color:var(--red);font-size:26px;padding-right:30px}
+.pop .meta{color:var(--sub);font-size:13px;margin:6px 0 10px}
+.pop .acts{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0 4px;font-size:14px}
+.pop .acts a{text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:1px}
+.pop .acts a:hover{color:var(--red);border-color:var(--red)}
+.like{background:none;border:1px solid #555;padding:6px 10px;min-height:36px;font-size:14px}
+.like[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+@media(max-width:700px){.pop{left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto;max-height:70%}}
+.dish{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid #222}
+.dish.noimg{grid-template-columns:minmax(0,1fr)}
+.dish img{width:72px;height:54px;object-fit:cover;display:block;background:#222}
+.dish .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.dish .p{white-space:nowrap}
+.dish .d{color:var(--sub);font-size:13px}
+.tags{font-size:12px;margin-top:2px;color:#7ad67a}
+.closed{color:var(--sub)}
+</style>
+<div class="wheel-dlg" id="wheel" role="dialog" aria-modal="true" aria-labelledby="wheel-h">
+ <div class="wheel-box">
+  <h2 id="wheel-h">Wohin <span>zmittag?</span></h2>
+  <button class="x" id="wheel-x" type="button" aria-label="Schliessen">✕</button>
+  <div class="wheel-stage"><svg class="w" id="wheel-svg" viewBox="-100 -100 200 200" aria-hidden="true"></svg><div class="ptr"></div><button class="hub" id="wheel-go" type="button">Drehen</button></div>
+  <div class="wheel-opts" role="group" aria-label="Was kommt aufs Rad">
+   <button type="button" data-w="open">Alle offenen</button><button type="button" data-w="near">≤ 10 Min.</button><button type="button" data-w="daily">Mit Tagesmenü</button>
+  </div>
+  <div class="wheel-res" id="wheel-res" aria-live="polite"></div>
+ </div>
+</div>
+
+<section class="mapwrap" id="mapwrap" aria-label="Karte">
+ <svg id="map" role="application" aria-label="Karte der Lokale rund um Nose. Ziehen zum Verschieben, Pins antippen für Details."></svg>
+ <div class="legend"><span><i style="background:var(--red)"></i>Tagesmenü</span><span><i style="background:#fff"></i>Feste Karte</span><span><i style="background:#000;border:2px solid var(--red)"></i>Foodtrucks</span></div>
+ <div class="ctrl"><button id="zin" aria-label="Hineinzoomen">+</button><button id="zout" aria-label="Herauszoomen">−</button><button id="home" aria-label="Zurück zu Nose">⌖</button></div>
+ <div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="popTitle"></div>
+ <div class="credit" id="credit"></div>
+</section>
+
+<style>
+.listhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 30px;padding:26px 0 8px}
+.listhead h2{color:var(--red);font-size:clamp(28px,3.5vw,44px)}
+.opts{display:flex;flex-direction:column;gap:2px;align-items:flex-end}
+@media(max-width:700px){.opts{align-items:flex-start}}
+.seg{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center;font-size:15px}
+.seg span{color:var(--sub);font-size:12px;margin-right:2px}
+.seg button{background:none;border:0;border-bottom:1px solid transparent;padding:8px 0 3px;min-height:40px}
+.seg button[aria-pressed=true]{border-bottom-color:var(--ink)}
+.seg button:hover{color:var(--red)}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) 90px 70px 56px;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #1d1d1d;padding:12px 0;min-height:52px}
+.row:hover .nm{color:var(--red)}
+.row .nm{font-size:18px}
+.row .k{color:var(--sub);font-size:12px}
+.row .sub{color:var(--sub);font-size:14px}
+.row .num{text-align:right;white-space:nowrap;font-size:15px}
+.row .num small{display:block;color:var(--sub);font-size:11px}
+.row.off{opacity:.45}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) auto auto auto;gap:4px 10px}.row .sub{grid-column:1/-1;order:5}}
+.foot{font-size:12px;color:#777;padding:22px 0 40px;max-width:80ch}
+</style>
+<section class="wrap" aria-label="Liste">
+ <div class="listhead">
+  <h2 id="count">Lokale</h2>
+  <div class="opts">
+   <div class="seg" role="group" aria-label="Sortieren"><span>Sortieren</span>
+    <button id="s-walk" data-s="walk" aria-pressed="true">Entfernung</button>
+    <button id="s-price" data-s="price" aria-pressed="false">Preis</button>
+    <button id="s-likes" data-s="likes" aria-pressed="false">Beliebtheit</button>
+    <button id="s-name" data-s="name" aria-pressed="false">A–Z</button>
+   </div>
+   <div class="seg" role="group" aria-label="Filter"><span>Zeigen</span>
+    <button id="f-open" data-f="open" aria-pressed="true">Jetzt offen</button>
+    <button id="f-daily" data-f="daily" aria-pressed="false">Mit Tagesmenü</button>
+    <button id="f-veg" data-f="veg" aria-pressed="false">Vegi</button>
+    <button id="f-all" data-f="all" aria-pressed="false">Alle</button>
+   </div>
+  </div>
+ </div>
+ <div class="rows" id="rows"></div>
+ <p class="foot" id="foot">Preise für Externe (CHF), „ab“ = günstigstes Hauptgericht. Gehzeit: Fussweg ab Nose, berechnet mit einem Routenplaner auf OpenStreetMap-Daten. Beliebtheit = 👍 von Kolleginnen und Kollegen. Angaben ohne Gewähr – massgebend ist das Angebot vor Ort.</p>
+</section>
+
+<script>
+window.ZMITTAG = /*ZMITTAG_DATA*/null;
+</script>
+<script>
+{
+const Z = window.ZMITTAG || {day:{places:[]}, map:{}};
+const D = Z.day, M = Z.map || {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NS = "http://www.w3.org/2000/svg";
+const places = D.places || [];
+$("day").textContent = D.dateLabel || "";
+$("credit").textContent = M.credit || "";
+
+// ---------- Wetter
+const ICONS = {
+  sun: '<circle cx="26" cy="26" r="10" fill="none" stroke="#fff" stroke-width="2"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M26 6v6M26 40v6M6 26h6M40 26h6M12 12l4 4M36 36l4 4M40 12l-4 4M16 36l-4 4"/></g>',
+  partly: '<circle cx="19" cy="18" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 40h22a8 8 0 0 0-1-16 10 10 0 0 0-19 3 6.5 6.5 0 0 0-2 13z" fill="#000" stroke="#fff" stroke-width="2"/>',
+  cloud: '<path d="M13 38h26a9 9 0 0 0-1-18 12 12 0 0 0-23 4 7 7 0 0 0-2 14z" fill="none" stroke="#fff" stroke-width="2"/>',
+  fog: '<path d="M13 30h26a9 9 0 0 0-1-18 12 12 0 0 0-23 4 7 7 0 0 0-2 14z" fill="none" stroke="#fff" stroke-width="2"/><path d="M10 37h32M14 43h24" stroke="#aaa" stroke-width="2" stroke-linecap="round"/>',
+  rain: '<path d="M13 30h26a9 9 0 0 0-1-18 12 12 0 0 0-23 4 7 7 0 0 0-2 14z" fill="none" stroke="#fff" stroke-width="2"/><path d="M18 35l-3 7M27 35l-3 7M36 35l-3 7" stroke="#f00000" stroke-width="2.5" stroke-linecap="round"/>',
+  snow: '<path d="M13 30h26a9 9 0 0 0-1-18 12 12 0 0 0-23 4 7 7 0 0 0-2 14z" fill="none" stroke="#fff" stroke-width="2"/><g fill="#fff"><circle cx="17" cy="38" r="2"/><circle cx="26" cy="42" r="2"/><circle cx="35" cy="38" r="2"/></g>',
+  storm: '<path d="M13 30h26a9 9 0 0 0-1-18 12 12 0 0 0-23 4 7 7 0 0 0-2 14z" fill="none" stroke="#fff" stroke-width="2"/><path d="M27 32l-6 9h6l-4 8" fill="none" stroke="#f00000" stroke-width="2.5" stroke-linejoin="round"/>',
+};
+const W = D.weather;
+if (W) {
+  $("wx").innerHTML = `<div><div class="t">${esc(W.tmin === W.tmax ? W.tmax : W.tmin + "–" + W.tmax)}°</div><div class="s">${esc(W.text)} · 11–14 Uhr</div></div>
+    <svg viewBox="0 0 52 52" role="img" aria-label="${esc(W.text)}">${ICONS[W.icon] || ICONS.cloud}</svg>`;
+  if (W.warn) { const w = $("warn"); w.classList.add("on"); w.innerHTML = `<b>☔</b><span>${esc(W.warn)}</span>`; }
+}
+
+// ---------- Karte zeichnen (Meter relativ zu Nose, y nach Süden)
+const lat0 = D.office?.lat ?? 47.3933464, lng0 = D.office?.lng ?? 8.5110497;
+const kx = 111320 * Math.cos(lat0 * Math.PI / 180), ky = 111320;
+const P = (lat, lng) => [(lng - lng0) * kx, -(lat - lat0) * ky];
+const svg = $("map");
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; };
+el("rect", {x:-5000, y:-5000, width:10000, height:10000, fill:"#050505"});
+const gMap = el("g", {}), gLab = el("g", {}), gPins = el("g", {});
+const STYLE = {p:["#0c160c",0,1], w:["#0c1a24",0,1], R:["#0f2230",34,0], m:["#2d2d2d",6,0], r:["#3d3d3d",2.5,0], M:["#5e5e5e",11,0]};
+const ways = (M.enc || "").split("\n").filter(Boolean).map(line => {
+  const [k, n, s] = line.split("|"); let x = 0, y = 0;
+  const pts = s.split(";").map(t => { const [dx, dy] = t.split(",").map(Number); x += dx; y += dy; return [x, y]; });
+  return {k, n, pts};
+});
+const order = "pwRmrM";
+ways.sort((a, b) => order.indexOf(a.k) - order.indexOf(b.k));
+for (const w of ways) {
+  const st = STYLE[w.k]; if (!st) continue;
+  const pts = w.pts.map(p => p.join(",")).join(" ");
+  if (st[2]) el("polygon", {points:pts, fill:st[0]}, gMap);
+  else { const e = el("polyline", {points:pts, fill:"none", stroke:st[0], "stroke-width":st[1], "stroke-linecap":"round", "stroke-linejoin":"round"}, gMap);
+    if (w.k === "r") e.setAttribute("stroke-dasharray", "8 6"); }
+}
+// Strassennamen: längstes Teilstück je Name
+const best = {};
+for (const w of ways) if (w.n && (w.k === "M" || w.k === "m")) {
+  let L = 0; for (let i = 1; i < w.pts.length; i++) L += Math.hypot(w.pts[i][0]-w.pts[i-1][0], w.pts[i][1]-w.pts[i-1][1]);
+  if (!best[w.n] || L > best[w.n].L) best[w.n] = {L, pts: w.pts.slice()};
+}
+let li = 0;
+for (const [name, b] of Object.entries(best)) {
+  if (b.L < 180 || name.length * 7 > b.L) continue;
+  if (b.pts[0][0] > b.pts[b.pts.length-1][0]) b.pts.reverse();
+  const id = "st" + (li++);
+  el("path", {id, d:"M" + b.pts.map(p => p.join(",")).join("L"), fill:"none"}, gLab);
+  const t = el("text", {class:"street"}, gLab);
+  const tp = el("textPath", {href:"#" + id, startOffset:"50%", "text-anchor":"middle", "dominant-baseline":"middle"}, t);
+  tp.textContent = name;
+}
+// Büro
+const off = el("g", {class:"office"}, gPins);
+const offR = el("rect", {fill:"#fff"}, off);
+const offT = el("text", {fill:"#fff", "font-weight":"600"}, off); offT.textContent = "Nose";
+
+// Pins (sehr nahe Punkte leicht auseinanderziehen)
+for (const p of places) { [p._x, p._y] = P(p.lat, p.lng); }
+for (let i = 0; i < places.length; i++) for (let j = i + 1; j < places.length; j++) {
+  const a = places[i], b = places[j], d = Math.hypot(a._x - b._x, a._y - b._y);
+  if (d < 20) { const ang = d ? Math.atan2(b._y - a._y, b._x - a._x) : j; const push = (20 - d) / 2;
+    a._x -= Math.cos(ang) * push; a._y -= Math.sin(ang) * push; b._x += Math.cos(ang) * push; b._y += Math.sin(ang) * push; }
+}
+const pinEls = {};
+for (const p of places) {
+  const g = el("g", {class:"pin", tabindex:"0", role:"button", "aria-label":p.name}, gPins);
+  g.dataset.kind = p.kind;
+  const daily = p.kind === "daily", trucks = p.kind === "trucks";
+  el("circle", {class:"dot", cx:p._x, cy:p._y, fill: daily ? "#f00000" : trucks ? "#000" : "#fff",
+    stroke: trucks ? "#f00000" : "#000"}, g).dataset.base = daily ? 9 : trucks ? 8 : 6;
+  const t = el("text", {}, g); t.textContent = p.short;
+  g.addEventListener("click", e => { e.stopPropagation(); open(p.id); });
+  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(p.id); } });
+  pinEls[p.id] = g;
+}
+
+// ---------- Ansicht: Start auf Nose zentriert, verschieben, zoomen
+let vb;
+const scale = () => { const r = svg.getBoundingClientRect(); return Math.max(vb.w / (r.width || 1), vb.h / (r.height || 1)); };
+function home() {
+  // Nose in der Mitte; Massstab so, dass das Toni-Areal (Molki, Tonino, Topolino) noch im Bild ist
+  const r = svg.getBoundingClientRect(), asp = (r.height || 400) / (r.width || 600);
+  const near = places.filter(p => p.kind !== "fixed").map(p => Math.hypot(p._x, p._y)).sort((a, b) => a - b);
+  const reach = (near[Math.min(2, near.length - 1)] || 400) * 1.35;
+  const w = Math.max(reach * 2, reach * 2 / asp, 700);
+  vb = {x: -w / 2, y: -w * asp / 2, w, h: w * asp}; apply();
+}
+function apply() {
+  svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  const s = scale();
+  for (const g of Object.values(pinEls)) {
+    const c = g.querySelector(".dot"), t = g.querySelector("text"), b = +c.dataset.base;
+    c.setAttribute("r", b * s); c.setAttribute("stroke-width", 2 * s);
+    t.setAttribute("x", +c.getAttribute("cx") + (b + 5) * s); t.setAttribute("y", +c.getAttribute("cy") + 4 * s);
+    t.style.fontSize = 12.5 * s + "px"; t.style.strokeWidth = 3 * s + "px";
+    // weit herausgezoomt: nur Lokale mit Tagesmenü beschriften
+    t.style.display = s > 1.5 && g.dataset.kind === "fixed" && !g.classList.contains("sel") ? "none" : "";
+  }
+  offR.setAttribute("x", -7 * s); offR.setAttribute("y", -7 * s); offR.setAttribute("width", 14 * s); offR.setAttribute("height", 14 * s);
+  offT.setAttribute("x", 12 * s); offT.setAttribute("y", 5 * s); offT.style.fontSize = 14 * s + "px"; offT.style.strokeWidth = 3 * s + "px";
+  gLab.querySelectorAll("text").forEach(t => { t.style.fontSize = 11 * s + "px"; t.style.strokeWidth = 2.5 * s + "px"; t.style.display = s > 1.6 ? "none" : ""; });
+  placePop();
+}
+function zoom(f, cx, cy) {
+  const nw = Math.min(Math.max(vb.w * f, 300), 4200), k = nw / vb.w;
+  if (cx === undefined) { cx = vb.x + vb.w / 2; cy = vb.y + vb.h / 2; }
+  vb = {x: cx - (cx - vb.x) * k, y: cy - (cy - vb.y) * k, w: vb.w * k, h: vb.h * k}; apply();
+}
+const toMap = (X, Y) => { const r = svg.getBoundingClientRect(), s = scale();
+  return [vb.x - (r.width * s - vb.w) / 2 + (X - r.left) * s, vb.y - (r.height * s - vb.h) / 2 + (Y - r.top) * s]; };
+const toScreen = (x, y) => { const r = svg.getBoundingClientRect(), s = scale();
+  return [(x - vb.x + (r.width * s - vb.w) / 2) / s, (y - vb.y + (r.height * s - vb.h) / 2) / s]; };
+$("zin").onclick = () => zoom(.7); $("zout").onclick = () => zoom(1 / .7); $("home").onclick = () => { close(); home(); };
+svg.addEventListener("wheel", e => { e.preventDefault(); const [mx, my] = toMap(e.clientX, e.clientY); zoom(e.deltaY < 0 ? .85 : 1 / .85, mx, my); }, {passive:false});
+const ptr = new Map(); let pinch = null, moved = 0;
+svg.addEventListener("pointerdown", e => { if (e.target.closest(".pin")) return; svg.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; svg.classList.add("drag"); });
+svg.addEventListener("pointermove", e => {
+  if (!ptr.has(e.pointerId)) return;
+  const prev = ptr.get(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptr.size === 1) { const s = scale(); vb.x -= (e.clientX - prev[0]) * s; vb.y -= (e.clientY - prev[1]) * s; moved += Math.abs(e.clientX - prev[0]) + Math.abs(e.clientY - prev[1]); apply(); }
+  else if (ptr.size === 2) { const [a, b] = [...ptr.values()], d = Math.hypot(a[0]-b[0], a[1]-b[1]);
+    if (pinch) { const [mx, my] = toMap((a[0]+b[0])/2, (a[1]+b[1])/2); zoom(pinch / d, mx, my); } pinch = d; moved = 99; }
+});
+const up = e => { ptr.delete(e.pointerId); if (ptr.size < 2) pinch = null; if (!ptr.size) svg.classList.remove("drag"); };
+svg.addEventListener("pointerup", e => { const tap = moved < 6 && ptr.size === 1; up(e); if (tap) close(); });
+svg.addEventListener("pointercancel", up);
+new ResizeObserver(() => vb && apply()).observe(svg);
+
+// ---------- Beliebtheit (👍): geteilt über die Datenbank der Seite, sonst nur in diesem Browser
+const likes = {}; const mine = new Set(); let store = null, uid = null;
+try { JSON.parse(localStorage.getItem("zm-likes") || "[]").forEach(id => mine.add(id)); } catch (e) {}
+const count = id => (likes[id] || 0);
+function localCounts() { for (const k in likes) delete likes[k]; mine.forEach(id => likes[id] = 1); }
+localCounts();
+async function connect() {
+  try {
+    const db = await window.claude?.use?.("db"), user = await window.claude?.use?.("user");
+    if (!db || !user) return;
+    uid = await user.id(); if (!uid) return;
+    store = db;
+    db.collection("votes").onSnapshot(snap => {
+      for (const k in likes) delete likes[k];
+      const meNow = new Set();
+      for (const d of snap.docs) { const v = d.data(); (v.likes || []).forEach(id => { likes[id] = (likes[id] || 0) + 1; if (d.id === uid) meNow.add(id); }); }
+      if (!snap.metadata?.fromCache) { mine.clear(); meNow.forEach(id => mine.add(id)); }
+      $("foot").dataset.shared = "1"; renderList(); refreshPop();
+    }, () => {});
+  } catch (e) {}
+}
+async function toggleLike(id) {
+  if (mine.has(id)) mine.delete(id); else mine.add(id);
+  try { localStorage.setItem("zm-likes", JSON.stringify([...mine])); } catch (e) {}
+  if (store && uid) { try { await store.doc("votes/" + uid).set({likes: [...mine]}); } catch (e) {} }
+  else localCounts();
+  renderList(); refreshPop();
+}
+connect();
+
+// ---------- Popup
+let selected = null;
+function dishHTML(d) {
+  const tg = [d.vegan ? "🌱 vegan" : d.veg ? "🥕 vegi" : "", d.climate ? "🌍 klimafreundlich" : ""].filter(Boolean).join(" · ");
+  const sub = [d.desc, d.incl && "inkl. " + d.incl].filter(Boolean).join(" · ");
+  return `<div class="dish${d.img ? "" : " noimg"}">${d.img ? `<img src="${esc(d.img)}" alt="${esc(d.name)}" loading="lazy">` : ""}
+   <div><div class="t"><b>${d.soup ? "🥣 " : ""}${esc(d.name)}</b><span class="p">${esc(d.price)}</span></div>
+   ${sub ? `<div class="d">${esc(sub)}</div>` : ""}${tg ? `<div class="tags">${tg}</div>` : ""}</div></div>`;
+}
+function popHTML(p) {
+  const meta = [p.kind === "fixed" ? `${p.group} · ${p.hint}` : (p.kind === "trucks" ? "vor dem Toni-Areal" : "Tagesmenü"),
+    p.hours ? "heute " + p.hours : "", `${p.walk} Min. zu Fuss` + (p.meters ? ` (${p.meters < 1000 ? p.meters + " m" : (p.meters / 1000).toFixed(1) + " km"})` : "")].filter(Boolean).map(esc).join(" · ");
+  let body;
+  if (p.status) body = `<p class="closed">${esc(p.status)}</p>`;
+  else if (p.kind === "trucks") body = p.dishes.map(d => `<div class="dish noimg"><div><b>${esc(d.name)}</b></div></div>`).join("");
+  else if (p.dishes.length) body = p.dishes.map(dishHTML).join("");
+  else body = `<p class="closed">Feste Karte – kein Tagesmenü online.</p>`;
+  const n = count(p.id);
+  return `<button class="x" id="popX" aria-label="Schliessen">×</button><h2 id="popTitle">${esc(p.name)}</h2><div class="meta">${meta}</div>${body}
+   ${p.note ? `<div class="d" style="font-size:12px;color:#888;margin-top:6px">${esc(p.note)}</div>` : ""}
+   <div class="acts"><button class="like" id="popLike" aria-pressed="${mine.has(p.id)}">👍 ${n || ""} Mag ich</button>
+   ${p.route ? `<a href="${esc(p.route)}" target="_blank" rel="noopener">Fussweg ab Nose</a>` : ""}
+   ${p.source ? `<a href="${esc(p.source)}" target="_blank" rel="noopener">Original</a>` : ""}</div>`;
+}
+function refreshPop() {
+  const p = places.find(x => x.id === selected); if (!p) return;
+  const pop = $("pop"), y = pop.scrollTop; pop.innerHTML = popHTML(p); pop.scrollTop = y;
+  $("popX").onclick = close; $("popLike").onclick = () => toggleLike(p.id);
+}
+function placePop() {
+  const p = places.find(x => x.id === selected), pop = $("pop"); if (!p || !pop.classList.contains("on")) return;
+  if (matchMedia("(max-width:700px)").matches) { pop.style.left = ""; pop.style.top = ""; return; }
+  const wrap = $("mapwrap").getBoundingClientRect(), [sx, sy] = toScreen(p._x, p._y);
+  const w = pop.offsetWidth, h = pop.offsetHeight;
+  let left = sx + 18, top = sy - 40;
+  if (left + w > wrap.width - 64) left = sx - w - 18;
+  left = Math.max(8, Math.min(left, wrap.width - w - 8)); top = Math.max(8, Math.min(top, wrap.height - h - 8));
+  pop.style.left = left + "px"; pop.style.top = top + "px";
+}
+function open(id, center) {
+  selected = id; const p = places.find(x => x.id === id); if (!p) return;
+  for (const [k, g] of Object.entries(pinEls)) g.classList.toggle("sel", k === id);
+  $("pop").classList.add("on"); refreshPop();
+  if (center) { vb.x = p._x - vb.w / 2 + vb.w * (innerWidth > 700 ? .12 : 0); vb.y = p._y - vb.h / 2; }
+  apply();
+  try { history.replaceState(null, "", "#" + id); } catch (e) {}
+}
+function close() {
+  selected = null; $("pop").classList.remove("on");
+  for (const g of Object.values(pinEls)) g.classList.remove("sel");
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  apply();
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape" && selected && !$("wheel").classList.contains("on")) close(); });
+
+// ---------- Liste: sortieren und filtern
+let sortBy = "walk", filter = "open";
+try { sortBy = localStorage.getItem("zm-sort") || sortBy; filter = localStorage.getItem("zm-filter") || filter; } catch (e) {}
+const visible = p => filter === "all" ? true : filter === "open" ? p.open
+  : filter === "daily" ? (p.kind === "daily" && p.open && p.dishes.length > 0)
+  : (p.open && (p.dishes.some(d => d.veg) || /vegan|vegi/i.test(p.hint || "")));
+const SORT = {
+  walk: (a, b) => a.walk - b.walk || a.name.localeCompare(b.name, "de"),
+  name: (a, b) => a.name.localeCompare(b.name, "de"),
+  price: (a, b) => (a.minPrice ?? 1e9) - (b.minPrice ?? 1e9) || a.walk - b.walk,
+  likes: (a, b) => count(b.id) - count(a.id) || a.walk - b.walk,
+};
+function renderList() {
+  const vis = places.filter(visible).sort(SORT[sortBy] || SORT.walk);
+  $("count").textContent = `${vis.length} Lokale${filter === "open" ? " offen" : ""}`;
+  $("rows").innerHTML = vis.map(p => {
+    const sub = p.kind === "fixed" ? `${p.group} · ${p.hint}` : (p.status || p.dishes.filter(d => !d.soup).slice(0, 3).map(d => d.name).join(" · "));
+    const kind = p.kind === "fixed" ? "feste Karte" : p.kind === "trucks" ? "Foodtrucks" : "Tagesmenü";
+    return `<button class="row${p.open ? "" : " off"}" data-id="${esc(p.id)}">
+      <span><span class="nm">${esc(p.name)}</span><br><span class="k">${kind}${p.hours ? " · " + esc(p.hours) : ""}</span></span>
+      <span class="sub">${esc(sub)}</span>
+      <span class="num">${p.minPrice != null ? "ab " + p.minPrice.toFixed(2) : "–"}<small>CHF</small></span>
+      <span class="num">${p.walk} Min.<small>zu Fuss</small></span>
+      <span class="num lk">👍 ${count(p.id)}</span></button>`;
+  }).join("");
+  for (const p of places) pinEls[p.id].classList.toggle("dim", !visible(p));
+  $("rows").querySelectorAll("[data-id]").forEach(b => b.addEventListener("click", () => {
+    $("mapwrap").scrollIntoView({behavior:"smooth", block:"start"}); open(b.dataset.id, true); }));
+}
+const seg = (attr, set) => document.querySelectorAll(`[${attr}]`).forEach(b => {
+  b.addEventListener("click", () => { set(b.getAttribute(attr)); sync(); renderList(); });
+});
+function sync() {
+  document.querySelectorAll("[data-s]").forEach(x => x.setAttribute("aria-pressed", x.dataset.s === sortBy));
+  document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === filter));
+  try { localStorage.setItem("zm-sort", sortBy); localStorage.setItem("zm-filter", filter); } catch (e) {}
+}
+seg("data-s", v => sortBy = v); seg("data-f", v => filter = v);
+
+// ---------- Glücksrad
+const WCOL = [["#e30003", "#fff"], ["#64dbe4", "#000"], ["#7100cb", "#fff"], ["#e4de00", "#000"], ["#e400e4", "#fff"], ["#d0c597", "#000"], ["#bc00d7", "#fff"], ["#e48420", "#000"]];   // Farben der animierten Nose-Marke (nose.ch)
+let wMode = "open", wRot = 0, wSpin = false, wList = [];
+const wPick = () => places.filter(p => p.open && (wMode === "near" ? p.walk <= 10 : wMode === "daily" ? p.kind !== "fixed" && p.dishes.length > 0 : true))
+  .sort((a, b) => a.name.localeCompare(b.name, "de"));
+function wDraw() {
+  wList = wPick(); const n = wList.length, svg = $("wheel-svg");
+  document.querySelectorAll("[data-w]").forEach(b => b.setAttribute("aria-pressed", b.dataset.w === wMode));
+  $("wheel-go").disabled = n < 2;
+  if (n < 2) { svg.innerHTML = '<circle r="98" fill="#111" stroke="#333"/>'; $("wheel-res").textContent = n ? "Nur " + wList[0].name + " – da gibt's nichts zu losen." : "Gerade ist nichts offen."; return; }
+  const a = 2 * Math.PI / n, pt = t => `${(98 * Math.sin(t)).toFixed(2)} ${(-98 * Math.cos(t)).toFixed(2)}`;
+  const fs = Math.max(5.2, Math.min(10, 150 / n));
+  svg.innerHTML = wList.map((p, i) => {
+    let [c, ink] = WCOL[i % WCOL.length]; if (i === n - 1 && i % WCOL.length === 0) [c, ink] = WCOL[3];
+    const mid = (i + .5) * a * 180 / Math.PI, nm = p.name.length > 17 ? p.name.slice(0, 16) + "…" : p.name;
+    return `<path d="M0 0L${pt(i * a)}A98 98 0 ${a > Math.PI ? 1 : 0} 1 ${pt((i + 1) * a)}Z" fill="${c}" stroke="#000" stroke-width=".8"/>`
+      + `<text transform="${mid > 180 ? `rotate(${(mid + 90).toFixed(2)}) translate(-92 0)` : `rotate(${(mid - 90).toFixed(2)}) translate(92 0)`}" text-anchor="${mid > 180 ? "start" : "end"}" dominant-baseline="middle" fill="${ink}" font-size="${fs.toFixed(1)}" font-weight="600" letter-spacing=".2">${esc(nm)}</text>`;
+  }).join("") + '<circle r="98" fill="none" stroke="#fff" stroke-width="1.5"/>';
+  $("wheel-res").textContent = n + " Lokale im Rad. Viel Glück!";
+}
+function wOpen() { wDraw(); $("wheel").classList.add("on"); $("wheel-go").focus(); }
+function wClose() { $("wheel").classList.remove("on"); $("spinbtn").focus(); }
+function wGo() {
+  if (wSpin || wList.length < 2) return;
+  wSpin = true; $("wheel-go").disabled = true; $("wheel-res").textContent = "…";
+  const n = wList.length, k = Math.floor(Math.random() * n), seg = 360 / n;
+  const target = 360 - (k + .15 + Math.random() * .7) * seg;   // Segment k landet unter dem Zeiger
+  wRot += 360 * 5 + ((target - wRot % 360) + 360) % 360;
+  $("wheel-svg").style.transform = `rotate(${wRot}deg)`;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(() => {
+    wSpin = false; $("wheel-go").disabled = false; const p = wList[k];
+    const info = [p.kind === "fixed" ? p.group : p.dishes.filter(d => !d.soup).slice(0, 2).map(d => d.name).join(" · "), p.walk + " Min. zu Fuss"].filter(Boolean).join(" · ");
+    $("wheel-res").innerHTML = `<b>${esc(p.name)}</b>${esc(info)}<br><button type="button" id="wheel-show">Auf der Karte zeigen</button>`;
+    $("wheel-show").onclick = () => { wClose(); $("mapwrap").scrollIntoView({behavior: "smooth", block: "start"}); open(p.id, true); };
+  }, reduce ? 50 : 4300);
+}
+$("spinbtn").addEventListener("click", wOpen);
+$("wheel-x").addEventListener("click", wClose);
+$("wheel-go").addEventListener("click", wGo);
+$("wheel").addEventListener("click", e => { if (e.target.id === "wheel") wClose(); });
+document.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => { if (!wSpin) { wMode = b.dataset.w; wDraw(); } }));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("wheel").classList.contains("on")) wClose(); });
+sync(); home(); renderList();
+const h = decodeURIComponent(location.hash.slice(1));
+if (places.some(p => p.id === h)) open(h, true);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+"""Erzeugt die interaktive Tagesseite (eine HTML-Datei, Daten eingebettet).
+
+python -m zmittag --site public/   schreibt public/index.html (für GitHub Pages / Teams-Reiter)
+"""
+from __future__ import annotations
+
+import json
+import math
+from datetime import date
+from pathlib import Path
+from typing import Callable, Optional
+
+from . import cards
+from .config import COORDS, FIXED, GROUPS, HOURS, OFFICE_LATLNG, VENUE_BY_ID, WALK
+from .models import Dish, VenueDay
+
+HERE = Path(__file__).resolve().parent
+TEMPLATE = HERE / "site_template.html"
+MAP_DATA = HERE / "data" / "map_zurich_west.txt"
+
+
+def walk(key: str, lat: float, lng: float) -> tuple[int, Optional[int]]:
+    """Gehzeit (Min.) und Weglänge (m) aus der Routenberechnung; Rückfall: Luftlinie-Schätzung."""
+    if key in WALK:
+        return WALK[key]
+    return walk_minutes(lat, lng), None
+
+
+def walk_minutes(lat: float, lng: float) -> int:
+    """Grobe Gehzeit: Luftlinie × 1.3 (Umwege) bei 80 m/min – nur Rückfall."""
+    la0, lo0 = OFFICE_LATLNG
+    dy = (lat - la0) * 111_320
+    dx = (lng - lo0) * 111_320 * math.cos(math.radians(la0))
+    return max(1, round(math.hypot(dx, dy) * 1.3 / 80))
+
+
+def _dish(x: Dish, image: Callable[[Optional[str]], Optional[str]]) -> dict:
+    return {
+        "name": x.name, "line": x.line, "desc": x.description, "incl": x.included,
+        "price": cards.chf(x), "img": image(x.image_url), "vegan": bool(x.vegan),
+        "veg": bool(x.vegetarian or x.vegan), "climate": x.climate == "LOW", "origin": x.origin,
+        "soup": x.is_soup,
+    }
+
+
+def _min_price(dishes: list[Dish]) -> Optional[float]:
+    p = [x.price_chf for x in dishes if x.price_chf and not x.is_soup and x.price_note != "pro 100 g"]
+    return min(p) if p else None
+
+
+def build_data(days: list[VenueDay], d: date,
+               image: Callable[[Optional[str]], Optional[str]] = lambda u: u,
+               weather: Optional[dict] = None) -> dict:
+    places = []
+    for vd in days:
+        v = VENUE_BY_ID[vd.venue_id]
+        lat, lng = COORDS[vd.venue_id]
+        places.append({
+            "id": vd.venue_id, "name": v.name, "short": v.short, "emoji": v.emoji,
+            "kind": "trucks" if vd.venue_id == "foodtrucks" else "daily",
+            "lat": lat, "lng": lng, "walk": walk(vd.venue_id, lat, lng)[0], "meters": walk(vd.venue_id, lat, lng)[1],
+            "open": bool(vd.open and vd.ok), "hours": vd.hours,
+            "status": ("" if vd.ok else "Menü konnte heute nicht gelesen werden.")
+                      or ("" if vd.open else (vd.note if vd.note.startswith("Heute") else "Heute geschlossen.")),
+            "note": vd.note if vd.venue_id in ("topolino", "viadukt") else "",
+            "source": vd.source_url, "route": v.route if v.place_id else None,
+            "dishes": [_dish(x, image) for x in vd.dishes] if vd.ok else [],
+            "minPrice": _min_price(vd.dishes) if vd.ok and vd.open else None,
+        })
+    for f in FIXED:
+        lat, lng = COORDS[f.name]
+        h = f.hours.for_day(d)
+        places.append({
+            "id": "fx-" + f.name.lower().replace(" ", "-").replace("'", "").replace(".", ""),
+            "name": f.name, "short": f.name, "emoji": GROUPS[f.group].split()[0],
+            "kind": "fixed", "group": GROUPS[f.group].split(" ", 1)[1], "hint": f.hint,
+            "lat": lat, "lng": lng, "walk": walk(f.name, lat, lng)[0], "meters": walk(f.name, lat, lng)[1],
+            "open": h is not None, "hours": f"{h[0]:%H:%M}–{h[1]:%H:%M}" if h else "",
+            "status": "" if h else "Heute geschlossen.", "route": f.route, "dishes": [],
+            "minPrice": None,
+        })
+    return {
+        "date": d.isoformat(), "dateLabel": cards.de_date(d),
+        "office": {"lat": OFFICE_LATLNG[0], "lng": OFFICE_LATLNG[1], "label": "Nose"},
+        "places": places, "weather": weather,
+    }
+
+
+def render(data: dict, map_data: Optional[dict] = None) -> str:
+    if map_data is None and MAP_DATA.exists():
+        lines = [ln for ln in MAP_DATA.read_text(encoding="utf-8").splitlines() if ln and not ln.startswith("#")]
+        map_data = {"enc": "\n".join(lines), "credit": "© OpenStreetMap-Mitwirkende"}
+    blob = json.dumps({"day": data, "map": map_data or {}}, ensure_ascii=False, separators=(",", ":"))
+    blob = blob.replace("<", "\\u003c")  # jedes < maskieren: sicher in <script> einbetten
+    return TEMPLATE.read_text(encoding="utf-8").replace("/*ZMITTAG_DATA*/null", blob)
+
+
+def write(days: list[VenueDay], d: date, out_dir: str | Path, weather: Optional[dict] = None) -> Path:
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    p = out / "index.html"
+    p.write_text(render(build_data(days, d, weather=weather)), encoding="utf-8")
+    return p
