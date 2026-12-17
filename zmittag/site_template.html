@@ -139,7 +139,7 @@ a{color:inherit}
   <button class="x" id="wheel-x" type="button" aria-label="Schliessen">×</button>
   <div class="wheel-stage"><svg class="w" id="wheel-svg" viewBox="-100 -100 200 200" aria-hidden="true"></svg><div class="ptr"></div><button class="hub" id="wheel-go" type="button">Drehen</button></div>
   <div class="wheel-opts" role="group" aria-label="Was kommt aufs Rad">
-   <button type="button" data-w="open">Alle offenen</button><button type="button" data-w="near">≤ 10 Min.</button><button type="button" data-w="daily">Mit Tagesmenü</button>
+   <button type="button" data-w="open">Alle offenen</button><button type="button" data-w="near">≤ 10 Min.</button>
   </div>
   <div class="wheel-res" id="wheel-res" aria-live="polite"></div>
  </div>
@@ -147,7 +147,7 @@ a{color:inherit}
 
 <section class="mapwrap" id="mapwrap" aria-label="Karte">
  <svg id="map" role="application" aria-label="Karte der Lokale rund um Nose. Ziehen zum Verschieben, Pins antippen für Details."></svg>
- <div class="legend"><span><i style="background:var(--red)"></i>Tagesmenü</span><span><i style="background:#fff"></i>Feste Karte</span><span><i style="background:#000;border:2px solid var(--red)"></i>Foodtrucks</span></div>
+ <div class="legend"><span><i style="background:#fff"></i>Restaurant</span><span><i style="background:#000;border:2px solid var(--red)"></i>Foodtruck</span></div>
  <div class="ctrl"><button id="zin" aria-label="Hineinzoomen">+</button><button id="zout" aria-label="Herauszoomen">−</button><button id="home" aria-label="Zurück zu Nose">⌖</button></div>
  <div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="popTitle"></div>
  <div class="credit" id="credit"></div>
@@ -188,14 +188,13 @@ a{color:inherit}
    <div class="seg" role="group" aria-label="Filter"><span>Zeigen</span>
     <button id="f-today" data-f="today" aria-pressed="true">Heute offen</button>
     <button id="f-open" data-f="open" aria-pressed="false">Jetzt offen</button>
-    <button id="f-daily" data-f="daily" aria-pressed="false">Mit Tagesmenü</button>
     <button id="f-seats" data-f="seats" aria-pressed="false" title="Lokale mit Sitzplätzen – ohne reine Take-aways und Foodtrucks">Vor Ort essen</button>
     <button id="f-all" data-f="all" aria-pressed="false">Alle</button>
    </div>
   </div>
  </div>
  <div class="rows" id="rows"></div>
- <p class="foot" id="foot">Preise in CHF (Mensen: Preis für Externe), „ab“ = günstigstes Hauptgericht. Feste Karten sind von den Websites der Lokale übernommen (Stand im Fenster). „Vor Ort essen“ blendet reine Take-aways und Foodtrucks aus. Gehzeit: Fussweg ab Nose, berechnet mit einem Routenplaner auf OpenStreetMap-Daten. Beliebtheit = Daumen hoch minus Daumen runter von Kolleginnen und Kollegen; der Farbkreis zeigt den Anteil Daumen hoch (rot = wenige, dunkelgrün = fast alle). Angaben ohne Gewähr – massgebend ist das Angebot vor Ort.</p>
+ <p class="foot" id="foot">Preise in CHF (Mensen: Preis für Externe), „ab“ = günstigstes Hauptgericht. Speisekarten stammen von den Websites der Lokale (Stand im Fenster). „Vor Ort essen“ blendet reine Take-aways und Foodtrucks aus. Gehzeit: Fussweg ab Nose, berechnet mit einem Routenplaner auf OpenStreetMap-Daten. Beliebtheit = Daumen hoch minus Daumen runter von Kolleginnen und Kollegen; der Farbkreis zeigt den Anteil Daumen hoch (rot = wenige, dunkelgrün = fast alle). Angaben ohne Gewähr – massgebend ist das Angebot vor Ort.</p>
  <p id="fontinfo" style="font-size:13px;color:#ccc;border:1px solid #444;display:inline-block;padding:6px 10px;margin:0 0 40px"></p>
 </section>
 
@@ -291,14 +290,15 @@ const pinEls = {};
 for (const p of places) {
   const g = el("g", {class:"pin", tabindex:"0", role:"button", "aria-label":p.name}, gPins);
   g.dataset.kind = p.kind;
-  const daily = p.kind === "daily", trucks = p.kind === "trucks";
-  el("circle", {class:"dot", cx:p._x, cy:p._y, fill: daily ? "#f00000" : trucks ? "#000" : "#fff",
-    stroke: trucks ? "#f00000" : "#000"}, g).dataset.base = daily ? 9 : trucks ? 8 : 6;
+  const trucks = p.kind === "trucks";
+  el("circle", {class:"dot", cx:p._x, cy:p._y, fill: trucks ? "#000" : "#fff",
+    stroke: trucks ? "#f00000" : "#000"}, g).dataset.base = trucks ? 7 : 6;
   const t = el("text", {}, g); t.textContent = p.short;
   g.addEventListener("click", e => { e.stopPropagation(); open(p.id); });
   g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(p.id); } });
   pinEls[p.id] = g;
 }
+off.parentNode.appendChild(off);   // Nose-Markierung immer zuoberst
 
 // ---------- Ansicht: Start auf Nose zentriert, verschieben, zoomen
 let vb;
@@ -311,6 +311,24 @@ function home() {
   const w = Math.max(reach * 2, reach * 2 / asp, 700);
   vb = {x: -w / 2, y: -w * asp / 2, w, h: w * asp}; apply();
 }
+// Beschriftungen: nahe Lokale zuerst; was sich mit einer schon gesetzten Beschriftung überschneidet, wird ausgeblendet
+let labelOrder = null;
+function declutter(s) {
+  if (!labelOrder) labelOrder = [...places].sort((a, b) => (b.kind === "trucks") - (a.kind === "trucks") || a.walk - b.walk).map(p => pinEls[p.id]);
+  const order = [...labelOrder].sort((a, b) => b.classList.contains("sel") - a.classList.contains("sel"));
+  const placed = [], pad = 2 * s;
+  try { placed.push(offT.getBBox(), offR.getBBox()); } catch (e) {}
+  // Punkte der anderen Pins gelten auch als belegt
+  // (ausgeblendete Pins, z. B. heute geschlossene, zählen nicht)
+  const dots = order.filter(g => getComputedStyle(g).display !== "none").map(g => { const c = g.querySelector(".dot"), r = +c.getAttribute("r"); return {g, x: +c.getAttribute("cx") - r, y: +c.getAttribute("cy") - r, width: 2 * r, height: 2 * r}; });
+  for (const g of order) {
+    const t = g.querySelector("text"); let b;
+    try { b = t.getBBox(); } catch (e) { continue; }
+    if (!b.width) continue;
+    const hit = [...placed, ...dots.filter(d => d.g !== g)].some(o => b.x < o.x + o.width + pad && o.x < b.x + b.width + pad && b.y < o.y + o.height + pad && o.y < b.y + b.height + pad);
+    if (hit && !g.classList.contains("sel")) t.style.display = "none"; else placed.push(b);
+  }
+}
 function apply() {
   svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
   const s = scale();
@@ -321,12 +339,12 @@ function apply() {
     c.setAttribute("r", b * s); c.setAttribute("stroke-width", 2 * s);
     t.setAttribute("x", +c.getAttribute("cx") + (b + 5) * s); t.setAttribute("y", +c.getAttribute("cy") + 4 * s);
     t.style.fontSize = 12.5 * s + "px"; t.style.strokeWidth = 3 * s + "px";
-    // weit herausgezoomt: nur Lokale mit Tagesmenü beschriften
-    t.style.display = s > 1.5 && g.dataset.kind === "fixed" && !g.classList.contains("sel") ? "none" : "";
+    t.style.display = "";
   }
   offR.setAttribute("x", -7 * s); offR.setAttribute("y", -7 * s); offR.setAttribute("width", 14 * s); offR.setAttribute("height", 14 * s);
   offT.setAttribute("x", 12 * s); offT.setAttribute("y", 5 * s); offT.style.fontSize = 14 * s + "px"; offT.style.strokeWidth = 3 * s + "px";
   gLab.querySelectorAll("text").forEach(t => { t.style.fontSize = 11 * s + "px"; t.style.strokeWidth = 2.5 * s + "px"; t.style.display = s > 1.6 ? "none" : ""; });
+  declutter(s);
   placePop();
 }
 function zoom(f, cx, cy) {
@@ -419,7 +437,7 @@ function dishHTML(d) {
    ${sub ? `<div class="d">${esc(sub)}</div>` : ""}${tg ? `<div class="tags">${tg}</div>` : ""}</div></div>`;
 }
 function popHTML(p) {
-  const meta = [p.kind === "fixed" ? `${p.group} · ${p.hint}` : (p.kind === "trucks" ? ["Foodtruck", p.hint, "vor dem Toni-Areal"].filter(Boolean).join(" · ") : "Tagesmenü"),
+  const meta = [p.kind === "fixed" ? `${p.group} · ${p.hint}` : (p.kind === "trucks" ? ["Foodtruck", p.hint, "vor dem Toni-Areal"].filter(Boolean).join(" · ") : ""),
     p.hours ? "heute " + p.hours : "", `${p.walk} Min. zu Fuss` + (p.meters ? ` (${p.meters < 1000 ? p.meters + " m" : (p.meters / 1000).toFixed(1) + " km"})` : "")].filter(Boolean).map(esc).join(" · ");
   let body;
   if (p.status) body = `<p class="closed">${esc(p.status)}</p>`;
@@ -432,7 +450,7 @@ function popHTML(p) {
   }
   else if (p.dishes.length) body = p.dishes.map(dishHTML).join("");
   else if (p.changing) body = `<p class="closed">Wechselnde Tageskarte – steht nicht online. Am besten vor Ort schauen.</p>`;
-  else body = `<p class="closed">Feste Karte – Speisekarte noch nicht erfasst.${p.source ? "" : ""}</p>`;
+  else body = `<p class="closed">Speisekarte noch nicht erfasst.</p>`;
   return `<button class="x" id="popX" aria-label="Schliessen">×</button><h2 id="popTitle">${esc(p.name)}</h2><div class="meta">${meta}</div>${body}
    ${p.note ? `<div class="d" style="font-size:12px;color:#888;margin-top:6px">${esc(p.note)}</div>` : ""}
    <div class="acts">${p.status ? "" : votesHTML(p.id)}
@@ -479,9 +497,9 @@ const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m;
 const openNow = p => { if (!p.open || !p.hours) return false; const z = zurich(); if (z.day !== D.date) return false;
   const m = p.hours.match(/(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})/); if (!m) return p.open; return z.min >= toMin(m[1]) && z.min < toMin(m[2]); };
 try { sortBy = localStorage.getItem("zm-sort") || sortBy; filter = localStorage.getItem("zm-filter2") || filter; } catch (e) {}
+if (filter === "daily") filter = "today";
 setInterval(() => { if (filter === "open") { renderList(); } }, 60000);
 const visible = p => filter === "all" ? true : filter === "today" ? p.open : filter === "open" ? openNow(p)
-  : filter === "daily" ? (p.kind === "daily" && p.open && p.dishes.length > 0)
   : filter === "seats" ? (p.open && p.seats !== false)
   : p.open;
 const SORT = {
@@ -495,9 +513,9 @@ function renderList() {
   $("count").textContent = `${vis.length} ${vis.length === 1 ? "Lokal" : "Lokale"}${filter === "today" ? " heute offen" : filter === "open" ? " jetzt offen" : ""}`;
   $("rows").innerHTML = vis.map(p => {
     const sub = p.kind === "fixed" ? `${p.group} · ${p.hint}` : p.kind === "trucks" && !p.status ? ["vor dem Toni-Areal", p.hint].filter(Boolean).join(" · ") : (p.status || p.dishes.filter(d => !d.soup).slice(0, 3).map(d => d.name).join(" · "));
-    const kind = p.kind === "fixed" ? (p.changing ? "wechselnde Karte" : "feste Karte") : p.kind === "trucks" ? "Foodtruck" : "Tagesmenü";
+    const kind = [p.kind === "trucks" ? "Foodtruck" : "", p.hours].filter(Boolean).map(esc).join(" · ");
     return `<button class="row${p.open ? "" : " off"}" data-id="${esc(p.id)}">
-      <span><span class="nm">${esc(p.name)}</span><br><span class="k">${kind}${p.hours ? " · " + esc(p.hours) : ""}</span></span>
+      <span><span class="nm">${esc(p.name)}</span><br><span class="k">${kind}</span></span>
       <span class="sub">${esc(sub)}</span>
       <span class="num">${p.minPrice != null ? "ab " + p.minPrice.toFixed(2) : "–"}<small>CHF</small></span>
       <span class="num">${p.walk} Min.<small>zu Fuss</small></span>
@@ -520,7 +538,7 @@ seg("data-s", v => sortBy = v); seg("data-f", v => filter = v);
 // ---------- Glücksrad
 const WCOL = [["#e30003", "#fff"], ["#64dbe4", "#000"], ["#7100cb", "#fff"], ["#e4de00", "#000"], ["#e400e4", "#fff"], ["#d0c597", "#000"], ["#bc00d7", "#fff"], ["#e48420", "#000"]];   // Farben der animierten Nose-Marke (nose.ch)
 let wMode = "open", wRot = 0, wSpin = false, wList = [];
-const wPick = () => places.filter(p => p.open && (wMode === "near" ? p.walk <= 10 : wMode === "daily" ? p.kind !== "fixed" && p.dishes.length > 0 : true))
+const wPick = () => places.filter(p => p.open && (wMode === "near" ? p.walk <= 10 : true))
   .sort((a, b) => a.name.localeCompare(b.name, "de"));
 function wDraw() {
   wList = wPick(); const n = wList.length, svg = $("wheel-svg");
