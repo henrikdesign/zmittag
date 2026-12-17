@@ -20,8 +20,8 @@ SMALL = {"mit", "und", "an", "auf", "di", "de", "al", "alla", "im", "in", "vom",
 
 
 def _block(page: str, day: str) -> str | None:
-    # Block reicht bis zum nächsten Tagesblock (oder Seitenende)
-    m = re.search(r'<div id="%s" class="dailymenu">(.*?)(?=<div id="[a-z]+" class="dailymenu"|</main>|$)' % day,
+    # Block reicht bis zum nächsten Tagesblock (oder Seitenende). Achtung: das Wochenende heisst "samstag_sonntag".
+    m = re.search(r'<div id="%s" class="dailymenu">(.*?)(?=<div id="[a-z_]+" class="dailymenu"|</main>|$)' % day,
                   page, re.S | re.I)
     if not m:
         return None

@@ -215,6 +215,25 @@ FOODTRUCKS = {
 }
 
 
+# Websites der Foodtrucks, wie die ZHdK-Gastronomieseite sie verlinkt (Stand 17.12.2026).
+# Schlüssel = Name ohne Klammerzusatz, wie in FOODTRUCKS.
+FOODTRUCK_URLS = {
+    "Ada Lokma": "https://ada-lokma.ch/",
+    "Deliz Asia": "https://deliz-asia.business.site/",
+    "El Turpial": "https://www.craftplaces.com/de/details/profil/el-turpial",
+    "Hungry Pita": "https://www.hungrypita.ch/",
+    "Lamu Momo": "https://lamumomo.ch/",
+    "Lobsang Momos": "https://lobsangmomos.ch/lobsangmomos/",
+    "Lucky's Thai Food": "https://www.luckysthaifood.ch/",
+    "Mundo del Gusto": "https://www.mundodelgusto.ch/",
+    "Oh my Greek": "https://ohmygreek.ch/",
+    "Old Aleppo": "https://old-aleppo.ch/",
+    "Phill's BBQ": "https://www.phills.ch/",
+    "Tenz Momo": "https://www.tenz.ch/",
+    "Topden": "https://topden.ch/",
+    "Wesley's Kitchen": "https://wesleys-kitchen.ch/",
+}
+
 # --------------------------------------------------------------------------- Karte
 # Koordinaten (WGS84) aus den Google-Einträgen, Stand 17.12.2026. Schlüssel = Venue-ID oder Fixed-Name.
 OFFICE_LATLNG = (47.3933464, 8.5110497)   # Nose AG, Hardturmstrasse 171

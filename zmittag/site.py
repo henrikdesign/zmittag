@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from . import cards
-from .config import maps_url, COORDS, FIXED, GROUPS, HOURS, OFFICE_LATLNG, VENUE_BY_ID, WALK
+from .config import FOODTRUCK_URLS, maps_url, COORDS, FIXED, GROUPS, HOURS, OFFICE_LATLNG, VENUE_BY_ID, WALK
 from .models import Dish, VenueDay
 
 HERE = Path(__file__).resolve().parent
@@ -95,7 +95,10 @@ def _split_trucks(places: list[dict]) -> list[dict]:
             out.append({**p, "id": truck_id(d["name"]), "name": name, "short": name, "hint": hint,
                         "group": "Foodtruck vor dem Toni-Areal",
                         # gleicher Standort; die Karte stapelt die Pins untereinander
-                        "dishes": [], "note": ""})
+                        "dishes": [], "note": "",
+                        # eigene Website des Trucks (von der ZHdK-Seite verlinkt), sonst Google-Maps-Suche
+                        "web": FOODTRUCK_URLS.get(name) or maps_url(name + " Foodtruck", None),
+                        "webMaps": name not in FOODTRUCK_URLS})
     return out
 
 

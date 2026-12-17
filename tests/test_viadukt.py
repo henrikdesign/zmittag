@@ -30,3 +30,16 @@ def test_missing_day_is_empty_not_error():
 def test_layout_change_raises():
     with pytest.raises(ValueError):
         v.parse_day("<html>neu</html>", THU)
+
+
+def test_friday_stops_before_weekend_block():
+    # Live-Seite 17.12.2026: nach "freitag" folgt der Block "samstag_sonntag" (mit Unterstrich)
+    page = (
+        '<main><div id="freitag" class="dailymenu"><div class="dailymenu-text"><p>SUPPE ODER SALAT INKLUSIVE</p>'
+        '<p><strong>MENU I</strong><br>PACCHERI AN LACHS-RAHMSAUCE (CH)<br>CHF 27.00</p>'
+        '<p><strong>VIADUKT SPECIAL</strong><br>SCHWEINSKOTELETT (CH) MIT CAFÉ DE PARIS<br>CHF 39.00</p></div></div>'
+        '<div id="samstag_sonntag" class="dailymenu"><div class="dailymenu-text"><p>SUPPE ODER SALAT INKLUSIVE</p>'
+        '<p><strong>MENU I</strong><br>RACLETTEKÄSE AUF QUETSCHKARTOFFELN<br>CHF 26.00</p></div></div></main>')
+    d = v.parse_day(page, date(2026, 12, 18))
+    assert [x.line for x in d] == ["Menü I", "Special"]
+    assert not any("Raclette" in x.name for x in d)

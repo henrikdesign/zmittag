@@ -117,3 +117,10 @@ def test_foodtrucks_are_separate_places(fake_web):
     assert trucks[0]["name"] == "Mundo del Gusto" and trucks[0]["hint"] == "Burger"
     assert not any(p["id"] == "foodtrucks" for p in data["places"])
     assert len({(p["lat"], p["lng"]) for p in trucks}) == 1
+
+
+def test_foodtrucks_link_their_own_website(fake_web):
+    from zmittag import site
+    ps = {p["id"]: p for p in site.build_data(collect(THU, *fake_web), THU)["places"]}
+    assert ps["truck-topden"]["web"] == "https://topden.ch/" and ps["truck-topden"]["webMaps"] is False
+    assert ps["truck-wesley-s-kitchen"]["web"] == "https://wesleys-kitchen.ch/"
