@@ -119,10 +119,11 @@ a{color:inherit}
 .vote[aria-pressed=true]{border-color:#fff}
 .vote[aria-pressed=true] svg{fill:#fff}
 .vote:hover{border-color:#fff}
-.votes{display:inline-flex;gap:6px;align-items:center}
-.score{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px;color:#fff}
-.score i{display:inline-block;width:12px;height:12px;border-radius:50%;box-sizing:border-box}
+.votes{display:inline-flex;gap:6px;align-items:center;flex:0 0 auto}
+.score{min-width:44px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px;color:#fff}
+.score i{flex:0 0 auto;display:inline-block;width:12px;height:12px;border-radius:50%;box-sizing:border-box}
 .score.big i{width:16px;height:16px}
+.dish.truck{display:flex;align-items:center;justify-content:space-between;gap:12px}
 @media(max-width:700px){.pop{left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto;max-height:70%}}
 .dish{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid #222}
 .dish.noimg{grid-template-columns:minmax(0,1fr)}
@@ -353,7 +354,15 @@ const ups = {}, downs = {}; const myVote = {};   // myVote[id] = 1 | -1
 let store = null, uid = null;
 try { const o = JSON.parse(localStorage.getItem("zm-votes") || "{}"); Object.assign(myVote, o); } catch (e) {}
 try { JSON.parse(localStorage.getItem("zm-likes") || "[]").forEach(id => { if (!(id in myVote)) myVote[id] = 1; }); } catch (e) {}
-const upN = id => ups[id] || 0, downN = id => downs[id] || 0, score = id => upN(id) - downN(id);
+// Foodtrucks werden einzeln bewertet; der Kreis beim Standort fasst die heutigen Trucks zusammen
+const truckId = d => "truck-" + d.name.split(" (")[0].toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function voteIds(id) { const p = places.find(x => x.id === id); return p && p.kind === "trucks" && p.dishes.length ? p.dishes.map(truckId) : [id]; }
+const upN = id => voteIds(id).reduce((n, k) => n + (ups[k] || 0), 0), downN = id => voteIds(id).reduce((n, k) => n + (downs[k] || 0), 0), score = id => upN(id) - downN(id);
+function votesHTML(id, name) {
+  const lab = name ? " für " + esc(name) : "";
+  return `<span class="votes"><button class="vote up" data-id="${esc(id)}" data-v="1" aria-pressed="${myVote[id] === 1}" aria-label="Daumen hoch${lab}" title="Daumen hoch">${THUMB}</button>`
+    + `<button class="vote down" data-id="${esc(id)}" data-v="-1" aria-pressed="${myVote[id] === -1}" aria-label="Daumen runter${lab}" title="Daumen runter">${THUMB}</button>${scoreDot(id, true)}</span>`;
+}
 // Farbe nach Anteil Daumen hoch: Signalrot – Orange – Gelb – Hellgrün – Dunkelgrün; ohne Stimmen grau
 const SCORE_COLORS = ["#c1121c", "#f28c00", "#f2d000", "#8fd14f", "#1e7a34"];
 function scoreColor(id) { const n = upN(id) + downN(id); if (!n) return null; const r = upN(id) / n; return SCORE_COLORS[Math.min(4, Math.floor(r * 5))]; }
@@ -410,7 +419,8 @@ function popHTML(p) {
     p.hours ? "heute " + p.hours : "", `${p.walk} Min. zu Fuss` + (p.meters ? ` (${p.meters < 1000 ? p.meters + " m" : (p.meters / 1000).toFixed(1) + " km"})` : "")].filter(Boolean).map(esc).join(" · ");
   let body;
   if (p.status) body = `<p class="closed">${esc(p.status)}</p>`;
-  else if (p.kind === "trucks") body = p.dishes.map(d => `<div class="dish noimg"><div><b>${esc(d.name)}</b></div></div>`).join("");
+  else if (p.kind === "trucks") body = p.dishes.map(d => `<div class="dish noimg truck"><b>${esc(d.name)}</b>${votesHTML(truckId(d), d.name)}</div>`).join("")
+    + `<div class="mnote">Jeder Truck wird einzeln bewertet. Der Kreis in der Liste fasst die heutigen Trucks zusammen.</div>`;
   else if (p.kind === "fixed" && p.dishes.length) {
     let sec = null, html = "";
     for (const d of p.dishes) { if (d.line !== sec) { sec = d.line; html += `<h3 class="sec">${esc(sec)}</h3>`; } html += dishHTML({...d, line: ""}); }
@@ -422,7 +432,7 @@ function popHTML(p) {
   else body = `<p class="closed">Feste Karte – Speisekarte noch nicht erfasst.${p.source ? "" : ""}</p>`;
   return `<button class="x" id="popX" aria-label="Schliessen">×</button><h2 id="popTitle">${esc(p.name)}</h2><div class="meta">${meta}</div>${body}
    ${p.note ? `<div class="d" style="font-size:12px;color:#888;margin-top:6px">${esc(p.note)}</div>` : ""}
-   <div class="acts"><span class="votes"><button class="vote up" id="popUp" aria-pressed="${myVote[p.id] === 1}" aria-label="Daumen hoch" title="Daumen hoch">${THUMB}</button><button class="vote down" id="popDown" aria-pressed="${myVote[p.id] === -1}" aria-label="Daumen runter" title="Daumen runter">${THUMB}</button>${scoreDot(p.id, true)}</span>
+   <div class="acts">${p.kind === "trucks" ? "" : votesHTML(p.id)}
    ${p.route ? `<a href="${esc(p.route)}" target="_blank" rel="noopener">Fussweg ab Nose</a>` : ""}
    ${p.web ? `<a href="${esc(p.web)}" target="_blank" rel="noopener">${p.webMaps ? "Google Maps" : "Website"}</a>` : ""}
    ${p.source && p.source !== p.web ? `<a href="${esc(p.source)}" target="_blank" rel="noopener">${p.kind === "fixed" ? "Speisekarte" : "Menü (Quelle)"}</a>` : ""}</div>`;
@@ -430,7 +440,7 @@ function popHTML(p) {
 function refreshPop() {
   const p = places.find(x => x.id === selected); if (!p) return;
   const pop = $("pop"), y = pop.scrollTop; pop.innerHTML = popHTML(p); pop.scrollTop = y;
-  $("popX").onclick = close; $("popUp").onclick = () => vote(p.id, 1); $("popDown").onclick = () => vote(p.id, -1);
+  $("popX").onclick = close; pop.querySelectorAll("button[data-v]").forEach(b => b.onclick = () => vote(b.dataset.id, +b.dataset.v));
 }
 function placePop() {
   const p = places.find(x => x.id === selected), pop = $("pop"); if (!p || !pop.classList.contains("on")) return;
