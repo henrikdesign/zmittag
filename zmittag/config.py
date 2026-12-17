@@ -103,12 +103,12 @@ class Venue:
 
 
 VENUES = [
-    Venue("molki", "Mensa Molki (ZHdK)", "Molki", "🎓", "ChIJv39sDBALkEcR7c4A9mf_4EA", url="https://www.zfv.ch/de/essen-gehen/gastronomie-im-toni-areal"),
-    Venue("tonino", "Bistro Tonino", "Tonino", "🍝", "ChIJtaRUREgKkEcRB4gR75Ei5uU", url="https://www.zfv.ch/de/essen-gehen/bistro-tonino"),
-    Venue("topolino", "Migros Topolino", "Topolino", "🧡", "ChIJ52NUNUgKkEcRTJagh3J3bLo", url="https://www.betriebsrestaurants-migros.ch/landingpages/topolino/info-menueplan"),
-    Venue("viadukt", "Restaurant Viadukt", "Viadukt", "🌉", "ChIJ83nLYxUKkEcRZjj6fpa85JQ", url="https://www.restaurant-viadukt.ch/"),
-    Venue("westhive", "Westhive Kitchen", "Westhive", "🥗", "ChIJZ8UC5loLkEcR72jSjfJkqXg", url="https://www.westhive.com/de/eat-drink/westhive-kitchen-zuerich-hardturm/"),
-    Venue("foodtrucks", "Foodtrucks Toni-Areal", "Foodtrucks", "🚚", url="https://www.zhdk.ch/campustoniareal/gastronomie"),
+    Venue("molki", "Mensa Molki (ZHdK)", "Molki", "", "ChIJv39sDBALkEcR7c4A9mf_4EA", url="https://www.zfv.ch/de/essen-gehen/gastronomie-im-toni-areal"),
+    Venue("tonino", "Bistro Tonino", "Tonino", "", "ChIJtaRUREgKkEcRB4gR75Ei5uU", url="https://www.zfv.ch/de/essen-gehen/bistro-tonino"),
+    Venue("topolino", "Migros Topolino", "Topolino", "", "ChIJ52NUNUgKkEcRTJagh3J3bLo", url="https://www.betriebsrestaurants-migros.ch/landingpages/topolino/info-menueplan"),
+    Venue("viadukt", "Restaurant Viadukt", "Viadukt", "", "ChIJ83nLYxUKkEcRZjj6fpa85JQ", url="https://www.restaurant-viadukt.ch/"),
+    Venue("westhive", "Westhive Kitchen", "Westhive", "", "ChIJZ8UC5loLkEcR72jSjfJkqXg", url="https://www.westhive.com/de/eat-drink/westhive-kitchen-zuerich-hardturm/"),
+    Venue("foodtrucks", "Foodtrucks Toni-Areal", "Foodtrucks", "", url="https://www.zhdk.ch/campustoniareal/gastronomie"),
 ]
 VENUE_BY_ID = {v.id: v for v in VENUES}
 
@@ -141,14 +141,14 @@ def _days(spec: str) -> dict[int, tuple[time, time]]:
 
 
 GROUPS = {
-    "burger": "🍔 Burger & Wurst",
-    "asia": "🍜 Asiatisch",
-    "italia": "🍕 Italienisch",
-    "meze": "🥙 Mezze & Markt",
-    "kantine": "🥗 Kantine & Buffet",
-    "viadukt": "🧺 Markthalle im Viadukt",
-    "andere": "🍽️ Restaurants & Hotels",
-    "puls5": "🏭 Puls 5",
+    "burger": "Burger & Wurst",
+    "asia": "Asiatisch",
+    "italia": "Italienisch",
+    "meze": "Mezze & Markt",
+    "kantine": "Kantine & Buffet",
+    "viadukt": "Markthalle im Viadukt",
+    "andere": "Restaurants & Hotels",
+    "puls5": "Puls 5",
 }
 XMAS = (date(2026, 12, 21), date(2027, 1, 3))
 FIXED = [

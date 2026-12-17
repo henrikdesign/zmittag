@@ -105,8 +105,8 @@ def build_data(days: list[VenueDay], d: date,
         prices = [x["p"] for x in md if x["p"] and not SIDE_RE.search(x["line"])]
         places.append({
             "id": "fx-" + f.name.lower().replace(" ", "-").replace("'", "").replace(".", ""),
-            "name": f.name, "short": f.name, "emoji": GROUPS[f.group].split()[0],
-            "kind": "fixed", "group": GROUPS[f.group].split(" ", 1)[1], "hint": f.hint,
+            "name": f.name, "short": f.name, "emoji": "",
+            "kind": "fixed", "group": GROUPS[f.group], "hint": f.hint,
             "lat": lat, "lng": lng, "walk": walk(f.name, lat, lng)[0], "meters": walk(f.name, lat, lng)[1],
             "open": h is not None, "hours": f"{h[0]:%H:%M}–{h[1]:%H:%M}" if h else "",
             "status": "" if h else "Heute geschlossen.", "route": f.route, "dishes": md,

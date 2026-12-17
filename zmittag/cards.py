@@ -35,11 +35,11 @@ def chf(x: Dish) -> str:
 def tags(x: Dish) -> str:
     t = []
     if x.vegan:
-        t.append("🌱 vegan")
+        t.append("vegan")
     elif x.vegetarian:
-        t.append("🥕 vegi")
+        t.append("vegi")
     if x.climate == "LOW":
-        t.append("🌍 klimafreundlich")
+        t.append("klimafreundlich")
     return " · ".join(t)
 
 
@@ -53,14 +53,14 @@ def _venue_title(vd: VenueDay) -> str:
     v = VENUE_BY_ID[vd.venue_id]
     extra = f" · {vd.hours}" if vd.hours and vd.open and vd.ok else ""
     mins = v.walk_min or (WALK.get(vd.venue_id) or (None,))[0]
-    walk = f" · 🚶 {mins} Min." if mins else ""
-    route = f" · [📍 Route]({v.route})" if v.place_id else ""
-    return f"{v.emoji} **{v.name}**{extra}{walk}{route}"
+    walk = f" · {mins} Min. zu Fuss" if mins else ""
+    route = f" · [Route]({v.route})" if v.place_id else ""
+    return f"**{v.name}**{extra}{walk}{route}"
 
 
 def _status_block(vd: VenueDay) -> Optional[dict]:
     if not vd.ok:
-        return _txt(f"⚠️ Menü konnte heute nicht gelesen werden – [Original ansehen]({vd.source_url})",
+        return _txt(f"Menü konnte heute nicht gelesen werden – [Original ansehen]({vd.source_url})",
                     isSubtle=True, size="Small", spacing="Small")
     if not vd.open:
         return _txt(vd.note if vd.note.startswith("Heute") else "Heute geschlossen.",
@@ -87,16 +87,14 @@ def _card(body: list, actions: list, summary: str) -> dict:
 
 import os
 
-WX_EMOJI = {"sun": "☀️", "partly": "⛅", "cloud": "☁️", "fog": "🌫️", "rain": "🌧️", "snow": "🌨️", "storm": "⛈️"}
-
 
 def _weather_blocks(wx: Optional[dict]) -> list:
     if not wx:
         return []
     t = f"{wx['tmax']}°" if wx["tmin"] == wx["tmax"] else f"{wx['tmin']}–{wx['tmax']}°"
-    out = [_txt(f"{WX_EMOJI.get(wx['icon'], '☁️')} {t} · {wx['text']} über Mittag", size="Small", spacing="Small")]
+    out = [_txt(f"Wetter: {t} · {wx['text']} über Mittag", size="Small", spacing="Small")]
     if wx.get("warn"):
-        out.append(_txt(f"☔ {wx['warn']}", size="Small", color="Attention", weight="Bolder", spacing="None"))
+        out.append(_txt(f"{wx['warn']}", size="Small", color="Attention", weight="Bolder", spacing="None"))
     return out
 
 
@@ -118,7 +116,7 @@ def _actions(days: list[VenueDay]) -> list:
     acts = []
     site_url = os.environ.get("ZMITTAG_SITE_URL", "").strip()
     if site_url.startswith("https://"):
-        acts.append({"type": "Action.OpenUrl", "title": "🗺️ Karte", "url": site_url})
+        acts.append({"type": "Action.OpenUrl", "title": "Karte", "url": site_url})
     for vd in days:
         if vd.venue_id == "foodtrucks" or not vd.source_url:
             continue
@@ -172,7 +170,7 @@ def _dish_row(x: Dish, thumb: bool = True) -> dict:
         left = [{
             "type": "Column", "width": "48px", "verticalContentAlignment": "Center",
             "items": [{"type": "Image", "url": x.image_url, "width": "44px", "altText": x.name}]
-            if x.image_url else [_txt("🍽️", horizontalAlignment="Center")],
+            if x.image_url else [_txt("–", horizontalAlignment="Center")],
         }]
     lines = [_txt(f"**{x.name}**", spacing="None")]
     sub = " · ".join(s for s in [x.description, x.included] if s)
@@ -207,7 +205,7 @@ def card_kompakt(days: list[VenueDay], weather: Optional[dict] = None) -> dict:
                 c["items"].append(_dish_row(x))
             s = _soup(vd)
             if s:
-                c["items"].append(_txt(f"🥣 Suppe: {s.name} · {chf(s)}", size="Small", isSubtle=True))
+                c["items"].append(_txt(f"Suppe: {s.name} · {chf(s)}", size="Small", isSubtle=True))
             if vd.note and vd.venue_id == "topolino":
                 c["items"].append(_txt(vd.note, size="Small", isSubtle=True, spacing="None"))
         body.append(c)
@@ -265,7 +263,7 @@ def card_schaufenster(days: list[VenueDay], weather: Optional[dict] = None) -> d
         for x in others:
             c["items"].append({"type": "ColumnSet", "spacing": "None", "columns": [
                 {"type": "Column", "width": "stretch", "items": [
-                    _txt(("🥣 " if x.is_soup else "") + x.name + (f" · {tags(x)}" if tags(x) else ""),
+                    _txt(("Suppe: " if x.is_soup else "") + x.name + (f" · {tags(x)}" if tags(x) else ""),
                          size="Small", spacing="None")]},
                 {"type": "Column", "width": "auto", "items": [
                     _txt(chf(x) or "–", size="Small", spacing="None", horizontalAlignment="Right")]},
@@ -285,11 +283,11 @@ def card_schaufenster(days: list[VenueDay], weather: Optional[dict] = None) -> d
 
 # ======================================================================= C: lust
 GROUPS = [
-    ("veg", "🥕 Vegi & vegan"),
-    ("pasta", "🍝 Pasta & Pinsa"),
-    ("meat", "🍖 Fleisch & Fisch"),
-    ("other", "🍽️ Weitere Menüs"),
-    ("soup", "🥣 Suppen"),
+    ("veg", "Vegi & vegan"),
+    ("pasta", "Pasta & Pinsa"),
+    ("meat", "Fleisch & Fisch"),
+    ("other", "Weitere Menüs"),
+    ("soup", "Suppen"),
 ]
 
 
@@ -325,13 +323,13 @@ def card_lust(days: list[VenueDay], weather: Optional[dict] = None) -> dict:
              "items": [_txt(f"**{title}**", size="Medium", spacing="None")]}
         for x, vd in sorted(items, key=lambda t: (t[0].price_note == "pro 100 g", t[0].price_chf or 99)):
             v = VENUE_BY_ID[vd.venue_id]
-            mark = " 🌱" if x.vegan else ""
-            clim = " 🌍" if x.climate == "LOW" else ""
+            mark = " (vegan)" if x.vegan else ""
+            clim = " (klimafreundlich)" if x.climate == "LOW" else ""
             c["items"].append({
                 "type": "ColumnSet", "spacing": "Small", "columns": [
                     {"type": "Column", "width": "stretch", "items": [
                         _txt(f"**{x.name}**{mark}{clim}", spacing="None"),
-                        _txt(f"{v.emoji} {v.short}" + (f" · {x.description}" if x.description else ""),
+                        _txt(f"{v.short}" + (f" · {x.description}" if x.description else ""),
                              isSubtle=True, size="Small", spacing="None"),
                     ]},
                     {"type": "Column", "width": "auto", "verticalContentAlignment": "Center",
@@ -347,7 +345,7 @@ def card_lust(days: list[VenueDay], weather: Optional[dict] = None) -> dict:
     ft = _foodtruck_line(next((v for v in days if v.venue_id == "foodtrucks"), None) or VenueDay("foodtrucks", "", d, open=False))
     if ft:
         body.append(ft)
-    body.append(_txt("🌱 vegan · 🌍 klimafreundlich (food2050)", isSubtle=True, size="Small", spacing="Small"))
+    body.append(_txt("Klimafreundlich nach food2050", isSubtle=True, size="Small", spacing="Small"))
     fb = fixed_block(d)
     if fb:
         body.append(fb)

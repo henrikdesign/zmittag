@@ -136,7 +136,7 @@ a{color:inherit}
 <div class="wheel-dlg" id="wheel" role="dialog" aria-modal="true" aria-labelledby="wheel-h">
  <div class="wheel-box">
   <h2 id="wheel-h">Wohin <span>zmittag?</span></h2>
-  <button class="x" id="wheel-x" type="button" aria-label="Schliessen">✕</button>
+  <button class="x" id="wheel-x" type="button" aria-label="Schliessen">×</button>
   <div class="wheel-stage"><svg class="w" id="wheel-svg" viewBox="-100 -100 200 200" aria-hidden="true"></svg><div class="ptr"></div><button class="hub" id="wheel-go" type="button">Drehen</button></div>
   <div class="wheel-opts" role="group" aria-label="Was kommt aufs Rad">
    <button type="button" data-w="open">Alle offenen</button><button type="button" data-w="near">≤ 10 Min.</button><button type="button" data-w="daily">Mit Tagesmenü</button>
@@ -228,7 +228,7 @@ if (W) {
   $("wx").innerHTML = `<svg viewBox="0 0 52 52" role="img" aria-label="${esc(W.text)}">${ICONS[W.icon] || ICONS.cloud}</svg>
     <span><b>${esc(W.tmin === W.tmax ? W.tmax : W.tmin + "–" + W.tmax)}°</b> ${esc(W.text)}</span>`;
   $("wx").title = `Wetter über Mittag (11–14 Uhr): ${W.text}, ${W.tmin}–${W.tmax} °C`;
-  if (W.warn) { const w = $("warn"); w.classList.add("on"); w.innerHTML = `<b>☔</b><span>${esc(W.warn)}</span>`; }
+  if (W.warn) { const w = $("warn"); w.classList.add("on"); w.innerHTML = `<b>Regen</b><span>${esc(W.warn)}</span>`; }
 }
 
 // ---------- Karte zeichnen (Meter relativ zu Nose, y nach Süden)
@@ -399,10 +399,10 @@ connect();
 // ---------- Popup
 let selected = null;
 function dishHTML(d) {
-  const tg = [d.vegan ? "🌱 vegan" : d.veg ? "🥕 vegi" : "", d.climate ? "🌍 klimafreundlich" : ""].filter(Boolean).join(" · ");
+  const tg = [d.vegan ? "vegan" : d.veg ? "vegi" : "", d.climate ? "klimafreundlich" : ""].filter(Boolean).join(" · ");
   const sub = [d.desc, d.incl && "inkl. " + d.incl].filter(Boolean).join(" · ");
   return `<div class="dish${d.img ? "" : " noimg"}">${d.img ? `<img src="${esc(d.img)}" alt="${esc(d.name)}" loading="lazy">` : ""}
-   <div><div class="t"><b>${d.soup ? "🥣 " : ""}${esc(d.name)}</b><span class="p">${esc(d.price)}</span></div>
+   <div><div class="t"><b>${d.soup ? "Suppe: " : ""}${esc(d.name)}</b><span class="p">${esc(d.price)}</span></div>
    ${sub ? `<div class="d">${esc(sub)}</div>` : ""}${tg ? `<div class="tags">${tg}</div>` : ""}</div></div>`;
 }
 function popHTML(p) {

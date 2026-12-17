@@ -57,8 +57,8 @@ def test_card_shows_weather_and_map_button(fake_web, monkeypatch):
     wet = weather.summarize(_wx([61] * 6, [90] * 6, [1] * 6))
     card = cards.card_kompakt(days, weather=wet)
     text = json.dumps(card, ensure_ascii=False)
-    assert "☔" in text and "🌧️" in text
-    assert card["actions"][0] == {"type": "Action.OpenUrl", "title": "🗺️ Karte", "url": "https://nose.example/zmittag/"}
+    assert "Wetter:" in text and wet["warn"] in text and "☔" not in text
+    assert card["actions"][0] == {"type": "Action.OpenUrl", "title": "Karte", "url": "https://nose.example/zmittag/"}
 
 
 def test_cli_builds_site_without_posting(monkeypatch, fake_web, tmp_path):
@@ -94,3 +94,16 @@ def test_every_place_has_a_web_link(fake_web):
     by = {p["id"]: p for p in ps}
     assert by["fx-bills-burger"]["web"] == "https://www.billsburger.ch/" and not by["fx-bills-burger"]["webMaps"]
     assert by["fx-antonio"]["webMaps"] and "query_place_id=" in by["fx-antonio"]["web"]
+
+
+def test_no_emojis_anywhere(fake_web):
+    import re
+    pat = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF]")
+    days = collect(THU, *fake_web)
+    for name in ("card_kompakt", "card_lust", "card_schaufenster"):
+        fn = getattr(cards, name, None)
+        if fn:
+            assert not pat.search(json.dumps(fn(days), ensure_ascii=False)), name
+    from zmittag import site
+    tpl = (site.Path(site.__file__).parent / "site_template.html").read_text(encoding="utf-8")
+    assert not pat.search(tpl)

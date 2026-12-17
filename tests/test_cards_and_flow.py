@@ -81,12 +81,12 @@ def test_lust_groups(days):
             title = c["items"][0]["text"]
             groups[title] = json.dumps(c["items"][1:], ensure_ascii=False)
     groups.pop("**Immer da** – feste Karte, heute offen (Name antippen = Fussweg ab Nose)", None)
-    assert list(groups) == ["**🥕 Vegi & vegan**", "**🍝 Pasta & Pinsa**", "**🍖 Fleisch & Fisch**",
-                            "**🍽️ Weitere Menüs**", "**🥣 Suppen**"]
-    assert "Mafe" in groups["**🥕 Vegi & vegan**"] and "Vegiteller" in groups["**🥕 Vegi & vegan**"]
-    assert "Casarecce" in groups["**🍝 Pasta & Pinsa**"]
-    assert "Lachsfilet" in groups["**🍖 Fleisch & Fisch**"] and "Raclette" in groups["**🍖 Fleisch & Fisch**"]
-    assert "Kürbiscreme" in groups["**🥣 Suppen**"]
+    assert list(groups) == ["**Vegi & vegan**", "**Pasta & Pinsa**", "**Fleisch & Fisch**",
+                            "**Weitere Menüs**", "**Suppen**"]
+    assert "Mafe" in groups["**Vegi & vegan**"] and "Vegiteller" in groups["**Vegi & vegan**"]
+    assert "Casarecce" in groups["**Pasta & Pinsa**"]
+    assert "Lachsfilet" in groups["**Fleisch & Fisch**"] and "Raclette" in groups["**Fleisch & Fisch**"]
+    assert "Kürbiscreme" in groups["**Suppen**"]
 
 
 def test_source_failure_is_isolated(fake_web):
@@ -168,9 +168,9 @@ def test_lust_puts_unknown_dishes_aside(days):
     card = cards.card_lust(days)
     groups = {c["items"][0]["text"]: json.dumps(c["items"][1:], ensure_ascii=False)
               for c in card["body"] if c["type"] == "Container" and c["items"][0]["text"].startswith("**")}
-    assert "Lasagne Bolognese" in groups["**🍖 Fleisch & Fisch**"]           # Fleischwort erkannt
-    assert "Gerösteter Romanesco" in groups["**🥕 Vegi & vegan**"]           # (VEGAN)
-    assert "Weissweinrisotto" in groups["**🍽️ Weitere Menüs**"]               # unbekannt -> nicht falsch zuordnen
+    assert "Lasagne Bolognese" in groups["**Fleisch & Fisch**"]           # Fleischwort erkannt
+    assert "Gerösteter Romanesco" in groups["**Vegi & vegan**"]           # (VEGAN)
+    assert "Weissweinrisotto" in groups["**Weitere Menüs**"]               # unbekannt -> nicht falsch zuordnen
 
 
 def test_fixed_block_respects_hours():
