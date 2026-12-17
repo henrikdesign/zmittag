@@ -147,6 +147,7 @@ GROUPS = {
     "kantine": "🥗 Kantine & Buffet",
     "viadukt": "🧺 Markthalle im Viadukt",
     "andere": "🍽️ Restaurants & Hotels",
+    "puls5": "🏭 Puls 5",
 }
 XMAS = (date(2026, 12, 21), date(2027, 1, 3))
 FIXED = [
@@ -185,13 +186,21 @@ FIXED = [
           Hours(_days("0-4 10:00-20:00"))),
     Fixed("Route twenty-six", "andere", "Steakhouse im Sheraton", "ChIJxXD7ZEgKkEcR1f3dtFZLpqo",
           Hours(_days("0-4 11:30-14:00") | _days("5-6 12:00-14:00"))),
-    Fixed("Pizzeria Fortuna", "italia", "Pizza, Pasta", "ChIJlRgaGhILkEcRU8Z2JAqh3Gg", Hours(_days("0-4 10:00-14:00"))),
+    # Puls 5, Giessereistrasse 18 – Lokale und Mittagszeiten laut puls5.ch/restaurants
+    Fixed("Pizzeria Fortuna", "puls5", "Pizza, Pasta, Mittagsmenü wechselt wöchentlich", "ChIJlRgaGhILkEcRU8Z2JAqh3Gg",
+          Hours(_days("0-4 11:00-14:00")), changing=True, url="https://puls5.ch/restaurants"),
+    Fixed("Angkor", "puls5", "asiatisch: Kambodscha, Thai, Japan", "ChIJmXpx0UAKkEcRgXAl-W1ymbM",
+          Hours(_days("0-4 11:30-14:00")), url="https://puls5.ch/restaurants"),
+    Fixed("Marmar", "puls5", "orientalisch, Mezze", "ChIJPXRIP0ALkEcR3MkFNpdlZnU",
+          Hours(_days("0-4 10:30-21:00")), url="https://puls5.ch/restaurants"),
+    Fixed("La Penisola", "puls5", "Paninoteca, Pizza – to go", "ChIJmXpx0UAKkEcRX6mqve1JEHE",
+          Hours(_days("0-4 10:00-20:00")), seats=False, url="https://puls5.ch/restaurants"),
+    Fixed("Noodle House", "puls5", "asiatische Nudeln, Lunch-Buffet", "ChIJ1aYCGKYLkEcRabDALtn2bbI",
+          Hours(_days("0-4 11:30-15:00")), url="https://puls5.ch/restaurants"),
     Fixed("The Flave Of Zurich", "andere", "im Novotel, Burger, Brasato", "ChIJZVdqdVgLkEcROpYGNHNxQXA",
           Hours(_days("0-6 07:00-23:00"))),
     Fixed("Nooch Steinfels", "asia", "Asian Kitchen, Sushi", "ChIJyxjjDEAKkEcRpPZ0Vwvz-as",
           Hours(_days("0-5 11:00-23:00") | _days("6-6 12:00-22:00")), url="https://www.nooch.ch/de/zuerich-steinfels"),
-    Fixed("Atelier Five", "andere", "nur abends: Swiss Tapas, Fondue", "ChIJw1OVnDgKkEcRkGqvJqPJj3M",
-          Hours(_days("1-5 17:00-21:30"))),
 ]
 
 # Foodtruck-Plan (ZHdK-Seite, Stand Dez. 2026). Wechselt selten -> von Hand pflegen.
@@ -222,8 +231,9 @@ COORDS = {
     "westhive": (47.3933493, 8.5121607),
     "Salotto": (47.393454, 8.511219), "Quartier5": (47.3939462, 8.5130885),
     "Himalaya Burger & Co.": (47.3922255, 8.5126895), "Route twenty-six": (47.3904831, 8.5101754),
-    "Pizzeria Fortuna": (47.3900822, 8.5178609), "The Flave Of Zurich": (47.3891345, 8.5167546),
-    "Nooch Steinfels": (47.3886254, 8.5212134), "Atelier Five": (47.3881449, 8.5142843),
+    "Pizzeria Fortuna": (47.3900822, 8.5178609), "Angkor": (47.3902801, 8.5173215),
+    "Marmar": (47.3905012, 8.5174318), "La Penisola": (47.3909941, 8.51845), "Noodle House": (47.3903866, 8.5173856), "The Flave Of Zurich": (47.3891345, 8.5167546),
+    "Nooch Steinfels": (47.3886254, 8.5212134),
     "Gyoza Yokocho": (47.3877458, 8.5266014), "PUCI'S": (47.3879200, 8.5265303),
     "The Pie Shop": (47.3877363, 8.5264440), "mi-tê": (47.3877458, 8.5262795),
     "Mini Metzg": (47.3876000, 8.5263500), "The Bagel Shop": (47.3870141, 8.5246761),
@@ -272,6 +282,6 @@ _WALK_M = {
     "Kantine Bom e Belli": 1380,
     "westhive": 128,
     "Salotto": 52, "Quartier5": 229, "Himalaya Burger & Co.": 288, "Route twenty-six": 463,
-    "Pizzeria Fortuna": 844, "The Flave Of Zurich": 880, "Nooch Steinfels": 1272, "Atelier Five": 916,
+    "Pizzeria Fortuna": 844, "Angkor": 818, "Marmar": 800, "La Penisola": 763, "Noodle House": 813, "The Flave Of Zurich": 880, "Nooch Steinfels": 1272,
 }
 WALK = {k: (max(1, round(m / WALK_M_PER_MIN)), m) for k, m in _WALK_M.items()}

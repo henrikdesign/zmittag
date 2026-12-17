@@ -1083,7 +1083,7 @@
        },
        {
         "type": "TextBlock",
-        "text": "**🍕 Italienisch:** [Antonio](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Antonio%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJzb62DEYKkEcR5rMrCOUTefE) · [Ribelli](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Ribelli%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJn1qbYEgKkEcR653mMljM7mE) · [Quartier5](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Quartier5%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJcU_qIQALkEcRrwhQ8Ss_Cw0) · [Pizzeria Fortuna](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Pizzeria%20Fortuna%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJlRgaGhILkEcRU8Z2JAqh3Gg)",
+        "text": "**🍕 Italienisch:** [Antonio](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Antonio%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJzb62DEYKkEcR5rMrCOUTefE) · [Ribelli](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Ribelli%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJn1qbYEgKkEcR653mMljM7mE) · [Quartier5](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Quartier5%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJcU_qIQALkEcRrwhQ8Ss_Cw0)",
         "wrap": true,
         "size": "Small",
         "spacing": "Small"
@@ -1111,7 +1111,14 @@
        },
        {
         "type": "TextBlock",
-        "text": "**🍽️ Restaurants & Hotels:** [Route twenty-six](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Route%20twenty-six%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJxXD7ZEgKkEcR1f3dtFZLpqo) · [The Flave Of Zurich](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=The%20Flave%20Of%20Zurich%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJZVdqdVgLkEcROpYGNHNxQXA) · [Atelier Five](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Atelier%20Five%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJw1OVnDgKkEcRkGqvJqPJj3M)",
+        "text": "**🍽️ Restaurants & Hotels:** [Route twenty-six](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Route%20twenty-six%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJxXD7ZEgKkEcR1f3dtFZLpqo) · [The Flave Of Zurich](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=The%20Flave%20Of%20Zurich%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJZVdqdVgLkEcROpYGNHNxQXA)",
+        "wrap": true,
+        "size": "Small",
+        "spacing": "Small"
+       },
+       {
+        "type": "TextBlock",
+        "text": "**🏭 Puls 5:** [Pizzeria Fortuna](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Pizzeria%20Fortuna%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJlRgaGhILkEcRU8Z2JAqh3Gg) · [Angkor](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Angkor%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJmXpx0UAKkEcRgXAl-W1ymbM) · [Marmar](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Marmar%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJPXRIP0ALkEcR3MkFNpdlZnU) · [La Penisola](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=La%20Penisola%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJmXpx0UAKkEcRX6mqve1JEHE) · [Noodle House](https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171%2C%208005%20Z%C3%BCrich&destination=Noodle%20House%2C%20Z%C3%BCrich&travelmode=walking&destination_place_id=ChIJ1aYCGKYLkEcRabDALtn2bbI)",
         "wrap": true,
         "size": "Small",
         "spacing": "Small"
