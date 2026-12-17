@@ -116,4 +116,4 @@ def test_foodtrucks_are_separate_places(fake_web):
     assert [p["id"] for p in trucks] == ["truck-mundo-del-gusto", "truck-topden", "truck-wesley-s-kitchen"]
     assert trucks[0]["name"] == "Mundo del Gusto" and trucks[0]["hint"] == "Burger"
     assert not any(p["id"] == "foodtrucks" for p in data["places"])
-    assert len({p["lng"] for p in trucks}) == 3
+    assert len({(p["lat"], p["lng"]) for p in trucks}) == 1

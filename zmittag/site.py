@@ -94,8 +94,7 @@ def _split_trucks(places: list[dict]) -> list[dict]:
             name, hint = (m.group(1), m.group(2)) if m else (d["name"], "")
             out.append({**p, "id": truck_id(d["name"]), "name": name, "short": name, "hint": hint,
                         "group": "Foodtruck vor dem Toni-Areal",
-                        # nebeneinander aufgereiht, ca. 12 m Abstand
-                        "lng": round(p["lng"] + (i - (len(p["dishes"]) - 1) / 2) * 0.00016, 7),
+                        # gleicher Standort; die Karte stapelt die Pins untereinander
                         "dishes": [], "note": ""})
     return out
 
