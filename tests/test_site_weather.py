@@ -124,3 +124,16 @@ def test_foodtrucks_link_their_own_website(fake_web):
     ps = {p["id"]: p for p in site.build_data(collect(THU, *fake_web), THU)["places"]}
     assert ps["truck-topden"]["web"] == "https://topden.ch/" and ps["truck-topden"]["webMaps"] is False
     assert ps["truck-wesley-s-kitchen"]["web"] == "https://wesleys-kitchen.ch/"
+
+
+def test_rain_code_without_numbers_is_not_a_warning():
+    # Simulation 14.12.2026: Regencode, aber 0 % und 0 mm -> kein Regensymbol, keine Warnung
+    w = weather.summarize(_wx([3, 51, 3, 3, 3, 3], [0] * 6))
+    assert w["icon"] == "cloud" and w["warn"] is None
+
+
+def test_rain_possible_vs_expected():
+    maybe = weather.summarize(_wx([61] * 6, [31] * 6))
+    assert maybe["icon"] == "rain" and "möglich" in maybe["warn"]
+    sure = weather.summarize(_wx([61] * 6, [80] * 6, [0.5] * 6))
+    assert "erwartet" in sure["warn"]

@@ -21,10 +21,11 @@ from zmittag.collect import collect  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 raw = os.environ.get("SIM_DATE", "").strip()
-d = date.fromisoformat(raw) if raw else datetime.now(ZoneInfo("Europe/Zurich")).date() + timedelta(days=1)
+today = datetime.now(ZoneInfo("Europe/Zurich")).date()
+d = date.fromisoformat(raw) if raw else today + timedelta(days=1)
 print(f"=== Simulation für {d:%A, %d.%m.%Y} ===")
 
-days = collect(d, _get_text, _get_bytes)
+days = collect(d, _get_text, _get_bytes, today=today)
 print("\n--- Quellen ---")
 for vd in days:
     state = "OK" if vd.ok else "FEHLER"

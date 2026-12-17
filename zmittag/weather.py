@@ -44,11 +44,17 @@ def summarize(payload: dict) -> Optional[dict]:
     mm = round(sum((r[3] or 0) for r in rows), 1)
     worst = max((r[4] or 0) for r in rows)
     icon, text = classify(worst)
-    rain = icon in ("rain", "storm", "snow") or prob >= 50 or mm >= 0.3
-    warn = None
-    if rain:
-        what = "Schnee" if icon == "snow" else "Regen"
+    if icon in ("rain", "snow") and prob < 20 and mm < 0.1:
+        icon, text = "cloud", "bewölkt"   # Regencode ohne Menge und ohne Wahrscheinlichkeit: kein Regensymbol
+    what = "Schnee" if icon == "snow" else "Regen"
+    wet = icon in ("rain", "storm", "snow")
+    # Warnen nur mit Zahlen dahinter: ein Regensymbol mit 0 % und 0 mm ist kein Grund für einen Schirm
+    if prob >= 50 or mm >= 0.3:
         warn = f"Über Mittag {what} erwartet ({prob} % Wahrscheinlichkeit) – Schirm mitnehmen oder ein nahes Lokal wählen."
+    elif wet and prob >= 20:
+        warn = f"Über Mittag {what} möglich ({prob} % Wahrscheinlichkeit) – vielleicht einen Schirm mitnehmen."
+    else:
+        warn = None
     return {"icon": icon, "text": text, "tmin": round(min(temps)), "tmax": round(max(temps)),
             "prob": prob, "mm": mm, "warn": warn, "source": "Open-Meteo"}
 

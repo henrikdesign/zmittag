@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import logging
 from datetime import date
-from typing import Callable
+from typing import Callable, Optional
 
 from . import config
 from .config import HOURS, VENUE_BY_ID
@@ -28,7 +28,10 @@ def _post_food2050(dishes: list[Dish]) -> list[Dish]:
     return dishes
 
 
-def collect(d: date, get_text: Callable[[str], str], get_bytes: Callable[[str], bytes]) -> list[VenueDay]:
+def collect(d: date, get_text: Callable[[str], str], get_bytes: Callable[[str], bytes],
+            today: Optional[date] = None) -> list[VenueDay]:
+    """today: nur für Simulationen. Die Viadukt-Seite zeigt immer die laufende Woche –
+    für ein Datum in einer anderen Woche wird sie deshalb nicht verwendet."""
     out: list[VenueDay] = []
 
     for vid, outlet in (("molki", "mensa-molki"), ("tonino", "bistro-tonino")):
@@ -69,7 +72,10 @@ def collect(d: date, get_text: Callable[[str], str], get_bytes: Callable[[str], 
     is_open, hours = _hours_str("viadukt", d)
     vd = VenueDay("viadukt", v.name, d, open=is_open, hours=hours, source_url=viadukt.URL,
                   note="Viadukt-Seite nennt kein Datum – zeigt die laufende Woche.")
-    if is_open:
+    if is_open and today and d.isocalendar()[:2] != today.isocalendar()[:2]:
+        vd.open = False
+        vd.note = "Wochenkarte erscheint erst in der Woche selbst."
+    elif is_open:
         try:
             vd.dishes = viadukt.fetch(d, get_text)
             if not vd.dishes:

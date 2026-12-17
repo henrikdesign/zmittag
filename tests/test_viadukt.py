@@ -43,3 +43,11 @@ def test_friday_stops_before_weekend_block():
     d = v.parse_day(page, date(2026, 12, 18))
     assert [x.line for x in d] == ["Menü I", "Special"]
     assert not any("Raclette" in x.name for x in d)
+
+
+def test_placeholder_page_is_loaded_again():
+    from zmittag.sources import retry
+    retry.PAUSE = 0
+    pages = iter(["<html><title>One moment, please...</title></html>", PAGE])
+    d = v.fetch(THU, lambda url: next(pages))
+    assert [x.line for x in d] == ["Menü I", "Menü II", "Menü III", "Special"]

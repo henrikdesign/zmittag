@@ -108,3 +108,5 @@ def fake_web(molki_day_html, molki_week_html, tonino_day_html, topolino_runs):
 def _no_weather_wait(monkeypatch):
     from zmittag import weather
     monkeypatch.setattr(weather, "PAUSE", 0)
+    from zmittag.sources import retry
+    monkeypatch.setattr(retry, "PAUSE", 0)

@@ -14,6 +14,7 @@ from datetime import date
 from typing import Callable
 
 from ..models import Dish
+from . import retry
 
 URL = "https://www.westhive.com/de/eat-drink/westhive-kitchen-zuerich-hardturm/"
 OFFER_RE = re.compile(r'<div class="wh-menu-offer[^"]*">(.*?)(?=<div class="wh-menu-offer[ "]|$)', re.S)
@@ -52,7 +53,8 @@ def _dish(o: dict, line: str) -> Dish:
 def parse_day(page: str, d: date) -> list[Dish]:
     all_offers = offers(page)
     if not all_offers:
-        raise ValueError("Westhive: keine Angebote auf der Seite gefunden (Seite umgebaut?)")
+        raise ValueError("Westhive: keine Angebote auf der Seite gefunden (Seite umgebaut?) – "
+                         f"{len(page)} Zeichen, Titel: {retry.title(page)}")
     dated, weekly, week_ok = [], [], False
     for o in all_offers:
         m = DATE_RE.search(o["line-1"])
@@ -73,4 +75,4 @@ def parse_day(page: str, d: date) -> list[Dish]:
 
 
 def fetch(d: date, get_text: Callable[[str], str]) -> list[Dish]:
-    return parse_day(get_text(URL), d)
+    return parse_day(retry.get(URL, get_text, "wh-menu-offer"), d)

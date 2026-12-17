@@ -189,3 +189,10 @@ def test_route_links_are_walking_routes_from_office():
     for url in [f.route for f in FIXED] + [VENUE_BY_ID["molki"].route]:
         assert url.startswith("https://www.google.com/maps/dir/?api=1&origin=Hardturmstrasse%20171")
         assert "travelmode=walking" in url
+
+
+def test_viadukt_not_used_for_another_week(fake_web):
+    from datetime import date
+    days = collect(date(2026, 12, 21), *fake_web, today=THU)
+    vd = next(v for v in days if v.venue_id == "viadukt")
+    assert vd.open is False and vd.dishes == [] and "Woche" in vd.note

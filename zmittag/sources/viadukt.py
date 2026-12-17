@@ -12,6 +12,7 @@ from datetime import date
 from typing import Callable
 
 from ..models import Dish
+from . import retry
 
 URL = "https://www.restaurant-viadukt.ch/mittag"
 DAYS = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"]
@@ -99,4 +100,4 @@ def parse_day(page: str, d: date) -> list[Dish]:
 
 
 def fetch(d: date, get_text: Callable[[str], str]) -> list[Dish]:
-    return parse_day(get_text(URL), d)
+    return parse_day(retry.get(URL, get_text, 'class="dailymenu"'), d)
