@@ -178,7 +178,8 @@ a{color:inherit}
     <button id="s-name" data-s="name" aria-pressed="false">A–Z</button>
    </div>
    <div class="seg" role="group" aria-label="Filter"><span>Zeigen</span>
-    <button id="f-open" data-f="open" aria-pressed="true">Jetzt offen</button>
+    <button id="f-today" data-f="today" aria-pressed="true">Heute offen</button>
+    <button id="f-open" data-f="open" aria-pressed="false">Jetzt offen</button>
     <button id="f-daily" data-f="daily" aria-pressed="false">Mit Tagesmenü</button>
     <button id="f-veg" data-f="veg" aria-pressed="false">Vegi</button>
     <button id="f-seats" data-f="seats" aria-pressed="false" title="Lokale mit Sitzplätzen – ohne reine Take-aways und Foodtrucks">Vor Ort essen</button>
@@ -432,9 +433,15 @@ function close() {
 document.addEventListener("keydown", e => { if (e.key === "Escape" && selected && !$("wheel").classList.contains("on")) close(); });
 
 // ---------- Liste: sortieren und filtern
-let sortBy = "walk", filter = "open";
-try { sortBy = localStorage.getItem("zm-sort") || sortBy; filter = localStorage.getItem("zm-filter") || filter; } catch (e) {}
-const visible = p => filter === "all" ? true : filter === "open" ? p.open
+let sortBy = "walk", filter = "today";
+// "Jetzt offen": aktuelle Uhrzeit (Zürich) liegt in den heutigen Öffnungszeiten – nur wenn die Seite von heute ist
+const zurich = () => { const f = new Intl.DateTimeFormat("de-CH", {timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}).formatToParts(new Date()); const g = t => f.find(x => x.type === t).value; return {day: `${g("year")}-${g("month")}-${g("day")}`, min: +g("hour") * 60 + +g("minute")}; };
+const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const openNow = p => { if (!p.open || !p.hours) return false; const z = zurich(); if (z.day !== D.date) return false;
+  const m = p.hours.match(/(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})/); if (!m) return p.open; return z.min >= toMin(m[1]) && z.min < toMin(m[2]); };
+try { sortBy = localStorage.getItem("zm-sort") || sortBy; filter = localStorage.getItem("zm-filter2") || filter; } catch (e) {}
+setInterval(() => { if (filter === "open") { renderList(); } }, 60000);
+const visible = p => filter === "all" ? true : filter === "today" ? p.open : filter === "open" ? openNow(p)
   : filter === "daily" ? (p.kind === "daily" && p.open && p.dishes.length > 0)
   : filter === "seats" ? (p.open && p.seats !== false)
   : (p.open && (p.dishes.some(d => d.veg) || /vegan|vegi/i.test(p.hint || "")));
@@ -446,7 +453,7 @@ const SORT = {
 };
 function renderList() {
   const vis = places.filter(visible).sort(SORT[sortBy] || SORT.walk);
-  $("count").textContent = `${vis.length} Lokale${filter === "open" ? " offen" : ""}`;
+  $("count").textContent = `${vis.length} ${vis.length === 1 ? "Lokal" : "Lokale"}${filter === "today" ? " heute offen" : filter === "open" ? " jetzt offen" : ""}`;
   $("rows").innerHTML = vis.map(p => {
     const sub = p.kind === "fixed" ? `${p.group} · ${p.hint}` : (p.status || p.dishes.filter(d => !d.soup).slice(0, 3).map(d => d.name).join(" · "));
     const kind = p.kind === "fixed" ? (p.changing ? "wechselnde Karte" : "feste Karte") : p.kind === "trucks" ? "Foodtrucks" : "Tagesmenü";
@@ -467,7 +474,7 @@ const seg = (attr, set) => document.querySelectorAll(`[${attr}]`).forEach(b => {
 function sync() {
   document.querySelectorAll("[data-s]").forEach(x => x.setAttribute("aria-pressed", x.dataset.s === sortBy));
   document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === filter));
-  try { localStorage.setItem("zm-sort", sortBy); localStorage.setItem("zm-filter", filter); } catch (e) {}
+  try { localStorage.setItem("zm-sort", sortBy); localStorage.setItem("zm-filter2", filter); } catch (e) {}
 }
 seg("data-s", v => sortBy = v); seg("data-f", v => filter = v);
 
