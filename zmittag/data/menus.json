@@ -412,31 +412,31 @@
      [
       "Bun Rindfleisch mit Zitronengras",
       "Pickles, Gurken, Minze, Koriander, Sojasauce",
-      null,
+      22.5,
       ""
      ],
      [
       "Bun Poulet",
       "",
-      null,
+      21.5,
       ""
      ],
      [
       "Bun Pulled Pork Carnitas",
       "",
-      null,
+      21.5,
       ""
      ],
      [
       "Bun Tofu",
       "",
-      null,
+      21.5,
       "vegan"
      ],
      [
       "Bun Planted",
       "",
-      null,
+      21.5,
       "vegan"
      ]
     ]
@@ -477,8 +477,9 @@
     ]
    ]
   ],
-  "note": "Preise stehen nicht auf der Website. Zur Orientierung: bei Just Eat (Lieferung) 21.50–22.50.",
-  "as_of": "2026-12-17"
+  "note": "Preise stehen nicht auf der Website. Zur Orientierung: bei Just Eat (Lieferung) 21.50–22.50. Bun-Preise von Just Eat (Lieferung); vor Ort können sie tiefer sein. Banh-Mi-Preise nicht gefunden.",
+  "as_of": "2026-12-17",
+  "from": "Gerichte von limmatladen.ch, Bun-Preise von Just Eat"
  },
  "Kitchen Republic": {
   "source": "https://www.kitchen-republic.ch/de/zuerich-west/menu",
@@ -1074,5 +1075,580 @@
    ]
   ],
   "from": "Foto der Tafel auf Google Maps"
+ },
+ "Nooch Steinfels": {
+  "source": "https://www.nooch.ch/de/food-drinks",
+  "as_of": "2026-10",
+  "from": "Speisekarte (PDF) auf der Website",
+  "note": "À-la-carte-Preise; das Mittagsangebot ist separat und hier nicht erfasst. Curries ab Tofu-Preis.",
+  "sections": [
+   [
+    "Wok Noodles",
+    [
+     [
+      "Welcome to Heaven and Tofu",
+      "",
+      24.9,
+      "veg"
+     ],
+     [
+      "Naka Bay",
+      "Poulet; Tofu 24.90",
+      25.9,
+      ""
+     ],
+     [
+      "Biang Soul Bowl",
+      "",
+      26.9,
+      ""
+     ],
+     [
+      "Sunshine Surfers",
+      "",
+      25.9,
+      ""
+     ],
+     [
+      "Moonfire Noodles",
+      "",
+      26.9,
+      ""
+     ],
+     [
+      "Beef & Zen",
+      "mit Tempura-Crevetten 34.90",
+      29.9,
+      ""
+     ],
+     [
+      "Udon Carbonara Fusion",
+      "",
+      26.9,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Curries",
+    [
+     [
+      "Yellow Tree / Panang / Green & Hot",
+      "mit Tofu; planted oder Poulet 26.90, Crevetten 27.90, Rind 29.90",
+      24.9,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Poke & Bowls",
+    [
+     [
+      "Green Meadow Tofu Bowl",
+      "",
+      23.9,
+      "veg"
+     ],
+     [
+      "Mystic Mermaid Bowl",
+      "",
+      24.9,
+      ""
+     ],
+     [
+      "Ocean Tuna Bowl",
+      "",
+      25.9,
+      ""
+     ],
+     [
+      "Papaya Katsu Bowl",
+      "",
+      24.9,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Fried Rice Bowls",
+    [
+     [
+      "Flower Power",
+      "",
+      22.9,
+      ""
+     ],
+     [
+      "James Bond Island",
+      "",
+      25.9,
+      ""
+     ],
+     [
+      "Sea Hopper",
+      "",
+      27.9,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Ramen",
+    [
+     [
+      "Chicken Paitan Ramen",
+      "",
+      26.9,
+      ""
+     ],
+     [
+      "Nippon Bridge",
+      "",
+      26.9,
+      ""
+     ],
+     [
+      "Shrimp Tempura Ramen",
+      "",
+      27.9,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Woks & Asia Favourites",
+    [
+     [
+      "Beijing Night",
+      "Poulet oder planted",
+      24.9,
+      ""
+     ],
+     [
+      "Crispy Chicken Katsu",
+      "",
+      25.9,
+      ""
+     ],
+     [
+      "Beef & Ginger Wok",
+      "",
+      30.9,
+      ""
+     ],
+     [
+      "Tokio Salmon",
+      "",
+      32.9,
+      ""
+     ],
+     [
+      "Cantonese Crispy Duck",
+      "",
+      30.9,
+      ""
+     ],
+     [
+      "Sichuan Mapo Tofu",
+      "",
+      23.9,
+      "veg"
+     ],
+     [
+      "Shrimp Dumpling Soup",
+      "",
+      28.9,
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "Quartier5": {
+  "source": "https://zuri.net/en/zurich/food/quartier-5-11341.htm",
+  "as_of": "2024-05",
+  "from": "Mittagsmenü, wiedergegeben auf zuri.net",
+  "note": "Nur Richtwert: Preise von einem Mittagsmenü auf zuri.net (Stand etwa Mai 2024); kleiner Salat oder Tagessuppe inbegriffen.",
+  "sections": [
+   [
+    "Mittag",
+    [
+     [
+      "Vegi Plate",
+      "z. B. Couscous mit Gemüse und Feta",
+      24.9,
+      "veg"
+     ],
+     [
+      "Daily Plate",
+      "wechselnd",
+      26.9,
+      ""
+     ],
+     [
+      "Daily Pizza",
+      "wechselnd",
+      26.9,
+      ""
+     ],
+     [
+      "Business Lunch",
+      "wechselnd",
+      36.5,
+      ""
+     ],
+     [
+      "Special Daily Plate",
+      "z. B. Entrecôte",
+      39.5,
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "Route twenty-six": {
+  "source": "https://mds-assets.marriott.com/cms-platform-for-marriott/zrhzs-routetwentysix/menu-21.pdf",
+  "as_of": "2026-12-18",
+  "from": "Wochen-Mittagskarte (PDF) des Hotels",
+  "note": "Tagesgericht mit Suppe oder Salat; das Datum der Karte ist nicht angegeben.",
+  "sections": [
+   [
+    "Mittag – Tagesgericht",
+    [
+     [
+      "Tagesgericht der Woche",
+      "z. B. Wolfsbarschfilet, Venere-Reis; Marriott-Bonvoy-Mitglieder 19.00",
+      26.0,
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "Mundo del Gusto": {
+  "source": "https://www.mundodelgusto.ch/menu",
+  "as_of": "2026-12-18",
+  "sections": [
+   [
+    "Burger",
+    [
+     [
+      "Swiss Black Angus Burger",
+      "",
+      17.9,
+      ""
+     ],
+     [
+      "Crash Smash Burger",
+      "",
+      16.5,
+      ""
+     ],
+     [
+      "Swiss Highland Beef Burger",
+      "",
+      15.9,
+      ""
+     ],
+     [
+      "Vegas Beef Burger",
+      "",
+      13.5,
+      ""
+     ],
+     [
+      "Doppel Tim Beef Burger",
+      "",
+      17.9,
+      ""
+     ],
+     [
+      "Imperator Burger",
+      "Beef & Pork",
+      17.9,
+      ""
+     ],
+     [
+      "Pulled Pork Burger",
+      "",
+      15.5,
+      ""
+     ],
+     [
+      "Taiwanese Fried Chicken Burger",
+      "",
+      18.0,
+      ""
+     ],
+     [
+      "V-leisch plant based Burger",
+      "",
+      15.0,
+      "vegan"
+     ],
+     [
+      "Farmer Burger",
+      "",
+      15.0,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Chicken & Fun Fries",
+    [
+     [
+      "Karaage «Japan Style»",
+      "",
+      13.0,
+      ""
+     ],
+     [
+      "Karaage «Japan Style – Fun Fries»",
+      "",
+      18.0,
+      ""
+     ],
+     [
+      "Egli Knusperli",
+      "",
+      18.0,
+      ""
+     ],
+     [
+      "Pulled Pork Style",
+      "",
+      15.5,
+      ""
+     ],
+     [
+      "Falafel Bullet",
+      "",
+      15.0,
+      "veg"
+     ],
+     [
+      "Cajun-Cauliflower-Poppers",
+      "",
+      15.0,
+      "veg"
+     ]
+    ]
+   ]
+  ]
+ },
+ "Phill's BBQ": {
+  "source": "https://www.phills.ch/",
+  "as_of": "2026-12-18",
+  "note": "Preise an den Mittags-Foodtruck-Standorten.",
+  "sections": [
+   [
+    "Mittag",
+    [
+     [
+      "Pulled Pork Burger",
+      "",
+      13.0,
+      ""
+     ],
+     [
+      "Beef Brisket Burger",
+      "",
+      14.0,
+      ""
+     ],
+     [
+      "Phill's Burger",
+      "",
+      14.0,
+      ""
+     ],
+     [
+      "Spareribs & Phill's Fries",
+      "",
+      22.0,
+      ""
+     ],
+     [
+      "Black Bean Veggie Burger",
+      "",
+      13.0,
+      "veg"
+     ]
+    ]
+   ],
+   [
+    "Beilagen",
+    [
+     [
+      "Hausgemachte Fries",
+      "",
+      6.5,
+      ""
+     ],
+     [
+      "Coleslaw Salad",
+      "",
+      5.5,
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "Lamu Momo": {
+  "source": "https://lamumomo.ch/",
+  "as_of": "2026-12-18",
+  "sections": [
+   [
+    "Momos",
+    [
+     [
+      "Klassische Rind-Momo, 8 Stück",
+      "5 Stück 10.00",
+      15.0,
+      ""
+     ],
+     [
+      "Vegetarische Momo, 8 Stück",
+      "5 Stück 10.00",
+      15.0,
+      "veg"
+     ],
+     [
+      "Frittierte Momo, 8 Stück",
+      "Rind oder vegetarisch; 5 Stück 12.00",
+      17.0,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Snacks",
+    [
+     [
+      "Frittierte Shabhalep, 2 Stück",
+      "Rindfleisch",
+      10.0,
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "Lucky's Thai Food": {
+  "source": "https://www.luckysthaifood.ch/wochenplan",
+  "as_of": "2026-12-18",
+  "note": "Wochenplan; Preis pro Menü.",
+  "sections": [
+   [
+    "Mittag",
+    [
+     [
+      "Menü mit Fleisch",
+      "z. B. Gelbes Curry mit Poulet, Jungle Beef Wok",
+      19.0,
+      ""
+     ],
+     [
+      "Menü vegi oder vegan",
+      "z. B. Gelbes Curry mit Tofu",
+      17.0,
+      "vegan"
+     ]
+    ]
+   ]
+  ]
+ },
+ "Wesley's Kitchen": {
+  "source": "https://wesleys-kitchen.ch/a-la-carte/",
+  "as_of": "2026-12-18",
+  "from": "À-la-carte-Karte des Restaurants",
+  "note": "Preise des Restaurants; am Foodtruck können sie abweichen.",
+  "sections": [
+   [
+    "Hauptgerichte",
+    [
+     [
+      "Chicken Katsu",
+      "mit Kabissalat",
+      19.5,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Snacks",
+    [
+     [
+      "Shanghai Bao",
+      "Schwein oder Gemüse, pro Stück; mit Shrimps 3.00",
+      2.6,
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "Gyoza Yokocho": {
+  "source": "https://ubereats.com/ch/store/gyoza-yokocho/-np4PDJFXmuai8gU8nmDzA",
+  "as_of": "2026-12-18",
+  "from": "Karte auf Uber Eats (Lieferung)",
+  "note": "Lieferpreise; vor Ort können sie tiefer sein.",
+  "sections": [
+   [
+    "Gyoza (5 Stück)",
+    [
+     [
+      "Classic Pork Gyoza",
+      "",
+      14.0,
+      ""
+     ],
+     [
+      "Corn Cheese Gyoza",
+      "",
+      14.0,
+      "veg"
+     ],
+     [
+      "Shiitake Gyoza",
+      "",
+      14.0,
+      "veg"
+     ],
+     [
+      "Japanese Curry Bio Tofu Gyoza",
+      "",
+      14.0,
+      "veg"
+     ],
+     [
+      "Slow Braised Beef Gyoza",
+      "",
+      16.0,
+      ""
+     ],
+     [
+      "Spicy Shrimp Gyoza",
+      "",
+      16.0,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Bowls",
+    [
+     [
+      "Gyoza Bowl mit Suppe",
+      "Reis, Gemüse, 5 Gyoza, Misosuppe",
+      29.0,
+      ""
+     ]
+    ]
+   ]
+  ]
  }
 }

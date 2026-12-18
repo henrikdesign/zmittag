@@ -548,12 +548,12 @@ function popHTML(p) {
   let body;
   if (p.status) body = `<p class="closed">${esc(p.status)}</p>`;
   // Foodtruck: Link zur eigenen Website des Trucks (so wie auf der Gastronomie-Seite der ZHdK verlinkt)
-  else if (p.kind === "trucks") body = `<p class="closed">Steht heute vor dem Toni-Areal. Angebot und Menü auf der Website des Trucks.</p>`;
-  else if (p.kind === "fixed" && p.dishes.length) {
+  else if (p.kind === "trucks" && !p.dishes.length) body = `<p class="closed">Steht heute vor dem Toni-Areal. Angebot und Menü auf der Website des Trucks.</p>`;
+  else if ((p.kind === "fixed" || p.kind === "trucks") && p.dishes.length) {
     let sec = null, html = "";
     for (const d of p.dishes) { if (d.line !== sec) { sec = d.line; html += `<h3 class="sec">${esc(sec)}</h3>`; } html += dishHTML({...d, line: ""}); }
     body = `<div class="menu" tabindex="0" aria-label="Karte ${esc(p.name)}">${html}</div>`
-      + `<div class="mnote">${p.menuNote ? esc(p.menuNote) + " " : ""}${esc(p.menuFrom || "Karte von der Website des Lokals")}, Stand ${esc(p.menuAsOf.split("-").reverse().join("."))}.</div>`;
+      + `<div class="mnote">${p.menuNote ? esc(p.menuNote) + " " : ""}${esc(p.menuFrom || (p.kind === "trucks" ? "Karte von der Website des Trucks" : "Karte von der Website des Lokals"))}, Stand ${esc(p.menuAsOf.split("-").reverse().join("."))}.</div>`;
   }
   else if (p.dishes.length) body = p.dishes.map(dishHTML).join("");
   else if (p.changing) body = `<p class="closed">Wechselnde Tageskarte – steht nicht online. Am besten vor Ort schauen.</p>`;

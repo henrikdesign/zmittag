@@ -147,3 +147,10 @@ def test_typical_price_ignores_snacks_and_prefers_lunch():
     kr = site._fixed_prices(site._menu_dishes(menus["Kitchen Republic"]))
     assert len(kr) == 8                                             # «Lunch-Menüs (mit Getränk)» zählt mit
     assert site._price_stats([24.0, 22.5, 22.5, 19.5, 17.5])["typPrice"] == 22.5
+
+
+def test_foodtruck_gets_its_own_menu_and_price():
+    from zmittag import site
+    places = [{"id": "foodtrucks", "name": "Foodtrucks", "dishes": [{"name": "Phill's BBQ"}], "note": ""}]
+    t = site._split_trucks(places)[0]
+    assert t["typPrice"] == 14.0 and t["priceMax"] == 22.0 and t["source"] == "https://www.phills.ch/"

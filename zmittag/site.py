@@ -103,7 +103,7 @@ def truck_id(name: str) -> str:
 def _split_trucks(places: list[dict]) -> list[dict]:
     """Jeder Foodtruck wird ein eigener Eintrag (eigener Pin, eigene Bewertung).
     Ohne Trucks (z. B. Semesterferien) bleibt der Sammeleintrag mit Status stehen."""
-    out = []
+    out, menus = [], load_menus()
     for p in places:
         if p["id"] != "foodtrucks" or not p["dishes"]:
             out.append(p)
@@ -119,6 +119,11 @@ def _split_trucks(places: list[dict]) -> list[dict]:
                         # eigene Website des Trucks (von der ZHdK-Seite verlinkt), sonst Google-Maps-Suche
                         "web": FOODTRUCK_URLS.get(name) or maps_url(name + " Foodtruck", None),
                         "webMaps": name not in FOODTRUCK_URLS})
+            m = menus.get(name)
+            if m:   # Karte des Trucks (von seiner Website), für Popup und typischen Preis
+                md = _menu_dishes(m)
+                out[-1].update({"dishes": md, **_price_stats(_fixed_prices(md)), "source": m.get("source", ""),
+                                "menuNote": m.get("note", ""), "menuAsOf": m.get("as_of", ""), "menuFrom": m.get("from", "")})
     return out
 
 

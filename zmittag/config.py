@@ -203,7 +203,8 @@ FIXED = [
     Fixed("Pizzeria Fortuna", "puls5", "Pizza, Pasta, Mittagsmenü wechselt wöchentlich", "ChIJlRgaGhILkEcRU8Z2JAqh3Gg",
           Hours(_days("0-4 11:00-14:00")), changing=True, url="https://www.restaurant-fortuna.ch/"),
     Fixed("Angkor", "puls5", "asiatisch: Kambodscha, Thai, Japan", "ChIJmXpx0UAKkEcRgXAl-W1ymbM",
-          Hours(_days("0-4 11:30-14:00")), url="http://www.restaurant-angkor.ch/"),
+          # Website am 18.12.2026: «vorübergehend wegen Umbau geschlossen», ohne Datum – Ende prüfen
+          Hours(_days("0-4 11:30-14:00"), closed=[(date(2026, 12, 18), date(2027, 3, 31))]), url="http://www.restaurant-angkor.ch/"),
     Fixed("Marmar", "puls5", "orientalisch, Mezze", "ChIJPXRIP0ALkEcR3MkFNpdlZnU",
           Hours(_days("0-4 10:30-21:00")), url="https://www.mar-mar.ch/"),
     Fixed("La Penisola", "puls5", "Paninoteca, Pizza – to go", "ChIJmXpx0UAKkEcRX6mqve1JEHE",
