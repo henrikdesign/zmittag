@@ -149,6 +149,7 @@ GROUPS = {
     "viadukt": "Markthalle im Viadukt",
     "andere": "Restaurants & Hotels",
     "puls5": "Puls 5",
+    "mexiko": "Mexikanisch",
 }
 XMAS = (date(2026, 12, 21), date(2027, 1, 3))
 FIXED = [
@@ -161,6 +162,14 @@ FIXED = [
           url="https://naanu.ch/takeout/"),
     Fixed("Banh Mi", "asia", "Vietnam, Limmatstr.", "ChIJxZuHJmsKkEcRA_DAbMyzTfc", Hours(_days("0-4 11:30-14:00")), url="https://limmatladen.ch/"),
     Fixed("kaisin.", "asia", "Poke Bowls", "ChIJO4AORB0LkEcRnW8vk-9TTmI", Hours(_days("0-4 11:30-20:00")), url="https://kaisin.ch/"),
+    # Ergänzt am 18.12.2026 (Hinweis von Henrik); Zeiten: Peking Garden und Bibim Shack laut zuri.net, Tacos Plaza laut eigener Website
+    Fixed("Peking Garden", "asia", "Chinesisch, Buffet & Sushi-Laufband", "", Hours(_days("0-5 11:00-14:00")),
+          url="https://www.peking-garden.ch/"),
+    Fixed("Bibim Shack", "asia", "Koreanisch, Bibimbap", "", Hours(_days("0-4 11:00-14:00")),
+          url="https://bibimshack.com/escherwyss"),
+    Fixed("Tacos Plaza", "mexiko", "Tacos, Burritos", "",
+          Hours({**_days("0-3 11:00-21:15"), **_days("4-5 11:00-22:15"), **_days("6-6 11:00-21:15")}),
+          url="https://www.tacos-plaza-zuerich.ch/"),
     Fixed("Kitchen Republic", "asia", "Fusion, Sushi", "ChIJD3RIGEAKkEcR5sp9CoR-nEo", Hours(_days("0-6 11:00-22:00")), url="https://www.kitchen-republic.ch/de/zuerich-west"),
     Fixed("Antonio", "italia", "Pizza", "ChIJzb62DEYKkEcR5rMrCOUTefE", Hours(_days("0-4 11:30-14:00"))),
     Fixed("Ribelli", "italia", "im 25hours", "ChIJn1qbYEgKkEcR653mMljM7mE", Hours(_days("0-6 12:00-23:00")), url="https://25hours-hotels.com/en/restaurants-bars/zurich/ribelli"),
@@ -215,6 +224,26 @@ FOODTRUCKS = {
 }
 
 
+# Was die Foodtrucks anbieten: Beschreibungen der ZHdK-Gastronomieseite (17.12.2026); Ada Lokma laut Falstaff,
+# Oh my Greek laut eigener Speisekarte. Wird in der Liste statt "vor dem Toni-Areal" gezeigt.
+FOODTRUCK_FOOD = {
+    "Ada Lokma": "anatolische Spezialitäten",
+    "Deliz Asia": "asiatische Küche",
+    "El Turpial": "venezolanische Arepas",
+    "Hungry Pita": "gefüllte Pita, Fusion Kitchen",
+    "Lamu Momo": "tibetische Momos",
+    "Lobsang Momos": "tibetische Momos",
+    "Lucky's Thai Food": "Thai, wechselnder Wochenplan",
+    "Mundo del Gusto": "Burger",
+    "Oh my Greek": "Gyros, Pita, Souvlaki",
+    "Old Aleppo": "syrisch: veganer Teller, Lamm-Meria",
+    "Phill's BBQ": "BBQ: Pulled Pork, Brisket, Spareribs",
+    "Tenz Momo": "tibetische Momos",
+    "Topden": "Momos",
+    "Wesley's Kitchen": "Bao, Katsu",
+}
+
+
 # Websites der Foodtrucks, wie die ZHdK-Gastronomieseite sie verlinkt (Stand 17.12.2026).
 # Schlüssel = Name ohne Klammerzusatz, wie in FOODTRUCKS.
 FOODTRUCK_URLS = {
@@ -258,6 +287,9 @@ COORDS = {
     "Gyoza Yokocho": (47.3877458, 8.5266014), "PUCI'S": (47.3879200, 8.5265303),
     "The Pie Shop": (47.3877363, 8.5264440), "mi-tê": (47.3877458, 8.5262795),
     "Mini Metzg": (47.3876000, 8.5263500), "The Bagel Shop": (47.3870141, 8.5246761),
+    # amtliches Gebäudeadressverzeichnis (geo.admin.ch), 18.12.2026
+    "Peking Garden": (47.3933372, 8.5118790), "Bibim Shack": (47.3901978, 8.5225267),
+    "Tacos Plaza": (47.3902168, 8.5230055),
 }
 
 
@@ -304,6 +336,7 @@ _WALK_M = {
     "westhive": 128,
     "Salotto": 52, "Quartier5": 229, "Himalaya Burger & Co.": 288, "Route twenty-six": 463,
     "Pizzeria Fortuna": 844, "Angkor": 818, "Marmar": 800, "La Penisola": 763, "Noodle House": 813, "The Flave Of Zurich": 880, "Nooch Steinfels": 1272,
+    "Peking Garden": 106, "Bibim Shack": 1090, "Tacos Plaza": 1086,   # OSRM, 18.12.2026
 }
 WALK = {k: (max(1, round(m / WALK_M_PER_MIN)), m) for k, m in _WALK_M.items()}
 

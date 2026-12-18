@@ -623,7 +623,7 @@ function renderList() {
   const vis = places.filter(visible).sort((a, b) => (missing(a) - missing(b)) || cmp(a, b) * sortDir);
   $("count").textContent = `${vis.length} ${vis.length === 1 ? "Lokal" : "Lokale"}${filter === "today" ? " heute offen" : filter === "open" ? " jetzt offen" : ""}`;
   $("rows").innerHTML = vis.map(p => {
-    const sub = p.kind === "fixed" ? `${p.group} · ${p.hint}` : p.kind === "trucks" && !p.status ? ["vor dem Toni-Areal", p.hint].filter(Boolean).join(" · ") : (p.status || p.dishes.filter(d => !d.soup).slice(0, 3).map(d => d.name).join(" · "));
+    const sub = p.kind === "fixed" ? `${p.group} · ${p.hint}` : p.kind === "trucks" && !p.status ? (p.hint || "Foodtruck vor dem Toni-Areal") : (p.status || p.dishes.filter(d => !d.soup).slice(0, 3).map(d => d.name).join(" · "));
     const kind = [p.kind === "trucks" ? "Foodtruck" : "", p.hours].filter(Boolean).map(esc).join(" · ");
     return `<button class="row${p.open ? "" : " off"}" data-id="${esc(p.id)}">
       <span><span class="nm">${esc(p.name)}</span><br><span class="k">${kind}</span></span>

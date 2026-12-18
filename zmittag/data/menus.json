@@ -1095,5 +1095,146 @@
   ],
   "note": "Preise für Large; Bowls auch selbst zusammenstellbar (Create your own).",
   "as_of": "2026-12-17"
+ },
+ "Bibim Shack": {
+  "source": "https://bibimshack.com/escherwyss",
+  "sections": [
+   [
+    "Mittag",
+    [
+     [
+      "Bibimbap",
+      "Rind, Poulet oder vegan",
+      17.5,
+      ""
+     ],
+     [
+      "Bulgogi",
+      "Rind, Schwein oder Poulet",
+      19.5,
+      ""
+     ],
+     [
+      "Kimchi Fried Rice",
+      "mild oder scharf",
+      17.0,
+      ""
+     ],
+     [
+      "Kimchi Fried Rice mit Rind",
+      "scharf",
+      19.5,
+      ""
+     ]
+    ]
+   ]
+  ],
+  "note": "Mittagspreise; am Abend etwas teurer.",
+  "as_of": "2026-12-18"
+ },
+ "Tacos Plaza": {
+  "source": "https://www.tacos-plaza-zuerich.ch/",
+  "sections": [
+   [
+    "Tacos",
+    [
+     [
+      "Tacos Al Pastor",
+      "3 Stück (1 Stück 6.50)",
+      18.5,
+      ""
+     ],
+     [
+      "Tacos Barbacoa",
+      "3 Stück",
+      18.5,
+      ""
+     ],
+     [
+      "Tacos Con Pollo",
+      "3 Stück",
+      18.5,
+      ""
+     ],
+     [
+      "Tacos De Verduras",
+      "3 Stück",
+      18.5,
+      "veg"
+     ],
+     [
+      "Tacos Mix",
+      "3 Stück",
+      18.5,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Burritos & Quesadillas",
+    [
+     [
+      "Burrito",
+      "Res, Pollo, Verduras oder Al Pastor",
+      15.5,
+      ""
+     ],
+     [
+      "Quesadilla",
+      "Al Pastor, Barbacoa, Verduras oder Pollo",
+      16.5,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Nachos",
+    [
+     [
+      "Guaca Chips",
+      "",
+      12.0,
+      "veg"
+     ],
+     [
+      "Nachos Con Queso",
+      "",
+      14.0,
+      "veg"
+     ],
+     [
+      "Especial Nachos",
+      "",
+      18.0,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Chicken",
+    [
+     [
+      "Wings Plus",
+      "12 Stück",
+      17.5,
+      ""
+     ],
+     [
+      "Chicken Combo",
+      "8 Stück",
+      17.5,
+      ""
+     ],
+     [
+      "Maxi Bucket",
+      "",
+      22.9,
+      ""
+     ]
+    ]
+   ]
+  ],
+  "note": "",
+  "as_of": "2026-12-18"
  }
 }

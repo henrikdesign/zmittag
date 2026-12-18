@@ -26,7 +26,7 @@ def test_site_data_and_html(fake_web):
     days = collect(THU, *fake_web)
     data = site.build_data(days, THU, weather=weather.summarize(_wx([3] * 6, [0] * 6)))
     ps = {p["id"]: p for p in data["places"]}
-    assert len(ps) == 5 + 3 + 33          # 5 Tagesmenüs, 3 Foodtrucks (Donnerstag), 33 feste Karten
+    assert len(ps) == 5 + 3 + 36          # 5 Tagesmenüs, 3 Foodtrucks (Donnerstag), 36 feste Karten
     wh = ps["westhive"]
     assert wh["kind"] == "daily" and wh["dishes"][0]["price"].startswith("20.90") and wh["walk"] == 2
     bills = ps["fx-bills-burger"]

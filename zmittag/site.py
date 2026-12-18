@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from . import cards
-from .config import FOODTRUCK_URLS, maps_url, COORDS, FIXED, GROUPS, HOURS, OFFICE_LATLNG, VENUE_BY_ID, WALK
+from .config import FOODTRUCK_FOOD, FOODTRUCK_URLS, maps_url, COORDS, FIXED, GROUPS, HOURS, OFFICE_LATLNG, VENUE_BY_ID, WALK
 from .models import Dish, VenueDay
 
 HERE = Path(__file__).resolve().parent
@@ -93,6 +93,7 @@ def _split_trucks(places: list[dict]) -> list[dict]:
         for i, d in enumerate(p["dishes"]):
             m = re.match(r"(.+?)\s*\((.+)\)\s*$", d["name"])
             name, hint = (m.group(1), m.group(2)) if m else (d["name"], "")
+            hint = FOODTRUCK_FOOD.get(name, hint)
             out.append({**p, "id": truck_id(d["name"]), "name": name, "short": name, "hint": hint,
                         "group": "Foodtruck vor dem Toni-Areal",
                         # gleicher Standort; die Karte stapelt die Pins untereinander
