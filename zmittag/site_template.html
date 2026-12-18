@@ -181,7 +181,19 @@ a{color:inherit}
 .seg button:hover{color:var(--red)}
 @media(max-width:700px){.opts{align-items:stretch;width:100%}.seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 16px;margin:0 -20px;padding:0 20px}.seg::-webkit-scrollbar{display:none}.seg span{flex:0 0 auto;margin-right:2px}.seg button{flex:0 0 auto;white-space:nowrap}}
 .rows{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) 90px 70px 56px;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #1d1d1d;padding:12px 0;min-height:52px}
+.rowhead{display:grid;grid-template-columns:var(--cols);gap:14px;align-items:end;padding:10px 0 8px;position:sticky;top:0;z-index:3;background:var(--bg)}
+.rowhead button,.rowhead .hsub{background:none;border:0;padding:4px 0;font-size:13px;color:var(--sub);text-align:left;white-space:nowrap}
+.rowhead button{cursor:pointer}
+.rowhead button{justify-self:start}
+.rowhead button.r{text-align:right;justify-self:end}
+.rowhead button:hover{color:var(--red)}
+.rowhead button[aria-sort=ascending],.rowhead button[aria-sort=descending]{color:var(--ink)}
+.rowhead button{position:relative}
+.rowhead button .dir{position:absolute;left:100%;margin-left:3px}
+.rowhead button.r .dir{left:auto;right:100%;margin:0 3px 0 0}
+.rowhead .short{display:none}
+.listwrap{--cols:minmax(0,1.4fr) minmax(0,2fr) 70px 90px 70px}
+.row{display:grid;grid-template-columns:var(--cols);gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #1d1d1d;padding:12px 0;min-height:52px}
 .row:hover .nm{color:var(--red)}
 .row .nm{font-size:18px}
 .row .k{color:var(--sub);font-size:12px}
@@ -189,7 +201,7 @@ a{color:inherit}
 .row .num{text-align:right;white-space:nowrap;font-size:15px}
 .row .num small{display:block;color:var(--sub);font-size:11px}
 .row.off{opacity:.45}
-@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) auto auto auto;gap:4px 10px}.row .sub{grid-column:1/-1;order:5}}
+@media(max-width:700px){.listwrap{--cols:minmax(0,1fr) 58px 72px 48px}.row,.rowhead{gap:4px 8px}.row .sub{grid-column:1/-1;order:5}.rowhead .hsub{display:none}.rowhead button{font-size:12px}.rowhead .long{display:none}.rowhead .short{display:inline}}
 .foot{font-size:13px;color:#888;padding:22px 0 6px;max-width:80ch}
 .more{font-size:12px;color:#777;max-width:80ch;margin:0 0 40px}
 .more summary{cursor:pointer;color:#999;padding:4px 0;list-style:none}
@@ -199,16 +211,10 @@ a{color:inherit}
 .more summary:hover{color:var(--ink)}
 .more p{margin:6px 0}
 </style>
-<section class="wrap" aria-label="Liste">
+<section class="wrap listwrap" aria-label="Liste">
  <div class="listhead">
   <h2 id="count">Lokale</h2>
   <div class="opts">
-   <div class="seg" role="group" aria-label="Sortieren"><span>Sortieren</span>
-    <button id="s-walk" data-s="walk" aria-pressed="true">Entfernung</button>
-    <button id="s-price" data-s="price" aria-pressed="false">Preis</button>
-    <button id="s-likes" data-s="likes" aria-pressed="false">Beliebtheit</button>
-    <button id="s-name" data-s="name" aria-pressed="false">A–Z</button>
-   </div>
    <div class="seg" role="group" aria-label="Filter"><span>Zeigen</span>
     <button id="f-today" data-f="today" aria-pressed="true">Heute offen</button>
     <button id="f-open" data-f="open" aria-pressed="false">Jetzt offen</button>
@@ -216,6 +222,14 @@ a{color:inherit}
     <button id="f-all" data-f="all" aria-pressed="false">Alle</button>
    </div>
   </div>
+ </div>
+ <!-- Kopfzeile: ein Klick auf einen Spaltentitel sortiert danach, ein zweiter Klick kehrt die Richtung um -->
+ <div class="rowhead" role="group" aria-label="Sortieren nach">
+  <button id="s-name" data-s="name">Lokal</button>
+  <span class="hsub">Angebot</span>
+  <button id="s-walk" data-s="walk" class="r">Gehzeit</button>
+  <button id="s-price" data-s="price" class="r">Preis</button>
+  <button id="s-likes" data-s="likes" class="r" data-short="Punkte">Bewertung</button>
  </div>
  <div class="rows" id="rows"></div>
  <p class="foot" id="foot">Angaben ohne Gewähr – massgebend ist das Angebot vor Ort.</p>
@@ -577,7 +591,7 @@ function close() {
 document.addEventListener("keydown", e => { if (e.key === "Escape" && selected && !$("wheel").classList.contains("on")) close(); });
 
 // ---------- Liste: sortieren und filtern
-let sortBy = "walk", filter = "today";
+let sortBy = "walk", sortDir = 1, filter = "today";   // sortDir 1 = Standardrichtung der Spalte, -1 = umgekehrt
 // "Jetzt offen": aktuelle Uhrzeit (Zürich) liegt in den heutigen Öffnungszeiten – nur wenn die Seite von heute ist
 const zurich = () => { const f = new Intl.DateTimeFormat("de-CH", {timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}).formatToParts(new Date()); const g = t => f.find(x => x.type === t).value; return {day: `${g("year")}-${g("month")}-${g("day")}`, min: +g("hour") * 60 + +g("minute")}; };
 // Nach Mitternacht: zeigt die Seite noch gestern, alle 5 Minuten nachsehen und neu laden, sobald die neue Seite da ist
@@ -589,7 +603,7 @@ setInterval(async () => {
 const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
 const openNow = p => { if (!p.open || !p.hours) return false; const z = zurich(); if (z.day !== D.date) return false;
   const m = p.hours.match(/(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})/); if (!m) return p.open; return z.min >= toMin(m[1]) && z.min < toMin(m[2]); };
-try { sortBy = localStorage.getItem("zm-sort") || sortBy; filter = localStorage.getItem("zm-filter2") || filter; } catch (e) {}
+try { sortBy = localStorage.getItem("zm-sort") || sortBy; sortDir = +(localStorage.getItem("zm-dir") || 1) || 1; filter = localStorage.getItem("zm-filter2") || filter; } catch (e) {}
 if (filter === "daily") filter = "today";
 setInterval(() => { if (filter === "open") { renderList(); } }, 60000);
 const visible = p => filter === "all" ? true : filter === "today" ? p.open : filter === "open" ? openNow(p)
@@ -603,7 +617,10 @@ const SORT = {
   likes: (a, b) => (avg(b.id) ?? -1) - (avg(a.id) ?? -1) || nVotes(b.id) - nVotes(a.id) || a.walk - b.walk,
 };
 function renderList() {
-  const vis = places.filter(visible).sort(SORT[sortBy] || SORT.walk);
+  const cmp = SORT[sortBy] || SORT.walk;
+  // Umkehren, aber Lokale ohne Preis bzw. ohne Bewertung bleiben immer am Ende
+  const missing = p => (sortBy === "price" && p.minPrice == null) || (sortBy === "likes" && !nVotes(p.id));
+  const vis = places.filter(visible).sort((a, b) => (missing(a) - missing(b)) || cmp(a, b) * sortDir);
   $("count").textContent = `${vis.length} ${vis.length === 1 ? "Lokal" : "Lokale"}${filter === "today" ? " heute offen" : filter === "open" ? " jetzt offen" : ""}`;
   $("rows").innerHTML = vis.map(p => {
     const sub = p.kind === "fixed" ? `${p.group} · ${p.hint}` : p.kind === "trucks" && !p.status ? ["vor dem Toni-Areal", p.hint].filter(Boolean).join(" · ") : (p.status || p.dishes.filter(d => !d.soup).slice(0, 3).map(d => d.name).join(" · "));
@@ -611,8 +628,8 @@ function renderList() {
     return `<button class="row${p.open ? "" : " off"}" data-id="${esc(p.id)}">
       <span><span class="nm">${esc(p.name)}</span><br><span class="k">${kind}</span></span>
       <span class="sub">${esc(sub)}</span>
-      <span class="num">${p.minPrice != null ? `ab ${p.minPrice.toFixed(2)}<small>CHF</small>` : ""}</span>
       <span class="num">${p.walk} Min.<small>zu Fuss</small></span>
+      <span class="num">${p.minPrice != null ? `ab ${p.minPrice.toFixed(2)}<small>CHF</small>` : ""}</span>
       <span class="num lk">${nVotes(p.id) ? scoreDot(p.id) : ""}</span></button>`;
   }).join("");
   for (const p of places) pinEls[p.id].classList.toggle("dim", !visible(p));
@@ -622,12 +639,24 @@ function renderList() {
 const seg = (attr, set) => document.querySelectorAll(`[${attr}]`).forEach(b => {
   b.addEventListener("click", () => { set(b.getAttribute(attr)); sync(); renderList(); });
 });
+// Standardrichtung je Spalte: Gehzeit/Preis aufsteigend, Bewertung beste zuerst, Lokal A–Z
+const DIR_LABEL = {walk: ["kürzeste zuerst", "längste zuerst"], price: ["günstigste zuerst", "teuerste zuerst"],
+                   likes: ["beste zuerst", "schlechteste zuerst"], name: ["A–Z", "Z–A"]};
+const UP = {walk: true, price: true, likes: false, name: true};   // zeigt der Pfeil im Standard nach oben (aufsteigend)?
 function sync() {
-  document.querySelectorAll("[data-s]").forEach(x => x.setAttribute("aria-pressed", x.dataset.s === sortBy));
+  document.querySelectorAll("[data-s]").forEach(x => {
+    const on = x.dataset.s === sortBy, k = x.dataset.s;
+    const asc = UP[k] === (sortDir === 1);
+    if (!x.dataset.label) x.dataset.label = x.textContent;
+    const lab = x.dataset.short ? `<span class="long">${esc(x.dataset.label)}</span><span class="short">${esc(x.dataset.short)}</span>` : esc(x.dataset.label);
+    x.innerHTML = lab + (on ? `<span class="dir" aria-hidden="true">${asc ? "↑" : "↓"}</span>` : "");
+    if (on) x.setAttribute("aria-sort", asc ? "ascending" : "descending"); else x.removeAttribute("aria-sort");
+    x.title = on ? `Sortiert: ${DIR_LABEL[k][sortDir === 1 ? 0 : 1]} – nochmals klicken kehrt um` : `Nach ${x.dataset.label} sortieren`;
+  });
   document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === filter));
-  try { localStorage.setItem("zm-sort", sortBy); localStorage.setItem("zm-filter2", filter); } catch (e) {}
+  try { localStorage.setItem("zm-sort", sortBy); localStorage.setItem("zm-dir", sortDir); localStorage.setItem("zm-filter2", filter); } catch (e) {}
 }
-seg("data-s", v => sortBy = v); seg("data-f", v => filter = v);
+seg("data-s", v => { sortDir = v === sortBy ? -sortDir : 1; sortBy = v; }); seg("data-f", v => filter = v);
 
 // ---------- Glücksrad
 let wMode = "open", wRot = 0, wSpin = false, wList = [], wTotal = 0;
