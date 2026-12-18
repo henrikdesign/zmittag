@@ -112,6 +112,8 @@ a{color:inherit}
 .credit{position:absolute;right:max(20px,calc((100% - 1440px) / 2 + 20px));bottom:8px;font-size:11px;color:#777;z-index:2}
 .pin{cursor:pointer}
 .pin:hover .dot,.pin.sel .dot{stroke:#fff}
+/* Foodtruck-Ring beim Darüberfahren genau wie die weissen Punkte: weisse Scheibe, aussen Radius 7 (Ring-Radius 4.2 + halber Rand 2.8) */
+.pin[data-kind=trucks]:hover .dot,.pin[data-kind=trucks].sel .dot{fill:#fff;stroke-width:calc(5.6px * var(--s, 1))}
 .pin.dim{opacity:.22}
 .pin text,.office text,.street{pointer-events:none;paint-order:stroke;stroke:#000}
 .pin text{fill:#fff}
@@ -384,6 +386,7 @@ function declutter(s) {
 function apply() {
   svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
   const s = scale();
+  svg.style.setProperty("--s", s);   // für die Hover-Grösse der Foodtruck-Ringe
   for (const p of truckStack) { p._x = p._ax + p._dx * s; p._y = p._ay + p._dy * s;
     const c = pinEls[p.id].querySelector(".dot"); c.setAttribute("cx", p._x); c.setAttribute("cy", p._y); }
   for (const g of Object.values(pinEls)) {
