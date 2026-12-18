@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>nose zmittag experience</title>
-<meta name="claude:search" content="Interaktive Mittagskarte für Nose AG in Zürich-West: schwarze Vektorkarte, auf Nose zentriert, mit roten Pins für jedes Lokal. Pin antippen öffnet ein Fenster mit dem heutigen Menü samt Foto und Preis. Darunter eine Liste, sortierbar nach Name, Preis, Entfernung und Beliebtheit, oben rechts das Wetter über Mittag mit Regenhinweis. Gestaltet im Stil von Nose Design Experience. Auch bekannt als Lunch-Map oder Restaurant-Finder.">
+<meta name="claude:search" content="Tägliche Mittagsübersicht für Nose AG in Zürich-West: schwarze Karte mit Plättchen für Tagesmenüs, feste Karten und Foodtrucks, darunter eine Liste mit den heutigen Gerichten, Preisen, Gehzeit und Bewertung. Mit Suche, Filtern und einem Rad zum Auslosen. Auch bekannt als Lunch-Map oder Restaurant-Finder.">
 <style>
 /* Helvetica Neue LT Pro: nur die lokal installierte Schrift wird benutzt (Desktop-Lizenz), es wird keine Schriftdatei mitgeliefert */
 @font-face{font-family:"Nose Helvetica";font-weight:200;src:local("HelveticaNeueLTPro-Th"),local("Helvetica Neue LT Pro 35 Thin")}
@@ -14,7 +14,8 @@
 @font-face{font-family:"Nose Helvetica";font-weight:500;src:local("HelveticaNeueLTPro-Md"),local("Helvetica Neue LT Pro 65 Medium")}
 @font-face{font-family:"Nose Helvetica";font-weight:600;src:local("HelveticaNeueLTPro-Bd"),local("Helvetica Neue LT Pro 75 Bold")}
 @font-face{font-family:"Nose Helvetica";font-weight:700;src:local("HelveticaNeueLTPro-Bd"),local("Helvetica Neue LT Pro 75 Bold")}
-:root{color-scheme:dark;--bg:#000;--ink:#fff;--sub:#aaa;--line:#333;--red:#f00000;--panel:#111;--fill:#1a1a1a;--fill2:#2a2a2a;--r:10px}
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--sub:#b4b4b4;--line:#2a2a2a;--red:#e10e15;--panel:#121212;--fill:#1a1a1a;--fill2:#2a2a2a;--r:10px;--m:48px;--g:24px}
+@media(max-width:1199px){:root{--m:32px}}@media(max-width:767px){:root{--m:16px;--g:16px}}
 html{scrollbar-width:thin;scrollbar-color:#3a3a3a transparent}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#3a3a3a;border-radius:8px}
 *{box-sizing:border-box;min-width:0}
@@ -26,28 +27,28 @@ b,strong{font-weight:600}
 button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.wrap{max-width:1440px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--m)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0 16px;padding-top:18px;padding-bottom:16px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0 var(--g);padding-top:32px;padding-bottom:32px}
 .top .side{grid-column:2;grid-row:1/3}
-@media(max-width:560px){.top .lead{display:contents}.top .brand{grid-column:1/-1;grid-row:1;margin-bottom:10px}.top .side{grid-column:2;grid-row:2;align-self:start}.top .day{grid-column:1;grid-row:2;font-size:clamp(24px,7vw,32px)}}
+@media(max-width:560px){.top .lead{display:contents}.top .brand{grid-column:1/-1;grid-row:1;margin-bottom:10px}.top .day{grid-column:1/-1;grid-row:2;font-size:clamp(30px,8.4vw,36px);line-height:40px;margin-top:0}.top .side{grid-column:1/-1;grid-row:3;margin-top:16px;gap:24px}.top .side svg{width:32px;height:32px}.top .side .spinbtn,.top .side .wx{flex-direction:row;gap:8px;align-items:center}}
 .brand{display:flex;align-items:baseline;gap:.3em;font-size:28px;line-height:1;white-space:nowrap}
 @media(max-width:560px){.brand{font-size:clamp(20px,6.4vw,26px)}}
 .brand .n{color:#e10e15;font-weight:600;letter-spacing:-.015em}
 .brand .z{color:#d2d2d2;font-weight:600;letter-spacing:-.015em}  /* wie «design experience» auf nose.ch: fett, hellgrau */
-.day{color:#fff;font-size:clamp(30px,5vw,56px);margin-top:10px}
-.wx{text-decoration:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;font-size:12px;line-height:16px;color:var(--sub);white-space:nowrap}
+.day{color:#fff;font-size:clamp(36px,4.4vw,64px);line-height:1;margin-top:8px}
+.wx{text-decoration:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;font-size:13px;line-height:16px;color:var(--sub);white-space:nowrap}
 .wx svg{width:52px;height:52px;display:block}
 .wx b{color:var(--ink);font-weight:600}
 .wx:hover span,.wx:focus-visible span{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .spinbtn span{line-height:16px}
 .side{display:flex;align-items:flex-start;gap:22px;flex:none}
-.spinbtn{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--sub)}
+.spinbtn{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--sub)}
 .spinbtn svg{width:52px;height:52px;display:block;animation:wspin 12s linear infinite}
 .spinbtn:hover svg{animation-duration:2s}
 @keyframes wspin{to{transform:rotate(360deg)}}
@@ -93,7 +94,7 @@ a{color:inherit}
 
 <style>
 /* Karte in derselben Breite wie der Text, mit runden Ecken */
-.mapwrap{position:relative;height:62vh;min-height:380px;width:calc(min(100%, 1440px) - 40px);margin:0 auto;background:#050505;border:0;border-radius:16px;overflow:hidden;touch-action:pan-x pan-y}
+.mapwrap{position:relative;height:42vh;min-height:320px;max-height:520px;width:calc(min(100%, 1440px) - 2 * var(--m));margin:0 auto;background:#050505;border:0;border-radius:16px;overflow:hidden;touch-action:pan-x pan-y}
 /* Hinweis, wenn man über der Karte scrollt: die Seite scrollt weiter, die Karte bleibt stehen */
 .gesture{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font-size:17px;text-align:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
 .gesture.on{opacity:1}
@@ -106,16 +107,25 @@ a{color:inherit}
 .ctrl button+button{border-top:1px solid #2c2c2c}
 .ctrl button:hover{background:var(--fill2);color:#fff}
 .legend{position:absolute;left:16px;top:12px;font-size:12px;color:var(--sub);display:flex;gap:14px;flex-wrap:wrap;padding:4px 0;z-index:2;text-shadow:0 0 4px #000,0 0 8px #000}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend i{margin-right:6px;vertical-align:-1px}
+.legend em{font-style:normal;color:#8a8a8a;margin-left:4px}
+@media(max-width:767px){.legend em{display:none}}
+.mk{display:inline-block;width:16px;height:16px;flex:none;vertical-align:-3px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+
+.row .nm .mk{margin-right:8px;vertical-align:-1px}
 .credit{position:absolute;right:14px;bottom:8px;font-size:11px;color:#777;z-index:2}
 .pin{cursor:pointer;outline:none}
 /* kein Rahmen um den angeklickten Namen; mit der Tastatur zeigt eine Unterstreichung, welcher Pin gewählt ist */
 .pin:focus,.pin:focus-visible{outline:none}
 .pin:focus-visible text{text-decoration:underline}
 .pin:focus-visible .dot{stroke:#fff}
-.pin:hover .dot,.pin.sel .dot{stroke:#fff}
+.pin .sc{transition:transform .15s ease-out}
+.pin:hover .sc,.pin.sel .sc,.pin.hl .sc,.pin:focus-visible .sc{transform:scale(1.3)}
+.pin:hover text,.pin.sel text{fill:var(--red)}
+@media (prefers-reduced-motion:reduce){.pin .sc{transition:none}}
 /* Foodtruck-Ring beim Darüberfahren genau wie die weissen Punkte: weisse Scheibe, aussen Radius 7 (Ring-Radius 4.2 + halber Rand 2.8) */
-.pin[data-kind=trucks]:hover .dot,.pin[data-kind=trucks].sel .dot{fill:#fff;stroke-width:calc(5.6px * var(--s, 1))}
+.pin.hl text{fill:var(--red)}
 .pin.dim{opacity:.22}
 .pin text,.office text,.street{pointer-events:none;paint-order:stroke;stroke:#000}
 .pin text{fill:#fff;letter-spacing:.2px;font-weight:300}  /* gleicher Schnitt wie die Namen in der Liste */
@@ -142,7 +152,7 @@ a{color:inherit}
 .score{min-width:44px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px;color:#fff}
 .score i{flex:0 0 auto;display:inline-block;width:12px;height:12px;border-radius:50%;box-sizing:border-box}
 .score.big i{width:16px;height:16px}
-@media(max-width:700px){.pop{left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto;max-height:72%}}
+@media(max-width:700px){.pop{left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto;max-height:60%}}
 .dish{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid #222}
 .dish.noimg{grid-template-columns:minmax(0,1fr)}
 .dish img{width:72px;height:54px;object-fit:cover;display:block;background:#222;border-radius:6px}
@@ -158,33 +168,42 @@ a{color:inherit}
   <button class="x" id="wheel-x" type="button" aria-label="Schliessen">×</button>
   <div class="wheel-stage"><svg class="w" id="wheel-svg" viewBox="-100 -100 200 200" aria-hidden="true"></svg><div class="ptr"></div><button class="hub" id="wheel-go" type="button">Drehen</button></div>
   <div class="wheel-opts" role="group" aria-label="Was kommt aufs Rad">
-   <button type="button" data-w="open">Alle offenen</button><button type="button" data-w="near">Bis 10 Min.</button><button type="button" id="wheel-new">Neu mischen</button>
+   <button type="button" data-w="open">Alle offenen</button><button type="button" data-w="near">Unter 10 Min.</button><button type="button" id="wheel-top" aria-pressed="false">Ab 4 Punkten</button><button type="button" id="wheel-cheap" aria-pressed="false" title="Typischer Preis eines Hauptgerichts unter 20 CHF; Lokale ohne Preisangabe fallen weg">Unter 20 CHF</button><button type="button" id="wheel-new" hidden>Neu mischen</button>
   </div>
   <div class="wheel-res" id="wheel-res" aria-live="polite"></div>
  </div>
 </div>
 
+<style>
+.st{font-size:13px;line-height:16px;color:var(--sub)}
+.st.on{color:var(--sub)}.st.soon{color:var(--red)}.st.off{color:#6a6a6a}
+.prevnote{background:var(--fill);color:var(--sub);font-size:13px;line-height:16px;padding:8px var(--m);text-align:center}
+</style>
 <section class="mapwrap" id="mapwrap" aria-label="Karte">
+ <div class="edge" id="edge" aria-hidden="true"><i></i><span></span></div>
  <div class="gesture" id="gesture" aria-hidden="true"></div>
  <svg id="map" role="application" aria-label="Karte der Lokale rund um Nose. Ziehen zum Verschieben, Pins antippen für Details."></svg>
- <div class="legend"><span><i style="background:#fff"></i>Restaurant</span><span><i style="background:#000;border:2px solid #fff"></i>Foodtruck</span></div>
+ <div class="legend" id="legend"></div>
  <div class="ctrl"><button id="zin" aria-label="Hineinzoomen">+</button><button id="zout" aria-label="Herauszoomen">−</button><button id="home" aria-label="Zurück zu Nose">⌖</button></div>
  <div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="popTitle"></div>
  <div class="credit" id="credit"></div>
 </section>
 
 <style>
-.listhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 30px;padding:26px 0 8px}
-.listhead h2{color:var(--red);font-size:clamp(28px,3.5vw,44px)}
-.opts{display:flex;flex-direction:column;gap:2px;align-items:stretch}
+.listhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px var(--g);padding:64px 0 24px}
+.listhead h2{color:var(--red);font-size:clamp(28px,3vw,40px);line-height:1.2}
+.opts{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.search{font:inherit;font-size:16px;letter-spacing:0;background:var(--fill);color:var(--ink);border:0;border-radius:999px;padding:10px 16px;min-height:44px;width:100%}
+.search::placeholder{color:#8a8a8a}
+.search:focus,.search:focus-visible{outline:2px solid #fff;outline-offset:0}
 .seg{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center;font-size:15px}
-.seg span{color:var(--sub);font-size:12px;flex:0 0 64px}
+.seg span{color:var(--sub);font-size:13px;flex:0 0 64px}
 .seg button{background:none;border:0;border-bottom:1px solid transparent;padding:8px 0 3px;min-height:40px}
 .seg button[aria-pressed=true]{border-bottom-color:var(--ink)}
 .seg button:hover{color:var(--red)}
 @media(max-width:700px){.opts{align-items:stretch;width:100%}.seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 16px;margin:0 -20px;padding:0 20px}.seg::-webkit-scrollbar{display:none}.seg span{flex:0 0 auto;margin-right:2px}.seg button{flex:0 0 auto;white-space:nowrap}}
 .rows{border-top:1px solid var(--line)}
-.rowhead{display:grid;grid-template-columns:var(--cols);gap:14px;align-items:end;padding:10px 0 8px;position:sticky;top:0;z-index:3;background:var(--bg)}
+.rowhead{display:grid;grid-template-columns:var(--cols);gap:0 var(--g);align-items:end;padding:10px 0 8px;position:sticky;top:0;z-index:3;background:var(--bg)}
 .rowhead button,.rowhead .hsub{background:none;border:0;padding:4px 0;font-size:13px;color:var(--sub);text-align:left;white-space:nowrap}
 .rowhead button{cursor:pointer}
 .rowhead button{justify-self:start}
@@ -195,17 +214,37 @@ a{color:inherit}
 .rowhead button .dir{position:absolute;left:100%;margin-left:3px}
 .rowhead button.r .dir{left:auto;right:100%;margin:0 3px 0 0}
 .rowhead .short{display:none}
-.listwrap{--cols:minmax(0,1.4fr) minmax(0,2fr) 70px 90px 70px}
-.row{display:grid;grid-template-columns:var(--cols);gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #1d1d1d;padding:12px 0;min-height:52px}
+.listwrap{--cols:repeat(12,minmax(0,1fr))}
+.row{display:grid;grid-template-columns:var(--cols);gap:0 var(--g);align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 0;min-height:72px}
+.row>:nth-child(1),.rowhead>:nth-child(1){grid-column:span 3}.row>:nth-child(2),.rowhead>:nth-child(2){grid-column:span 5}
+.row>:nth-child(3),.rowhead>:nth-child(3){grid-column:span 2}.row>:nth-child(4),.rowhead>:nth-child(4){grid-column:span 1}.row>:nth-child(5),.rowhead>:nth-child(5){grid-column:span 1}
+.row.hl .nm{color:var(--red)}
+.row .a1{display:block;font-size:15px;line-height:24px;color:var(--ink)}
+.row .a2{display:block;font-size:13px;line-height:16px;color:var(--sub)}
+.row .num .q{display:block;color:#8a8a8a;font-size:11px}
+.grp{display:flex;gap:12px;align-items:baseline;padding:48px 0 16px;border-bottom:1px solid var(--line)}
+.grp:first-child{padding-top:8px}
+.grp h3{font-size:20px;line-height:24px;font-weight:600}
+.grp span{font-size:20px;line-height:24px;font-weight:300;color:var(--sub)}
+.grp+.none{padding:16px 0;color:var(--sub);font-size:15px;border-bottom:1px solid var(--line)}
+.row .dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;font-size:15px;line-height:24px}
+.row .dl i{font-style:normal;color:var(--sub);text-align:right}
+.row .dl .mr{grid-column:1/-1;font-size:13px;color:var(--sub)}
+.pin .core{pointer-events:none}
+/* Zeigt zum Lokal, wenn es beim Überfahren der Liste ausserhalb des Kartenausschnitts liegt */
+.edge{position:absolute;z-index:4;display:none;align-items:center;gap:6px;pointer-events:none;transform:translate(-50%,-50%);font-size:13px;color:#fff;text-shadow:0 0 4px #000,0 0 8px #000;white-space:nowrap}
+.edge.on{display:flex}
+.edge i{width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:12px solid #fff;filter:drop-shadow(0 0 3px #000)}
+.pin.gone{display:none}
 .row:hover .nm{color:var(--red)}
-.row .nm{font-size:18px}
-.row .k{color:var(--sub);font-size:12px}
+.row .nm{font-size:20px;line-height:24px}
+.row .k{font-size:13px;line-height:16px}
 .row .sub{color:var(--sub);font-size:14px}
-.row .num{text-align:right;white-space:nowrap;font-size:15px}
-.row .num small{display:block;color:var(--sub);font-size:11px}
+.row .num{text-align:right;white-space:nowrap;font-size:15px;line-height:24px}
+.row .num small{display:block;color:var(--sub);font-size:12px;line-height:16px}
 .row .num .um{color:var(--sub);font-size:12px}
 .row.off{opacity:.45}
-@media(max-width:700px){.listwrap{--cols:minmax(0,1fr) 58px 72px 48px}.row,.rowhead{gap:4px 8px}.row .sub{grid-column:1/-1;order:5}.rowhead .hsub{display:none}.rowhead button{font-size:12px}.rowhead .long{display:none}.rowhead .short{display:inline}}
+@media(max-width:767px){.listwrap{--cols:minmax(0,1fr) 58px 72px 48px}.row>*,.rowhead>*{grid-column:auto!important}.row,.rowhead{gap:4px 8px}.row .sub{grid-column:1/-1!important;order:5}.rowhead .hsub{display:none}.rowhead button{font-size:12px}.rowhead .long{display:none}.rowhead .short{display:inline}}
 .foot{font-size:13px;color:#888;padding:22px 0 6px;max-width:80ch}
 .more{font-size:12px;color:#777;max-width:80ch;margin:0 0 40px}
 .more summary{cursor:pointer;color:#999;padding:4px 0;list-style:none}
@@ -219,10 +258,11 @@ a{color:inherit}
  <div class="listhead">
   <h2 id="count">Lokale</h2>
   <div class="opts">
+   <input id="q" class="search" type="search" placeholder="Lokal oder Gericht suchen" aria-label="Lokal oder Gericht suchen">
    <div class="seg" role="group" aria-label="Filter"><span>Zeigen</span>
     <button id="f-today" data-f="today" aria-pressed="true">Heute offen</button>
     <button id="f-open" data-f="open" aria-pressed="false">Jetzt offen</button>
-    <button id="f-seats" data-f="seats" aria-pressed="false" title="Lokale mit Sitzplätzen – ohne reine Take-aways und Foodtrucks">Vor Ort essen</button>
+    <button id="f-seats" data-f="seats" aria-pressed="false" title="Lokale mit Sitzplätzen – ohne reine Take-aways und Foodtrucks">Mit Sitzplätzen</button>
     <button id="f-all" data-f="all" aria-pressed="false">Alle</button>
    </div>
   </div>
@@ -238,7 +278,7 @@ a{color:inherit}
  <div class="rows" id="rows"></div>
  <p class="foot" id="foot">Angaben ohne Gewähr – massgebend ist das Angebot vor Ort.</p>
  <details class="more"><summary>Wie funktioniert das?</summary>
-  <p>Preise in CHF (Mensen: Preis für Externe), „ab“ = günstigstes Hauptgericht. Speisekarten stammen von den Websites der Lokale (Stand im Fenster). „Vor Ort essen“ blendet reine Take-aways und Foodtrucks aus.</p>
+  <p>Preise in CHF (Mensen: Preis für Externe), „ca.“ = typischer Preis eines Hauptgerichts (Median); „Richtwert“ = Preis aus älterer oder indirekter Quelle. Speisekarten stammen von den Websites der Lokale (Stand im Fenster). „Mit Sitzplätzen“ blendet reine Take-aways und Foodtrucks aus.</p>
   <p>Gehzeit: Fussweg ab Nose, berechnet mit einem Routenplaner auf OpenStreetMap-Daten. Wetter: Open-Meteo, 11–14 Uhr; Klick aufs Wetter öffnet MeteoSchweiz.</p>
   <p>Bewertung: 1 bis 5 Punkte, eine Stimme pro Gerät – nochmals tippen ändert sie, dieselbe Zahl nimmt sie zurück. Der Farbkreis zeigt den Durchschnitt (rot = 1, dunkelgrün = 5). Gespeichert wird nur eine zufällige Geräte-Nummer, kein Name.</p>
   <p id="fontinfo"></p>
@@ -255,7 +295,7 @@ const D = Z.day, M = Z.map || {};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const NS = "http://www.w3.org/2000/svg";
-const WCOL = [["#e30003", "#fff"], ["#64dbe4", "#000"], ["#7100cb", "#fff"], ["#e4de00", "#000"], ["#e400e4", "#fff"], ["#d0c597", "#000"], ["#bc00d7", "#fff"], ["#e48420", "#000"]];   // Farben der animierten Nose-Marke (nose.ch)
+const WCOL = [["#e30003", "#fff"], ["#64dbe4", "#000"], ["#7100cb", "#fff"], ["#e4de00", "#000"], ["#e400e4", "#fff"], ["#d0c597", "#000"], ["#bc00d7", "#fff"], ["#e48420", "#000"]];   // Farben der animierten Nose-Marke (nose.ch)   // Farben der animierten Nose-Marke (nose.ch)
 const places = D.places || [];
 $("day").textContent = D.dateLabel || "";
 $("credit").textContent = M.credit || "";
@@ -343,19 +383,32 @@ for (let i = 0; i < places.length; i++) for (let j = i + 1; j < places.length; j
 for (const p of places) { if (p.kind === "trucks") continue;
   // rechts neben dem Punkt steht das Logo: solche Pins kommen direkt über den Nose-Punkt
   if (Math.hypot(p._x, p._y) < 40) { p._x = 0; p._y = -30; } }
+// Zeichen der Kategorien (Variante H): Schale = Tagesmenü, Besteck = feste Karte, Wagen = Foodtruck
+const DEFS = el("defs", {});
+DEFS.innerHTML = `<symbol id="gl-daily" viewBox="-10 -10 20 20" overflow="visible"><path d="M-6 .6h12c0 3.5-2.7 5.4-6 5.4s-6-1.9-6-5.4z" fill="currentColor"/><path d="M-2.6-1.2c-1.2-1.3 1.2-2.4 0-3.9M.4-1.2c-1.2-1.3 1.2-2.4 0-3.9M3.4-1.2c-1.2-1.3 1.2-2.4 0-3.9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></symbol>
+<symbol id="gl-fixed" viewBox="-10 -10 20 20" overflow="visible"><path d="M-2.6-5.6v4.4M-4-5.6v3.2c0 1 .6 1.6 1.4 1.6s1.4-.6 1.4-1.6v-3.2M-2.6-.8v6.4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M2.2 5.6V-5.6c1.9.8 2.7 2.8 2.5 5.4l-1.2.6v5.2z" fill="currentColor"/></symbol>
+<symbol id="gl-trucks" viewBox="-10 -10 20 20" overflow="visible"><path d="M-6.4-3.2h7.6v5.6h-7.6zM1.8-1.2h2.6l2 2.3v1.3h-4.6z" fill="currentColor"/><circle cx="-3.6" cy="3" r="1.7" fill="currentColor" stroke="var(--bgc,#fff)" stroke-width=".9"/><circle cx="3.6" cy="3" r="1.7" fill="currentColor" stroke="var(--bgc,#fff)" stroke-width=".9"/></symbol>`;
+const BADGE = {daily: ["#ffffff", "#000000"], fixed: ["#3a3a3a", "#ffffff"], trucks: ["#ffffff", "#000000"]};
+const badgeSVG = k => { const [bg, ink] = BADGE[k] || BADGE.fixed; return `<svg class="mk" viewBox="-10 -10 20 20" aria-hidden="true"><circle r="10" fill="${bg}"/><use href="#gl-${k}" x="-10" y="-10" width="20" height="20" style="color:${ink};--bgc:${bg}"/></svg>`; };
 const pinEls = {};
 for (const p of places) {
   const g = el("g", {class:"pin", tabindex:"0", role:"button", "aria-label":p.name}, gPins);
   g.dataset.kind = p.kind;
   const trucks = p.kind === "trucks";
-  el("circle", {class:"dot", cx:p._x, cy:p._y, fill: trucks ? "#000" : "#fff",
-    stroke: trucks ? "#fff" : "#000"}, g).dataset.base = trucks ? 4.2 : 6;   // Ring aussen gleich gross wie die weisse Fläche der Punkte
+  // unsichtbarer Kreis: Lage, Klickfläche und Platzbedarf für die Beschriftungen; sichtbar ist das Plättchen darüber
+  el("circle", {class:"dot", cx:p._x, cy:p._y, fill:"transparent", stroke:"none"}, g).dataset.base = 9;
+  const [bg, ink] = BADGE[p.kind] || BADGE.fixed;
+  const bd = el("g", {class:"bd"}, g), sc = el("g", {class:"sc"}, bd);
+  el("circle", {r:10, fill:bg}, sc);
+  const u = el("use", {href:"#gl-" + p.kind, x:-10, y:-10, width:20, height:20}, sc); u.style.color = ink; u.style.setProperty("--bgc", bg);
   const t = el("text", {}, g); t.textContent = p.short;
   g.addEventListener("click", e => { e.stopPropagation(); open(p.id); });
   g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(p.id); } });
   pinEls[p.id] = g;
 }
 off.parentNode.appendChild(off);   // Nose-Markierung immer zuoberst
+$("legend").innerHTML = [["daily", "Tagesmenü", "wechselt täglich"], ["fixed", "Feste Karte", "immer gleich"], ["trucks", "Foodtruck", "heute vor dem Toni-Areal"]]
+  .map(([k, a, b]) => `<span>${badgeSVG(k)}${a} <em>${b}</em></span>`).join("");
 
 // ---------- Ansicht: Start auf Nose zentriert, verschieben, zoomen
 let vb;
@@ -397,7 +450,8 @@ function apply() {
   for (const g of Object.values(pinEls)) {
     const c = g.querySelector(".dot"), t = g.querySelector("text"), b = +c.dataset.base;
     c.setAttribute("r", b * s); c.setAttribute("stroke-width", 2 * s);
-    t.setAttribute("x", +c.getAttribute("cx") + 11 * s); t.setAttribute("y", +c.getAttribute("cy") + 4 * s);
+    g.querySelector(".bd")?.setAttribute("transform", `translate(${c.getAttribute("cx")} ${c.getAttribute("cy")}) scale(${.9 * s})`);
+    t.setAttribute("x", +c.getAttribute("cx") + 15 * s); t.setAttribute("y", +c.getAttribute("cy") + 4 * s);
     t.style.fontSize = 12.5 * s + "px"; t.style.strokeWidth = 3 * s + "px";
     t.style.display = "";
   }
@@ -580,9 +634,36 @@ function open(id, center) {
   selected = id; const p = places.find(x => x.id === id); if (!p) return;
   for (const [k, g] of Object.entries(pinEls)) g.classList.toggle("sel", k === id);
   $("pop").classList.add("on"); refreshPop();
-  if (center) { vb.x = p._x - vb.w / 2 + vb.w * (innerWidth > 700 ? .12 : 0); vb.y = p._y - vb.h / 2; }
+  if (center) { glide(p._x - vb.w / 2 + vb.w * (innerWidth > 700 ? .12 : 0), p._y - vb.h / 2); return histSet(id); }
   apply();
-  try { history.replaceState(null, "", "#" + id); } catch (e) {}
+  histSet(id);
+}
+function histSet(id) { try { history.replaceState(null, "", "#" + id); } catch (e) {} }
+// Karte weich zum Ziel fahren (beschleunigen, abbremsen, 0.4 s); bei «Bewegung reduzieren» springen
+let glideRaf = 0;
+function glide(tx, ty) {
+  cancelAnimationFrame(glideRaf);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { vb.x = tx; vb.y = ty; return apply(); }
+  const x0 = vb.x, y0 = vb.y, t0 = performance.now(), T = 400;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+  const step = now => { const k = Math.min(1, (now - t0) / T), e = ease(k);
+    vb.x = x0 + (tx - x0) * e; vb.y = y0 + (ty - y0) * e; apply(); if (k < 1) glideRaf = requestAnimationFrame(step); };
+  glideRaf = requestAnimationFrame(step);
+}
+// Pfeil am Kartenrand, wenn der Punkt ausserhalb liegt
+function edgeShow(id) {
+  const e = $("edge"), d = pinEls[id]?.querySelector(".dot"); if (!d) return;
+  const m = $("mapwrap").getBoundingClientRect(), r = d.getBoundingClientRect();
+  const x = r.left + r.width / 2 - m.left, y = r.top + r.height / 2 - m.top, pad = 10;
+  if (x >= pad && x <= m.width - pad && y >= pad && y <= m.height - pad) { e.classList.remove("on"); return; }
+  const cx = m.width / 2, cy = m.height / 2, dx = x - cx, dy = y - cy;
+  const k = Math.min((m.width / 2 - 28) / Math.abs(dx || 1e-6), (m.height / 2 - 28) / Math.abs(dy || 1e-6));
+  const ex = cx + dx * k, ey = cy + dy * k, ang = Math.atan2(dy, dx) * 180 / Math.PI;
+  e.style.left = ex + "px"; e.style.top = ey + "px";
+  e.querySelector("i").style.transform = `rotate(${ang}deg)`;
+  const p = places.find(q => q.id === id); e.querySelector("span").textContent = p ? p.short : "";
+  e.style.flexDirection = dx < 0 ? "row" : "row-reverse";
+  e.classList.add("on");
 }
 function close() {
   selected = null; $("pop").classList.remove("on");
@@ -598,19 +679,38 @@ let sortBy = "walk", sortDir = 1, filter = "today";   // sortDir 1 = Standardric
 const zurich = () => { const f = new Intl.DateTimeFormat("de-CH", {timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}).formatToParts(new Date()); const g = t => f.find(x => x.type === t).value; return {day: `${g("year")}-${g("month")}-${g("day")}`, min: +g("hour") * 60 + +g("minute")}; };
 // Nach Mitternacht: zeigt die Seite noch gestern, alle 5 Minuten nachsehen und neu laden, sobald die neue Seite da ist
 setInterval(async () => {
-  if (D.date === zurich().day || document.hidden) return;
+  if (D.preview || D.date === zurich().day || document.hidden) return;
   try { const t = await (await fetch(location.href, {cache: "no-store"})).text();
     if (t.includes(`"date": "${zurich().day}"`) || t.includes(`"date":"${zurich().day}"`)) location.reload(); } catch (e) {}
 }, 5 * 60 * 1000);
 const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
-const openNow = p => { if (!p.open || !p.hours) return false; const z = zurich(); if (z.day !== D.date) return false;
+// Uhr: in der Vorschau fest 12:10 am Tag der Daten
+const clock = () => D.preview ? {day: D.date, min: 12 * 60 + 10} : zurich();
+// Status statt Zeitspanne: «offen bis 14:00», «schliesst in 20 Min.», «öffnet 11:30»
+function status(p) {
+  if (!p.open) return {t: p.status ? p.status.replace(/\.$/, "") : "heute geschlossen", c: "off"};
+  const m = (p.hours || "").match(/(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})/); const z = clock();
+  if (!m || z.day !== D.date) return {t: p.hours || "heute offen", c: ""};
+  const now = z.min, a = toMin(m[1]), b = toMin(m[2]);
+  if (now < a) return {t: `öffnet ${m[1]}`, c: ""};
+  if (now >= b) return {t: `geschlossen seit ${m[2]}`, c: "off"};
+  if (b - now <= 30) return {t: `schliesst in ${b - now} Min.`, c: "soon"};
+  return {t: `offen bis ${m[2]}`, c: "on"};
+}
+const weak = p => /Richtwert|Screenshot|Foto|Uber Eats|Just Eat|zuri\.net/i.test((p.menuNote || "") + (p.menuFrom || ""));
+const priceHTML = p => p.typPrice == null ? "" : `<span class="um">ca.</span> ${p.typPrice.toFixed(2)}<small>${weak(p) ? "Richtwert" : "CHF"}</small>`;
+const dishesOf = p => (p.dishes || []).filter(d => !d.soup && d.line !== "Buffet");
+const openNow = p => { if (!p.open || !p.hours) return false; const z = clock(); if (z.day !== D.date) return false;
   const m = p.hours.match(/(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})/); if (!m) return p.open; return z.min >= toMin(m[1]) && z.min < toMin(m[2]); };
 try { sortBy = localStorage.getItem("zm-sort") || sortBy; sortDir = +(localStorage.getItem("zm-dir") || 1) || 1; filter = localStorage.getItem("zm-filter2") || filter; } catch (e) {}
 if (filter === "daily") filter = "today";
 setInterval(() => { if (filter === "open") { renderList(); } }, 60000);
-const visible = p => filter === "all" ? true : filter === "today" ? p.open : filter === "open" ? openNow(p)
+let query = "";
+const hit = p => !query || [p.name, p.hint, p.group, ...(p.dishes || []).map(d => d.name)].join(" ").toLowerCase().includes(query);
+const visible0 = p => filter === "all" ? true : filter === "today" ? p.open : filter === "open" ? openNow(p)
   : filter === "seats" ? (p.open && p.seats !== false)
   : p.open;
+const visible = p => visible0(p) && hit(p);
 const SORT = {
   walk: (a, b) => a.walk - b.walk || a.name.localeCompare(b.name, "de"),
   name: (a, b) => a.name.localeCompare(b.name, "de"),
@@ -623,20 +723,36 @@ function renderList() {
   // Umkehren, aber Lokale ohne Preis bzw. ohne Bewertung bleiben immer am Ende
   const missing = p => (sortBy === "price" && p.typPrice == null) || (sortBy === "likes" && !nVotes(p.id));
   const vis = places.filter(visible).sort((a, b) => (missing(a) - missing(b)) || cmp(a, b) * sortDir);
-  $("count").textContent = `${vis.length} ${vis.length === 1 ? "Lokal" : "Lokale"}${filter === "today" ? " heute offen" : filter === "open" ? " jetzt offen" : ""}`;
-  $("rows").innerHTML = vis.map(p => {
-    const sub = p.kind === "fixed" ? `${p.group} · ${p.hint}` : p.kind === "trucks" && !p.status ? (p.hint || "Foodtruck vor dem Toni-Areal") : (p.status || p.dishes.filter(d => !d.soup).slice(0, 3).map(d => d.name).join(" · "));
-    const kind = [p.kind === "trucks" ? "Foodtruck" : "", p.hours].filter(Boolean).map(esc).join(" · ");
+  const isNow = p => p.kind === "trucks" || (p.kind !== "fixed" && dishesOf(p).length > 0) || (p.kind !== "fixed" && p.kind !== "trucks");
+  const now = vis.filter(isNow), fixed = vis.filter(p => !isNow(p));
+  const nD = now.filter(p => p.kind !== "trucks").length, nT = now.filter(p => p.kind === "trucks").length;
+  const rowHTML = p => {
+    const st = status(p), ds = dishesOf(p), n = nVotes(p.id);
+    let ang;
+    if (p.kind === "trucks") ang = `<span class="a1">${esc(p.hint || "Foodtruck")}</span><span class="a2">Steht heute vor dem Toni-Areal</span>`;
+    else if (p.kind !== "fixed" && ds.length) ang = `<span class="dl">${ds.slice(0, 3).map(d => `<span>${esc(d.name)}</span><i>${esc(d.price || "")}</i>`).join("")}${ds.length > 3 ? `<span class="mr">+${ds.length - 3} weitere</span>` : ""}</span>`;
+    else if (p.kind !== "fixed") ang = `<span class="a1">${esc(p.status || "Tagesmenü noch nicht online")}</span>`;
+    else ang = `<span class="a1">${esc(p.hint || "")}</span><span class="a2">${esc(p.group || "")}</span>`;
     return `<button class="row${p.open ? "" : " off"}" data-id="${esc(p.id)}">
-      <span><span class="nm">${esc(p.name)}</span><br><span class="k">${kind}</span></span>
-      <span class="sub">${esc(sub)}</span>
+      <span><span class="nm">${badgeSVG(p.kind)}${esc(p.name)}</span><br><span class="k st ${st.c}" style="padding-left:24px">${esc(st.t)}</span></span>
+      <span class="sub">${ang}</span>
       <span class="num">${p.walk} Min.<small>zu Fuss</small></span>
-      <span class="num">${p.typPrice != null ? `<span class="um">um</span> ${p.typPrice.toFixed(2)}<small>CHF</small>` : ""}</span>
-      <span class="num lk">${nVotes(p.id) ? scoreDot(p.id) : ""}</span></button>`;
-  }).join("");
-  for (const p of places) pinEls[p.id].classList.toggle("dim", !visible(p));
-  $("rows").querySelectorAll("[data-id]").forEach(b => b.addEventListener("click", () => {
-    $("mapwrap").scrollIntoView({behavior:"smooth", block:"start"}); open(b.dataset.id, true); }));
+      <span class="num">${priceHTML(p)}</span>
+      <span class="num lk">${n ? `${scoreDot(p.id)}<small>${n} ${n === 1 ? "Stimme" : "Stimmen"}</small>` : ""}</span></button>`;
+  };
+  const parts = [nD && `${nD} ${nD === 1 ? "Tagesmenü" : "Tagesmenüs"}`, nT && `${nT} ${nT === 1 ? "Foodtruck" : "Foodtrucks"}`].filter(Boolean).join(" · ");
+  // Beide Abschnitte bleiben immer stehen (auch bei der Suche), damit die Tabelle nicht springt
+  const none = `<p class="none">Keine Treffer.</p>`;
+  $("rows").innerHTML = `<div class="grp"><h3>Heute aktuell</h3><span title="${esc(parts)}">${now.length}</span></div>` + (now.length ? now.map(rowHTML).join("") : none)
+    + `<div class="grp"><h3>Feste Karte</h3><span>${fixed.length}</span></div>` + (fixed.length ? fixed.map(rowHTML).join("") : none);
+  $("count").textContent = `${vis.length} ${vis.length === 1 ? "Lokal" : "Lokale"}${filter === "today" ? " heute offen" : filter === "open" ? " jetzt offen" : ""}`;
+  for (const p of places) { pinEls[p.id].classList.toggle("dim", !visible0(p)); pinEls[p.id].classList.toggle("gone", !hit(p)); }
+  $("rows").querySelectorAll("[data-id]").forEach(b => {
+    b.addEventListener("click", () => { $("mapwrap").scrollIntoView({behavior:"smooth", block:"start"}); open(b.dataset.id, true); });
+    b.addEventListener("mouseenter", () => { pinEls[b.dataset.id]?.classList.add("hl"); edgeShow(b.dataset.id); });
+    b.addEventListener("mouseleave", () => { pinEls[b.dataset.id]?.classList.remove("hl"); $("edge").classList.remove("on"); });
+  });
+
 }
 const seg = (attr, set) => document.querySelectorAll(`[${attr}]`).forEach(b => {
   b.addEventListener("click", () => { set(b.getAttribute(attr)); sync(); renderList(); });
@@ -661,17 +777,16 @@ function sync() {
 seg("data-s", v => { sortDir = v === sortBy ? -sortDir : 1; sortBy = v; }); seg("data-f", v => filter = v);
 
 // ---------- Glücksrad
-let wMode = "open", wRot = 0, wSpin = false, wList = [], wTotal = 0;
-// Höchstens 12 Felder, sonst wird das Rad unlesbar: bei mehr Lokalen werden 12 zufällig gezogen (jedes Öffnen neu)
-const WMAX = 12;
-const wPick = () => { const all = places.filter(p => p.open && (wMode === "near" ? p.walk <= 10 : true)); wTotal = all.length;
-  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
-  return all.slice(0, WMAX).sort((a, b) => a.name.localeCompare(b.name, "de")); };
+let wMode = "open", wTop = false, wCheap = false, wRot = 0, wSpin = false, wList = [], wTotal = 0;
+// Alle passenden Lokale kommen ins Rad (keine Obergrenze mehr); «Ab 4 Punkten»: Durchschnitt mindestens 4
+const wPick = () => { const all = places.filter(p => p.open && (wMode === "near" ? p.walk < 10 : true) && (!wTop || (avg(p.id) ?? 0) >= 4) && (!wCheap || (p.typPrice != null && p.typPrice < 20))); wTotal = all.length;
+  return all.sort((a, b) => a.name.localeCompare(b.name, "de")); };
 function wDraw() {
   wList = wPick(); const n = wList.length, svg = $("wheel-svg");
   document.querySelectorAll("[data-w]").forEach(b => b.setAttribute("aria-pressed", b.dataset.w === wMode));
+  $("wheel-top").setAttribute("aria-pressed", wTop); $("wheel-cheap").setAttribute("aria-pressed", wCheap);
   $("wheel-go").disabled = n < 2;
-  if (n < 2) { svg.innerHTML = '<circle r="98" fill="#111" stroke="#333"/>'; $("wheel-res").textContent = n ? "Nur " + wList[0].name + " – da gibt's nichts zu losen." : "Gerade ist nichts offen."; return; }
+  if (n < 2) { svg.innerHTML = '<circle r="98" fill="#111" stroke="#333"/>'; $("wheel-res").textContent = n ? "Nur " + wList[0].name + " – da gibt's nichts zu losen." : (wTop || wCheap) ? "Kein offenes Lokal passt zu dieser Auswahl." : "Gerade ist nichts offen."; return; }
   const a = 2 * Math.PI / n, pt = t => `${(98 * Math.sin(t)).toFixed(2)} ${(-98 * Math.cos(t)).toFixed(2)}`;
   const fs = Math.max(7, Math.min(11, 150 / n));
   // eine Schriftgrösse für alle Felder: so gross, dass auch der längste Name zwischen Nabe und Rand passt
@@ -683,8 +798,7 @@ function wDraw() {
     return `<path d="M0 0L${pt(i * a)}A98 98 0 ${a > Math.PI ? 1 : 0} 1 ${pt((i + 1) * a)}Z" fill="${c}" stroke="#000" stroke-width=".8"/>`
       + `<text transform="${mid > 180 ? `rotate(${(mid + 90).toFixed(2)}) translate(-92 0)` : `rotate(${(mid - 90).toFixed(2)}) translate(92 0)`}" text-anchor="${mid > 180 ? "start" : "end"}" dominant-baseline="middle" fill="${ink}" font-size="${fsAll.toFixed(1)}" font-weight="600" letter-spacing=".2">${esc(nm)}</text>`;
   }).join("") + '<circle r="98" fill="none" stroke="#fff" stroke-width="1.5"/>';
-  $("wheel-new").hidden = wTotal <= n;
-  $("wheel-res").textContent = n + " Lokale im Rad" + (wTotal > n ? ` (zufällig aus ${wTotal})` : "") + ".";
+  $("wheel-res").textContent = n + " Lokale im Rad.";
 }
 function wOpen() { wDraw(); $("wheel").classList.add("on"); $("wheel-go").focus(); }
 function wClose() { $("wheel").classList.remove("on"); $("spinbtn").focus(); }
@@ -709,6 +823,8 @@ $("wheel-go").addEventListener("click", wGo);
 $("wheel-new").addEventListener("click", () => { if (!wSpin) wDraw(); });
 $("wheel").addEventListener("click", e => { if (e.target.id === "wheel") wClose(); });
 document.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => { if (!wSpin) { wMode = b.dataset.w; wDraw(); } }));
+$("wheel-top").addEventListener("click", () => { if (!wSpin) { wTop = !wTop; wDraw(); } });
+$("wheel-cheap").addEventListener("click", () => { if (!wSpin) { wCheap = !wCheap; wDraw(); } });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("wheel").classList.contains("on")) wClose(); });
 // Welche Schrift ist aktiv? (lokal installierte Helvetica Neue LT Pro oder Ersatzschrift)
 (async () => {
@@ -716,6 +832,17 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && $("wheel")
   try { await document.fonts.load('300 16px "Nose Helvetica"'); ok = [...document.fonts].some(f => f.family.replace(/"/g, "") === "Nose Helvetica" && f.status === "loaded"); } catch (e) {}
   $("fontinfo").textContent = ok ? "Schrift: Helvetica Neue LT Pro (auf diesem Gerät installiert)." : "Schrift: Ersatzschrift (Helvetica Neue LT Pro ist auf diesem Gerät nicht installiert oder nicht freigegeben).";
 })();
+for (const [id, g] of Object.entries(pinEls)) {
+  g.addEventListener("mouseenter", () => document.querySelector(`.row[data-id="${CSS.escape(id)}"]`)?.classList.add("hl"));
+  g.addEventListener("mouseleave", () => document.querySelector(`.row[data-id="${CSS.escape(id)}"]`)?.classList.remove("hl"));
+}
+$("q").addEventListener("input", e => {
+  const r = $("rows"), q = e.target.value.trim().toLowerCase();
+  if (q && !query) r.style.minHeight = r.offsetHeight + "px";   // Höhe halten: die Seite darunter rutscht nicht nach
+  if (!q) r.style.minHeight = "";
+  query = q; renderList();
+});
+if (D.preview) { const n = document.createElement("div"); n.className = "prevnote"; n.textContent = `Vorschau · Daten vom ${D.dateLabel}, Uhrzeit 12:10 angenommen`; document.body.prepend(n); }
 sync(); home(); renderList();
 const h = decodeURIComponent(location.hash.slice(1));
 if (places.some(p => p.id === h)) open(h, true);
