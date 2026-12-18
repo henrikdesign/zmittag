@@ -1650,5 +1650,349 @@
     ]
    ]
   ]
+ },
+ "Himalaya Burger & Co.": {
+  "source": "https://www.himalaya-burger.com/",
+  "as_of": "2026-12-18",
+  "from": "Bestellseite des Lokals, als Screenshot übermittelt",
+  "sections": [
+   [
+    "Himalaya Burger",
+    [
+     [
+      "Himalaya Burger Classic",
+      "Gedämpftes Bun mit Schweizer Rind, regionales Gemüse",
+      18.5,
+      ""
+     ],
+     [
+      "Himalaya Burger Premium",
+      "mit Schweizer Entrecôte und Trüffel",
+      23.5,
+      ""
+     ],
+     [
+      "Himalaya Burger «Green Tara»",
+      "Bio-Tofu, Shiitake, Gemüse",
+      17.5,
+      "vegan"
+     ],
+     [
+      "Himalaya Burger Classic Combo",
+      "mit Fries und Hausalat",
+      27.5,
+      ""
+     ],
+     [
+      "Himalaya Burger Premium Combo",
+      "mit Fries und Hausalat",
+      34.0,
+      ""
+     ],
+     [
+      "Himalaya Burger «Green Tara» Combo",
+      "mit Fries und Hausalat",
+      26.5,
+      "vegan"
+     ]
+    ]
+   ],
+   [
+    "Momo-Licious",
+    [
+     [
+      "Momo-Licious Classic (10 Stück)",
+      "Tibetische Dumplings mit Schweizer Rind, Chili-, Joghurt- und Sojasauce",
+      27.0,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Sides",
+    [
+     [
+      "Signature Fries",
+      "",
+      7.0,
+      ""
+     ],
+     [
+      "House Salad",
+      "",
+      7.0,
+      ""
+     ],
+     [
+      "Rice Bowl",
+      "Jasminreis",
+      4.5,
+      "vegan"
+     ]
+    ]
+   ]
+  ]
+ },
+ "Antonio": {
+  "source": "https://www.pizzeria-antonio.ch/speisekarten",
+  "as_of": "2026-12-18",
+  "sections": [
+   [
+    "Pizza",
+    [
+     [
+      "Margherita",
+      "",
+      17,
+      ""
+     ],
+     [
+      "Diavolo",
+      "",
+      20,
+      ""
+     ],
+     [
+      "Funghi",
+      "",
+      21,
+      ""
+     ],
+     [
+      "Gorgonzola",
+      "",
+      21,
+      ""
+     ],
+     [
+      "Milano",
+      "",
+      21,
+      ""
+     ],
+     [
+      "Prosciutto",
+      "",
+      21,
+      ""
+     ],
+     [
+      "Napoli",
+      "",
+      22,
+      ""
+     ],
+     [
+      "Calabrese",
+      "",
+      23,
+      ""
+     ],
+     [
+      "Fiorentina",
+      "",
+      23,
+      ""
+     ],
+     [
+      "Kristina",
+      "",
+      23,
+      ""
+     ],
+     [
+      "Prosciutto e Funghi",
+      "",
+      23,
+      ""
+     ],
+     [
+      "Tonno",
+      "",
+      23,
+      ""
+     ],
+     [
+      "Parma",
+      "",
+      24,
+      ""
+     ],
+     [
+      "Quattro Formaggi",
+      "",
+      24,
+      ""
+     ],
+     [
+      "Vegi",
+      "",
+      24,
+      ""
+     ],
+     [
+      "Antonio",
+      "",
+      25,
+      ""
+     ],
+     [
+      "Calzone",
+      "",
+      25,
+      ""
+     ],
+     [
+      "Padrone",
+      "",
+      25,
+      ""
+     ],
+     [
+      "Pollaia",
+      "",
+      25,
+      ""
+     ],
+     [
+      "Quattro Stagioni",
+      "",
+      25,
+      ""
+     ],
+     [
+      "Siciliana",
+      "",
+      25,
+      ""
+     ],
+     [
+      "Caterina",
+      "",
+      26,
+      ""
+     ],
+     [
+      "Emiliana",
+      "",
+      27,
+      ""
+     ],
+     [
+      "Bresaola",
+      "",
+      28,
+      ""
+     ],
+     [
+      "Vittorio",
+      "",
+      28,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Pasta",
+    [
+     [
+      "Cecatelli Pomodoro",
+      "",
+      18,
+      ""
+     ],
+     [
+      "Cecatelli Arrabbiata",
+      "",
+      19,
+      ""
+     ],
+     [
+      "Cecatelli Carbonara",
+      "",
+      24,
+      ""
+     ],
+     [
+      "Tagliatelle al Ragù",
+      "",
+      25,
+      ""
+     ],
+     [
+      "Delizia",
+      "",
+      25,
+      ""
+     ]
+    ]
+   ]
+  ]
+ },
+ "Deliz Asia": {
+  "source": "",
+  "as_of": "2026-12-18",
+  "from": "Foto des Foodtruck-Standes, übermittelt",
+  "note": "Nur Richtwert: Aufnahmedatum des Fotos unbekannt; Gerichte mit Reis oder Garlic-Naan.",
+  "sections": [
+   [
+    "Hauptgerichte",
+    [
+     [
+      "Butter Chicken",
+      "mit Reis oder Garlic-Naan",
+      17.0,
+      ""
+     ],
+     [
+      "Butter Paneer",
+      "vegetarisch, mit Reis oder Garlic-Naan",
+      17.0,
+      "veg"
+     ],
+     [
+      "Lamm Tikka Masala",
+      "mit Reis oder Garlic-Naan",
+      18.0,
+      ""
+     ],
+     [
+      "Kottu Rotti",
+      "Poulet oder Vegi; Lamm und Rind 18.00",
+      17.0,
+      ""
+     ],
+     [
+      "Crispy Sesame Chicken",
+      "mit Kokosreis",
+      17.0,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Snacks",
+    [
+     [
+      "Jumbo-Rollen",
+      "Lamm oder Vegi, Portion",
+      9.0,
+      ""
+     ],
+     [
+      "Samosa",
+      "Portion",
+      9.0,
+      ""
+     ],
+     [
+      "Garlic-Naan",
+      "Portion",
+      8.0,
+      ""
+     ]
+    ]
+   ]
+  ]
  }
 }

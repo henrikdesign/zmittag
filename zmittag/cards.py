@@ -193,7 +193,7 @@ def card_kompakt(days: list[VenueDay], weather: Optional[dict] = None) -> dict:
     d = days[0].day
     body = _header(d, "Was es heute rund ums Toni-Areal gibt") + _weather_blocks(weather)
     for vd in days:
-        if vd.venue_id in ("foodtrucks", "naanu"):   # naanu: Platz im 28-KB-Limit; steht auf der Website
+        if vd.venue_id in ("foodtrucks", "naanu", "roots"):   # naanu: Platz im 28-KB-Limit; steht auf der Website
             continue
         c = {"type": "Container", "spacing": "Medium", "separator": True,
              "items": [_txt(_venue_title(vd), spacing="None")]}
@@ -353,7 +353,15 @@ def card_lust(days: list[VenueDay], weather: Optional[dict] = None) -> dict:
     return _card(body, _actions(days), summary(days))
 
 
-DESIGNS = {"kompakt": card_kompakt, "schaufenster": card_schaufenster, "lust": card_lust}
+# Nur auf der Website (Teams-Karten bleiben im 28-KB-Limit und brauchen keinen Preis pro Gericht)
+WEB_ONLY = ("naanu", "roots")
+
+
+def _teams(f):
+    return lambda days, weather=None: f([v for v in days if v.venue_id not in WEB_ONLY], weather)
+
+
+DESIGNS = {"kompakt": _teams(card_kompakt), "schaufenster": _teams(card_schaufenster), "lust": _teams(card_lust)}
 
 
 def teams_message(card: dict) -> dict:

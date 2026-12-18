@@ -93,7 +93,6 @@ def test_every_place_has_a_web_link(fake_web):
     assert all(p["web"].startswith("http") for p in ps)
     by = {p["id"]: p for p in ps}
     assert by["fx-bills-burger"]["web"] == "https://www.billsburger.ch/" and not by["fx-bills-burger"]["webMaps"]
-    assert by["fx-antonio"]["webMaps"] and "query_place_id=" in by["fx-antonio"]["web"]
 
 
 def test_no_emojis_anywhere(fake_web):

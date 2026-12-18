@@ -141,7 +141,7 @@ def build_data(days: list[VenueDay], d: date,
             "open": bool(vd.open and vd.ok), "hours": vd.hours,
             "status": ("" if vd.ok else "Menü konnte heute nicht gelesen werden.")
                       or ("" if vd.open else (vd.note if vd.note.startswith("Heute") else "Heute geschlossen.")),
-            "note": vd.note if vd.venue_id in ("topolino", "viadukt", "westhive", "naanu") else "",
+            "note": vd.note if vd.venue_id in ("topolino", "viadukt", "westhive", "naanu", "roots") else "",
             "source": vd.source_url, "route": v.route if v.place_id else None,
             "dishes": [_dish(x, image) for x in vd.dishes] if vd.ok else [],
             **_price_stats(_daily_prices(vd.dishes) if vd.ok and vd.open else []),

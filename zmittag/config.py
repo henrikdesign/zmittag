@@ -68,6 +68,8 @@ HOURS = {
     # Westhive Kitchen Hardturm (neben Nose): warme Küche Mo–Fr 11:30–14:00 (westhive.com)
     "westhive": Hours(weekly=_week("11:30-14:00", "11:30-14:00")),
     # naanu: Mo–Fr 10.00–14.00 (naanu.ch), Betriebsferien 21.12.2026–3.1.2027; Mittagsmenü täglich auf der Startseite
+    # Roots Kitchen (On Labs): Mo–Fr 11.30–14.00 (rootsandfriends.com), zu 21.–23.12.2026
+    "roots": Hours(weekly=_week("11:30-14:00", "11:30-14:00"), closed=[(date(2026, 12, 21), date(2026, 12, 23))]),
     "naanu": Hours(weekly=_week("10:00-14:00", "10:00-14:00"), closed=[(date(2026, 12, 21), date(2027, 1, 3))]),
     # Foodtrucks vor dem Toni-Areal: werktags 11:30–13:30, nur während des Semesters.
     "foodtrucks": Hours(
@@ -110,6 +112,7 @@ VENUES = [
     Venue("topolino", "Migros Topolino", "Topolino", "", "ChIJ52NUNUgKkEcRTJagh3J3bLo", url="https://www.betriebsrestaurants-migros.ch/landingpages/topolino/info-menueplan"),
     Venue("viadukt", "Restaurant Viadukt", "Viadukt", "", "ChIJ83nLYxUKkEcRZjj6fpa85JQ", url="https://www.restaurant-viadukt.ch/"),
     Venue("westhive", "Westhive Kitchen", "Westhive", "", "ChIJZ8UC5loLkEcR72jSjfJkqXg", url="https://www.westhive.com/de/eat-drink/westhive-kitchen-zuerich-hardturm/"),
+    Venue("roots", "Roots Kitchen", "Roots Kitchen", "", "ChIJf7Wo8NQLkEcRJDAvFiJsHSo", url="https://rootsandfriends.com/food/RootsKitchen"),
     Venue("naanu", "naanu", "naanu", "", "ChIJ0YuoUEgKkEcRpI39OaBrBYg", url="https://naanu.ch/"),
     Venue("foodtrucks", "Foodtrucks Toni-Areal", "Foodtrucks", "", url="https://www.zhdk.ch/campustoniareal/gastronomie"),
 ]
@@ -160,7 +163,8 @@ FIXED = [
           Hours(_days("0-4 11:00-14:00"), closed=[XMAS]), url="https://www.billsburger.ch/"),
     Fixed("Burgermeister", "burger", "Escher Wyss", "ChIJl_roH6ILkEcRlO0VYUmaVNc", Hours(_days("0-6 11:00-22:30")), url="https://burger-meister.ch/"),
     Fixed("Wurst & Moritz", "burger", "Currywurst", "ChIJFWaUMkAKkEcRsn-E7jkauPE", Hours(_days("0-6 11:00-22:00")), url="https://www.wurstundmoritz.com/"),
-    Fixed("Spoon Hardturm", "asia", "Thai", "ChIJfeIrE5wLkEcRmw2Y_GBO3Zs", Hours(_days("0-4 11:00-14:00"))),
+    Fixed("Spoon Hardturm", "asia", "Thai", "ChIJfeIrE5wLkEcRmw2Y_GBO3Zs", Hours(_days("0-4 11:00-14:00")),
+          url="https://www.spoonthaikitchen.ch/hardturm"),
     Fixed("Banh Mi", "asia", "Vietnam, Limmatstr.", "ChIJxZuHJmsKkEcRA_DAbMyzTfc", Hours(_days("0-4 11:30-14:00")), url="https://limmatladen.ch/"),
     Fixed("kaisin.", "asia", "Poke Bowls", "ChIJO4AORB0LkEcRnW8vk-9TTmI", Hours(_days("0-4 11:30-20:00")), url="https://kaisin.ch/"),
     # Ergänzt am 18.12.2026 (Hinweis von Henrik); Zeiten: Peking Garden und Bibim Shack laut zuri.net, Tacos Plaza laut eigener Website
@@ -172,7 +176,8 @@ FIXED = [
           Hours({**_days("0-3 11:00-21:15"), **_days("4-5 11:00-22:15"), **_days("6-6 11:00-21:15")}),
           url="https://www.tacos-plaza-zuerich.ch/"),
     Fixed("Kitchen Republic", "asia", "Fusion, Sushi", "ChIJD3RIGEAKkEcR5sp9CoR-nEo", Hours(_days("0-6 11:00-22:00")), url="https://www.kitchen-republic.ch/de/zuerich-west"),
-    Fixed("Antonio", "italia", "Pizza", "ChIJzb62DEYKkEcR5rMrCOUTefE", Hours(_days("0-4 11:30-14:00"))),
+    Fixed("Antonio", "italia", "Pizza", "ChIJzb62DEYKkEcR5rMrCOUTefE", Hours(_days("0-4 11:30-14:00")),
+          url="https://www.pizzeria-antonio.ch/"),
     Fixed("Ribelli", "italia", "im 25hours", "ChIJn1qbYEgKkEcR653mMljM7mE", Hours(_days("0-6 12:00-23:00")), url="https://25hours-hotels.com/en/restaurants-bars/zurich/ribelli"),
     Fixed("anne.", "meze", "türkische Mezze", "ChIJJ8vkfLALkEcRUinUWkZR7K4", Hours(_days("0-4 11:30-13:30")),
           url="http://www.anne-kueche.ch/"),  # leitet auf instagram.com/anne.kueche weiter
@@ -188,15 +193,13 @@ FIXED = [
           Hours(_days("0-4 11:45-13:45"), closed=[(date(2026, 12, 24), date(2026, 12, 27)), (date(2026, 12, 31), date(2027, 1, 3))]),
           changing=True, url="https://www.les-halles.ch/"),
     Fixed("Lunch 5", "kantine", "3 Menüs, Salatbar", "ChIJi4RU80YKkEcRh9Gjomisv8U", Hours(_days("0-4 07:00-15:00")), url="https://www.lunch-5.ch/"),
-    Fixed("Roots Kitchen", "kantine", "vegan, Tagesmenü & Salatbuffet", "ChIJf7Wo8NQLkEcRJDAvFiJsHSo",
-          Hours(_days("0-4 11:30-14:00"), closed=[(date(2026, 12, 21), date(2026, 12, 23))]), changing=True),
     Fixed("Kantine Bom e Belli", "kantine", "3 Tagesmenüs", "ChIJo3J7mT8KkEcR8zeO07QoZyc", Hours(_days("0-4 11:30-14:00")),
           url="https://www.zuerich.com/de/besuchen/restaurants/restaurant-kantine"),
     Fixed("Salotto", "kantine", "Lunch-Café, wechselnde Karte", "ChIJneRPrUgKkEcR9NRDJrOewEA",
           Hours(_days("0-4 10:00-15:00")), changing=True, url="https://salotto-zurich.com/"),
     Fixed("Quartier5", "italia", "Pizza, Grill", "ChIJcU_qIQALkEcRrwhQ8Ss_Cw0", Hours(_days("0-4 11:30-14:30")), url="https://quartier5.ch/"),
     Fixed("Himalaya Burger & Co.", "burger", "tibetische Burger, Momos", "ChIJ1di50y0LkEcRHGxa2sUQyGQ",
-          Hours(_days("0-4 10:00-20:00"))),
+          Hours(_days("0-4 10:00-20:00")), url="https://www.himalaya-burger.com/"),
     Fixed("Route twenty-six", "andere", "Steakhouse im Sheraton", "ChIJxXD7ZEgKkEcR1f3dtFZLpqo",
           Hours(_days("0-4 11:30-14:00") | _days("5-6 12:00-14:00")), url="https://www.marriott.com/de/hotels/zrhzs-sheraton-zurich-hotel/dining/"),
     # Puls 5, Giessereistrasse 18 – Lokale und Mittagszeiten laut puls5.ch/restaurants
@@ -252,7 +255,7 @@ FOODTRUCK_FOOD = {
 FOODTRUCK_URLS = {
     "Ada Lokma": "https://ada-lokma.ch/",
     "Deliz Asia": "https://deliz-asia.business.site/",
-    "El Turpial": "https://www.craftplaces.com/de/details/profil/el-turpial",
+    "El Turpial": "https://www.elturpial.ch/",
     "Hungry Pita": "https://www.hungrypita.ch/",
     "Lamu Momo": "https://lamumomo.ch/",
     "Lobsang Momos": "https://lobsangmomos.ch/lobsangmomos/",
@@ -280,7 +283,7 @@ COORDS = {
     "Antonio": (47.3929430, 8.5134789), "Ribelli": (47.3910551, 8.5098308),
     "anne.": (47.3889005, 8.5266568), "Markthalle": (47.3875900, 8.5260717),
     "les halles": (47.3878294, 8.5186164), "Lunch 5": (47.3920150, 8.5150050),
-    "Roots Kitchen": (47.3923227, 8.5103773), "Kantine Bom e Belli": (47.3867205, 8.5206275),
+    "roots": (47.3923227, 8.5103773), "Kantine Bom e Belli": (47.3867205, 8.5206275),
     "westhive": (47.3933493, 8.5121607),
     "Salotto": (47.393454, 8.511219), "Quartier5": (47.3939462, 8.5130885),
     "Himalaya Burger & Co.": (47.3922255, 8.5126895), "Route twenty-six": (47.3904831, 8.5101754),
@@ -334,7 +337,7 @@ _WALK_M = {
     "The Bagel Shop": 1613,
     "les halles": 1174,
     "Lunch 5": 486,
-    "Roots Kitchen": 140,
+    "roots": 140,
     "Kantine Bom e Belli": 1380,
     "westhive": 128,
     "Salotto": 52, "Quartier5": 229, "Himalaya Burger & Co.": 288, "Route twenty-six": 463,

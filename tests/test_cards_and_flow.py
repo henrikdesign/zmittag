@@ -51,7 +51,7 @@ def days(fake_web):
 
 def test_collect_all_sources(days):
     by = {v.venue_id: v for v in days}
-    assert [v.venue_id for v in days] == ["molki", "tonino", "topolino", "viadukt", "westhive", "naanu", "foodtrucks"]
+    assert [v.venue_id for v in days] == ["molki", "tonino", "topolino", "viadukt", "westhive", "roots", "naanu", "foodtrucks"]
     assert all(v.ok for v in days), [v.error for v in days]
     assert len(by["molki"].dishes) == 4 and by["molki"].hours == "11:00–14:00"
     assert len(by["tonino"].dishes) == 4
@@ -68,7 +68,7 @@ def test_designs_are_valid(days, design):
     size = check_card(card)
     text = json.dumps(card, ensure_ascii=False)
     for must in ("Käsegnocchi", "Casarecce", "Lachsfilet", "Weissweinrisotto", "Donnerstag, 17. Dezember",
-                 "Immer da", "Bill's Burger", "Wurst & Moritz", "Banh Mi", "naanu", "Spoon Hardturm"):
+                 "Immer da", "Bill's Burger", "Wurst & Moritz", "Banh Mi", "Spoon Hardturm"):
         assert must in text, f"{design}: {must} fehlt"
     print(design, size, "Bytes")
 
@@ -179,9 +179,9 @@ def test_lust_puts_unknown_dishes_aside(days):
 def test_fixed_block_respects_hours():
     from datetime import date
     thu = json.dumps(cards.fixed_block(date(2026, 12, 17)), ensure_ascii=False)
-    assert "Bill's Burger" in thu and "Roots Kitchen" in thu
+    assert "Bill's Burger" in thu
     mon = json.dumps(cards.fixed_block(date(2026, 12, 21)), ensure_ascii=False)
-    assert "Bill's Burger" not in mon and "Roots Kitchen" not in mon   # 21.–23.12. zu
+    assert "Bill's Burger" not in mon   # 21.–23.12. zu
     assert "Wurst & Moritz" in mon
     sat = json.dumps(cards.fixed_block(date(2026, 12, 19)), ensure_ascii=False)
     assert "Spoon" not in sat and "Burgermeister" in sat
