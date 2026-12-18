@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 import re
 import math
+import os
 import unicodedata
 from datetime import date
 from pathlib import Path
@@ -145,6 +146,8 @@ def build_data(days: list[VenueDay], d: date,
         })
     return {
         "date": d.isoformat(), "dateLabel": cards.de_date(d),
+        # wer die Seite gebaut hat: "schedule" (täglicher Lauf) oder "manual" – der Zeitplan prüft das
+        "run": os.environ.get("ZMITTAG_RUN", "manual"),
         "office": {"lat": OFFICE_LATLNG[0], "lng": OFFICE_LATLNG[1], "label": "Nose"},
         "places": places, "weather": weather,
     }

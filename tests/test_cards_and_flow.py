@@ -196,3 +196,18 @@ def test_viadukt_not_used_for_another_week(fake_web):
     days = collect(date(2026, 12, 21), *fake_web, today=THU)
     vd = next(v for v in days if v.venue_id == "viadukt")
     assert vd.open is False and vd.dishes == [] and "Woche" in vd.note
+
+
+def test_once_per_day_reads_live_page(monkeypatch):
+    from datetime import date
+    from zmittag import __main__ as m
+    today = date(2026, 12, 18)
+    monkeypatch.setattr(m, "_get_text", lambda url: '{"date": "2026-12-18", "run": "schedule"}')
+    assert m._already_ran_today("u", today) is True
+    monkeypatch.setattr(m, "_get_text", lambda url: '{"date": "2026-12-18", "run": "manual"}')
+    assert m._already_ran_today("u", today) is False      # ein Test-Build ersetzt den Tageslauf nicht
+    monkeypatch.setattr(m, "_get_text", lambda url: '{"date": "2026-12-17", "run": "schedule"}')
+    assert m._already_ran_today("u", today) is False
+    def boom(url): raise OSError("offline")
+    monkeypatch.setattr(m, "_get_text", boom)
+    assert m._already_ran_today("u", today) is False      # im Zweifel laufen

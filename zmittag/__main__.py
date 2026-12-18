@@ -11,8 +11,9 @@ import argparse
 import json
 import logging
 import os
+import re
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, time
 from zoneinfo import ZoneInfo
 
 import requests
@@ -46,12 +47,23 @@ def main(argv=None) -> int:
     ap.add_argument("--site", help="interaktive Karten-Seite in diesen Ordner schreiben (index.html)")
     ap.add_argument("--no-post", action="store_true", help="nur Seite bauen, nichts in Teams posten")
     ap.add_argument("--only-at", help="nur senden, wenn es in Zürich gerade diese Stunde ist (z. B. 11) – für Sommer/Winterzeit")
+    ap.add_argument("--window", help="Zeitfenster in Zürich, z. B. 11:00-13:00: nur darin laufen (GitHub startet geplante Läufe oft verspätet)")
+    ap.add_argument("--once-per-day", metavar="URL",
+                    help="nicht laufen, wenn die Seite unter URL heute schon vom täglichen Lauf gebaut wurde")
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 
     now = datetime.now(TZ)
     if a.only_at and now.hour != int(a.only_at):
         logging.info("Nicht %s Uhr in Zürich (jetzt %s) – nichts zu tun.", a.only_at, now.strftime("%H:%M"))
+        return 0
+    if a.window:
+        lo, hi = (time.fromisoformat(x) for x in a.window.split("-"))
+        if not (lo <= now.time() <= hi):
+            logging.info("Ausserhalb %s (jetzt %s) – nichts zu tun.", a.window, now.strftime("%H:%M"))
+            return 0
+    if a.once_per_day and _already_ran_today(a.once_per_day, now.date()):
+        logging.info("Heute schon gelaufen (%s) – nichts zu tun.", a.once_per_day)
         return 0
     d = a.date or now.date()
     if d.weekday() >= 5:
@@ -96,12 +108,25 @@ def main(argv=None) -> int:
 
     url = os.environ.get("TEAMS_WEBHOOK_URL")
     if not url:
-        logging.error("TEAMS_WEBHOOK_URL fehlt.")
-        return 2
+        # Seite trotzdem veröffentlichen; nur der Teams-Post fällt weg
+        logging.warning("TEAMS_WEBHOOK_URL fehlt – kein Teams-Post, nur die Seite.")
+        return 0
     teams.post(url, msg)
     logging.info("Gepostet (%s, %d Bytes).", a.design, size)
     _alert_if_errors(days)
     return 0
+
+
+def _already_ran_today(url: str, today: date) -> bool:
+    """Steht auf der veröffentlichten Seite schon das heutige Datum aus dem täglichen Lauf?
+    Im Zweifel (Seite nicht erreichbar) lieber laufen."""
+    try:
+        page = _get_text(url)
+    except Exception as e:  # noqa: BLE001
+        logging.warning("Seite %s nicht lesbar (%s) – laufe trotzdem.", url, e)
+        return False
+    return (re.search(r'"date":\s*"%s"' % today.isoformat(), page) is not None
+            and re.search(r'"run":\s*"schedule"', page) is not None)
 
 
 def _alert_if_errors(days) -> None:

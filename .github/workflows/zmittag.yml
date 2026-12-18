@@ -4,8 +4,10 @@ on:
   schedule:
     # GitHub rechnet in UTC. Zwei Zeiten, damit es im Sommer UND im Winter 11:15 in Zürich ist;
     # --only-at 11 lässt jeweils nur den passenden Lauf arbeiten.
-    - cron: "15 9 * * 1-5"    # Sommerzeit: 11:15 Zürich
-    - cron: "15 10 * * 1-5"   # Winterzeit: 11:15 Zürich
+    # GitHub startet geplante Läufe oft 30–60 Minuten zu spät. Darum mehrere Versuche;
+    # der erste im Fenster 11:00–13:00 Zürich baut und postet, die übrigen merken das und tun nichts.
+    # (UTC: deckt Sommer- und Winterzeit ab)
+    - cron: "5,25,45 9-11 * * 1-5"
   workflow_dispatch:
     inputs:
       design:
@@ -45,7 +47,10 @@ jobs:
           ZMITTAG_SITE_URL: ${{ vars.ZMITTAG_SITE_URL }}
         run: |
           ARGS="--out card.json --site public"
-          if [ "${{ github.event_name }}" = "schedule" ]; then ARGS="$ARGS --only-at 11"; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            ARGS="$ARGS --window 11:00-13:00 --once-per-day https://henrikdesign.github.io/zmittag/"
+            export ZMITTAG_RUN=schedule
+          fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           python -m zmittag $ARGS
           # Nur wenn heute wirklich eine Seite entstanden ist, wird sie veröffentlicht
