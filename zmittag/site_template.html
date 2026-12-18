@@ -171,7 +171,7 @@ a{color:inherit}
   <button class="x" id="wheel-x" type="button" aria-label="Schliessen">×</button>
   <div class="wheel-stage"><svg class="w" id="wheel-svg" viewBox="-100 -100 200 200" aria-hidden="true"></svg><div class="ptr"></div><button class="hub" id="wheel-go" type="button">Drehen</button></div>
   <div class="wheel-opts" role="group" aria-label="Was kommt aufs Rad">
-   <button type="button" data-w="open">Alle offenen</button><button type="button" data-w="near">Unter 10 Min.</button><button type="button" id="wheel-top" aria-pressed="false">Ab 4 Punkten</button><button type="button" id="wheel-cheap" aria-pressed="false" title="Typischer Preis eines Hauptgerichts unter 20 CHF; Lokale ohne Preisangabe fallen weg">Unter 20 CHF</button><button type="button" id="wheel-new" hidden>Neu mischen</button>
+   <button type="button" data-w="open">Alle offenen</button><button type="button" data-w="near">Unter 10 Min.</button><button type="button" id="wheel-cheap" aria-pressed="false" title="Typischer Preis eines Hauptgerichts unter 20 CHF; Lokale ohne Preisangabe fallen weg">Unter 20 CHF</button><button type="button" id="wheel-new" hidden>Neu mischen</button>
   </div>
   <div class="wheel-res" id="wheel-res" aria-live="polite"></div>
  </div>
@@ -220,7 +220,7 @@ a{color:inherit}
 .listwrap{--cols:repeat(12,minmax(0,1fr))}
 .row{display:grid;grid-template-columns:var(--cols);gap:0 var(--g);align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 0;min-height:72px}
 .row>:nth-child(1),.rowhead>:nth-child(1){grid-column:span 3}.row>:nth-child(2),.rowhead>:nth-child(2){grid-column:span 5}
-.row>:nth-child(3),.rowhead>:nth-child(3){grid-column:span 2}.row>:nth-child(4),.rowhead>:nth-child(4){grid-column:span 1}.row>:nth-child(5),.rowhead>:nth-child(5){grid-column:span 1}
+.row>:nth-child(3),.rowhead>:nth-child(3){grid-column:span 2}.row>:nth-child(4),.rowhead>:nth-child(4){grid-column:span 2}
 .row.hl .nm{color:var(--red)}
 .row .a1{display:block;font-size:15px;line-height:24px;color:var(--ink)}
 .row .a2{display:block;font-size:13px;line-height:16px;color:var(--sub)}
@@ -277,14 +277,12 @@ a{color:inherit}
   <span class="hsub">Angebot</span>
   <button id="s-walk" data-s="walk" class="r">Gehzeit</button>
   <button id="s-price" data-s="price" class="r" title="Typischer Preis eines Hauptgerichts (Median der Karte bzw. der heutigen Menüs)">Preis</button>
-  <button id="s-likes" data-s="likes" class="r" data-short="Punkte">Bewertung</button>
  </div>
  <div class="rows" id="rows"></div>
  <p class="foot" id="foot">Angaben ohne Gewähr – massgebend ist das Angebot vor Ort.</p>
  <details class="more"><summary>Wie funktioniert das?</summary>
   <p>Preise in CHF (Mensen: Preis für Externe), „ca.“ = typischer Preis eines Hauptgerichts (Median); „Richtwert“ = Preis aus älterer oder indirekter Quelle. Speisekarten stammen von den Websites der Lokale (Stand im Fenster). „Mit Sitzplätzen“ blendet reine Take-aways und Foodtrucks aus.</p>
   <p>Gehzeit: Fussweg ab Nose, berechnet mit einem Routenplaner auf OpenStreetMap-Daten. Wetter: Open-Meteo, 11–14 Uhr; Klick aufs Wetter öffnet MeteoSchweiz.</p>
-  <p>Bewertung: 1 bis 5 Punkte, eine Stimme pro Gerät – nochmals tippen ändert sie, dieselbe Zahl nimmt sie zurück. Der Farbkreis zeigt den Durchschnitt (rot = 1, dunkelgrün = 5). Gespeichert wird nur eine zufällige Geräte-Nummer, kein Name.</p>
   <p id="fontinfo"></p>
  </details>
 </section>
@@ -583,7 +581,7 @@ async function vote(id, v) {
   } else localAgg();
   renderList(); refreshPop();
 }
-connect();
+// connect();   // Bewertung entfernt – siehe Zweig «mit-bewertung»
 
 // ---------- Popup
 let selected = null;
@@ -614,7 +612,7 @@ function popHTML(p) {
   else body = `<p class="closed">Speisekarte noch nicht erfasst.</p>`;
   return `<button class="x" id="popX" aria-label="Schliessen">×</button><h2 id="popTitle">${esc(p.name)}</h2><div class="meta">${meta}</div><div class="body" tabindex="-1">${body}
    ${p.note ? `<div class="d" style="font-size:12px;color:#888;margin:6px 0 10px">${esc(p.note)}</div>` : ""}</div>
-   <div class="acts">${p.status ? "" : votesHTML(p.id)}
+   <div class="acts">
    ${p.route ? `<a href="${esc(p.route)}" target="_blank" rel="noopener">Fussweg ab Nose</a>` : ""}
    ${p.web ? `<a href="${esc(p.web)}" target="_blank" rel="noopener">${p.webMaps ? "Google Maps" : p.kind === "trucks" ? "Website " + esc(p.name) : "Website"}</a>` : ""}
    ${p.source && p.source !== p.web && !(p.kind === "trucks" && p.web && !p.webMaps) ? `<a href="${esc(p.source)}" target="_blank" rel="noopener">${p.kind === "fixed" ? "Speisekarte" : "Menü (Quelle)"}</a>` : ""}</div>`;
@@ -740,11 +738,10 @@ function renderList() {
     else if (p.kind !== "fixed") ang = `<span class="a1">${esc(p.status || "Tagesmenü noch nicht online")}</span>`;
     else ang = `<span class="a1">${esc(p.hint || "")}</span><span class="a2">${esc(p.group || "")}</span>`;
     return `<button class="row${p.open ? "" : " off"}" data-id="${esc(p.id)}">
-      <span><span class="nm">${badgeSVG(p.kind)}${esc(p.name)}</span><br><span class="k st ${st.c}" style="padding-left:24px">${esc(st.t)}</span>${n ? `<span class="rm">${scoreDot(p.id)} (${n})</span>` : ""}</span>
+      <span><span class="nm">${badgeSVG(p.kind)}${esc(p.name)}</span><br><span class="k st ${st.c}" style="padding-left:24px">${esc(st.t)}</span></span>
       <span class="sub">${ang}</span>
       <span class="num">${p.walk} Min.<small>zu Fuss</small></span>
-      <span class="num">${priceHTML(p)}</span>
-      <span class="num lk">${n ? `${scoreDot(p.id)}<small>${n} ${n === 1 ? "Stimme" : "Stimmen"}</small>` : ""}</span></button>`;
+      <span class="num">${priceHTML(p)}</span></button>`;
   };
   const parts = [nD && `${nD} ${nD === 1 ? "Tagesmenü" : "Tagesmenüs"}`, nT && `${nT} ${nT === 1 ? "Foodtruck" : "Foodtrucks"}`].filter(Boolean).join(" · ");
   // Beide Abschnitte bleiben immer stehen (auch bei der Suche), damit die Tabelle nicht springt
@@ -790,7 +787,7 @@ const wPick = () => { const all = places.filter(p => p.open && (wMode === "near"
 function wDraw() {
   wList = wPick(); const n = wList.length, svg = $("wheel-svg");
   document.querySelectorAll("[data-w]").forEach(b => b.setAttribute("aria-pressed", b.dataset.w === wMode));
-  $("wheel-top").setAttribute("aria-pressed", wTop); $("wheel-cheap").setAttribute("aria-pressed", wCheap);
+  $("wheel-cheap").setAttribute("aria-pressed", wCheap);
   $("wheel-go").disabled = n < 2;
   if (n < 2) { svg.innerHTML = '<circle r="98" fill="#111" stroke="#333"/>'; $("wheel-res").textContent = n ? "Nur " + wList[0].name + " – da gibt's nichts zu losen." : (wTop || wCheap) ? "Kein offenes Lokal passt zu dieser Auswahl." : "Gerade ist nichts offen."; return; }
   const a = 2 * Math.PI / n, pt = t => `${(98 * Math.sin(t)).toFixed(2)} ${(-98 * Math.cos(t)).toFixed(2)}`;
@@ -829,7 +826,7 @@ $("wheel-go").addEventListener("click", wGo);
 $("wheel-new").addEventListener("click", () => { if (!wSpin) wDraw(); });
 $("wheel").addEventListener("click", e => { if (e.target.id === "wheel") wClose(); });
 document.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => { if (!wSpin) { wMode = b.dataset.w; wDraw(); } }));
-$("wheel-top").addEventListener("click", () => { if (!wSpin) { wTop = !wTop; wDraw(); } });
+// Bewertung entfernt (Code im Zweig «mit-bewertung»)
 $("wheel-cheap").addEventListener("click", () => { if (!wSpin) { wCheap = !wCheap; wDraw(); } });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("wheel").classList.contains("on")) wClose(); });
 // Welche Schrift ist aktiv? (lokal installierte Helvetica Neue LT Pro oder Ersatzschrift)
