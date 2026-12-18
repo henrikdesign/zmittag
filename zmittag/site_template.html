@@ -244,7 +244,8 @@ a{color:inherit}
 .row .num small{display:block;color:var(--sub);font-size:12px;line-height:16px}
 .row .num .um{color:var(--sub);font-size:12px}
 .row.off{opacity:.45}
-@media(max-width:767px){.listwrap{--cols:minmax(0,1fr) 58px 72px 48px}.row>*,.rowhead>*{grid-column:auto!important}.row,.rowhead{gap:4px 8px}.row .sub{grid-column:1/-1!important;order:5}.rowhead .hsub{display:none}.rowhead button{font-size:12px}.rowhead .long{display:none}.rowhead .short{display:inline}}
+.row .rm{display:none}
+@media(max-width:767px){.listwrap{--cols:minmax(0,1fr) 56px 64px}.row>:nth-child(5),.rowhead>:nth-child(5){display:none}.row .rm{display:inline;margin-left:8px;color:var(--sub);font-size:13px}.row .rm .score{font-size:13px}.row .num .um{display:none}.row .nm{font-size:18px}.row>*,.rowhead>*{grid-column:auto!important}.row,.rowhead{gap:4px 8px}.row .sub{grid-column:1/-1!important;order:5}.rowhead .hsub{display:none}.rowhead button{font-size:12px}.rowhead .long{display:none}.rowhead .short{display:inline}}
 .foot{font-size:13px;color:#888;padding:22px 0 6px;max-width:80ch}
 .more{font-size:12px;color:#777;max-width:80ch;margin:0 0 40px}
 .more summary{cursor:pointer;color:#999;padding:4px 0;list-style:none}
@@ -482,7 +483,7 @@ svg.addEventListener("wheel", e => {
   if (!e.ctrlKey && !e.metaKey) { hint(MAC ? "Zum Zoomen ⌘ + Scrollen" : "Zum Zoomen Ctrl + Scrollen"); return; }
   e.preventDefault(); const [mx, my] = toMap(e.clientX, e.clientY); zoom(e.deltaY < 0 ? .85 : 1 / .85, mx, my);
 }, {passive:false});
-const ptr = new Map(); let pinch = null, moved = 0;
+const ptr = new Map(); let pinch = null, mid = null, moved = 0;
 svg.addEventListener("pointerdown", e => { if (e.target.closest(".pin")) return; if (e.pointerType !== "touch") svg.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; svg.classList.add("drag"); });
 svg.addEventListener("pointermove", e => {
   if (!ptr.has(e.pointerId)) return;
@@ -490,9 +491,12 @@ svg.addEventListener("pointermove", e => {
   if (ptr.size === 1 && e.pointerType === "touch") { moved += Math.abs(e.clientX - prev[0]) + Math.abs(e.clientY - prev[1]); if (moved > 12) hint("Karte mit zwei Fingern verschieben"); return; }
   if (ptr.size === 1) { const s = scale(); vb.x -= (e.clientX - prev[0]) * s; vb.y -= (e.clientY - prev[1]) * s; moved += Math.abs(e.clientX - prev[0]) + Math.abs(e.clientY - prev[1]); apply(); }
   else if (ptr.size === 2) { const [a, b] = [...ptr.values()], d = Math.hypot(a[0]-b[0], a[1]-b[1]);
-    if (pinch) { const [mx, my] = toMap((a[0]+b[0])/2, (a[1]+b[1])/2); zoom(pinch / d, mx, my); } pinch = d; moved = 99; }
+    const cx = (a[0]+b[0])/2, cy = (a[1]+b[1])/2;
+    // verschieben: der Mittelpunkt der beiden Finger zieht die Karte mit
+    if (mid) { const s = scale(); vb.x -= (cx - mid[0]) * s; vb.y -= (cy - mid[1]) * s; apply(); }
+    if (pinch) { const [mx, my] = toMap(cx, cy); zoom(pinch / d, mx, my); } pinch = d; mid = [cx, cy]; moved = 99; }
 });
-const up = e => { ptr.delete(e.pointerId); if (ptr.size < 2) pinch = null; if (!ptr.size) svg.classList.remove("drag"); };
+const up = e => { ptr.delete(e.pointerId); if (ptr.size < 2) { pinch = null; mid = null; } if (!ptr.size) svg.classList.remove("drag"); };
 svg.addEventListener("pointerup", e => { const tap = moved < 6 && ptr.size === 1; up(e); if (tap) close(); });
 svg.addEventListener("pointercancel", up);
 new ResizeObserver(() => vb && apply()).observe(svg);
@@ -734,7 +738,7 @@ function renderList() {
     else if (p.kind !== "fixed") ang = `<span class="a1">${esc(p.status || "Tagesmenü noch nicht online")}</span>`;
     else ang = `<span class="a1">${esc(p.hint || "")}</span><span class="a2">${esc(p.group || "")}</span>`;
     return `<button class="row${p.open ? "" : " off"}" data-id="${esc(p.id)}">
-      <span><span class="nm">${badgeSVG(p.kind)}${esc(p.name)}</span><br><span class="k st ${st.c}" style="padding-left:24px">${esc(st.t)}</span></span>
+      <span><span class="nm">${badgeSVG(p.kind)}${esc(p.name)}</span><br><span class="k st ${st.c}" style="padding-left:24px">${esc(st.t)}</span>${n ? `<span class="rm">${scoreDot(p.id)} (${n})</span>` : ""}</span>
       <span class="sub">${ang}</span>
       <span class="num">${p.walk} Min.<small>zu Fuss</small></span>
       <span class="num">${priceHTML(p)}</span>
