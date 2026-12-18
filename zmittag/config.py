@@ -174,7 +174,8 @@ FIXED = [
     Fixed("Kitchen Republic", "asia", "Fusion, Sushi", "ChIJD3RIGEAKkEcR5sp9CoR-nEo", Hours(_days("0-6 11:00-22:00")), url="https://www.kitchen-republic.ch/de/zuerich-west"),
     Fixed("Antonio", "italia", "Pizza", "ChIJzb62DEYKkEcR5rMrCOUTefE", Hours(_days("0-4 11:30-14:00"))),
     Fixed("Ribelli", "italia", "im 25hours", "ChIJn1qbYEgKkEcR653mMljM7mE", Hours(_days("0-6 12:00-23:00")), url="https://25hours-hotels.com/en/restaurants-bars/zurich/ribelli"),
-    Fixed("anne.", "meze", "türkische Mezze", "ChIJJ8vkfLALkEcRUinUWkZR7K4", Hours(_days("0-4 11:30-13:30"))),
+    Fixed("anne.", "meze", "türkische Mezze", "ChIJJ8vkfLALkEcRUinUWkZR7K4", Hours(_days("0-4 11:30-13:30")),
+          url="http://www.anne-kueche.ch/"),  # leitet auf instagram.com/anne.kueche weiter
     Fixed("Markthalle", "viadukt", "Restaurant, Tagesgerichte", "ChIJzfXvJGsKkEcRXdxK_k7BqT4", Hours(_days("0-5 11:30-23:00")), url="https://www.restaurant-markthalle.ch/"),
     Fixed("Gyoza Yokocho", "viadukt", "Gyoza, japanische Bowls", "ChIJvS9h_SILkEcRfmSZCS6ofNU", Hours(_days("0-5 11:00-19:30")), url="https://im-viadukt.ch/bogen/gyoza-yokocho"),
     Fixed("PUCI'S", "viadukt", "frische Pasta, Pizza al taglio", "ChIJcRmvGhYLkEcRhVHMN3MipVg", Hours(_days("0-5 09:00-20:00")), url="https://im-viadukt.ch/bogen/pasta-mercato"),
