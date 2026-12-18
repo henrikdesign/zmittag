@@ -128,7 +128,7 @@ a{color:inherit}
 /* Foodtruck-Ring beim Darüberfahren genau wie die weissen Punkte: weisse Scheibe, aussen Radius 7 (Ring-Radius 4.2 + halber Rand 2.8) */
 .pin.hl text{fill:var(--red)}
 .pin.dim{opacity:.22}
-.pin text,.office text,.street{pointer-events:none;paint-order:stroke;stroke:#000}
+.pin text,.office text,.street{pointer-events:none;stroke:none}
 .pin text{fill:#fff;letter-spacing:.2px;font-weight:300}  /* gleicher Schnitt wie die Namen in der Liste */
 .street{fill:#777;font-size:11px;letter-spacing:.3px;font-weight:300}
 /* Popup */
@@ -363,11 +363,9 @@ for (const [name, b] of Object.entries(best)) {
 }
 // Büro
 const off = el("g", {class:"office"}, gPins);
-// Nose: roter Punkt, daneben das rote Logo
-const offR = el("circle", {r:1, fill:"#e10e15", stroke:"#000", "stroke-width":".2"}, off);
-// Nose-Logo (Wortmarke von nose.ch), rot mit schwarzem Rand für die Lesbarkeit auf der Karte
-const NOSE_LOGO = "M0,6.8h4.8v2.6h0c1.3-2.1,3.5-3,5.6-3,5.4,0,6.8,3,6.8,7.6v11.4h-5v-10.5c0-3-.8-4.6-3.3-4.6s-4,1.5-4,5.3v9.6H0V6.8ZM28,6.4c5.9,0,9.6,3.9,9.6,9.7s-3.8,9.7-9.6,9.7-9.6-3.9-9.6-9.7,3.7-9.7,9.6-9.7M28,22c3.5,0,4.6-2.9,4.6-5.9s-1.1-5.9-4.6-5.9-4.5,2.9-4.5,5.9,1.1,5.9,4.5,5.9M43.1,19.3c0,2.2,2,3,3.9,3s3.3-.6,3.3-2.3-2.1-2.1-5.7-2.8c-2.9-.7-5.9-1.6-5.9-4.9,0-4.7,4.1-5.9,8.1-5.9s7.7,1.4,8.2,5.9h-4.8c0-2-1.6-2.5-3.5-2.5s-2.8.2-2.8,1.8,2.9,2.1,5.7,2.7c2.9.7,5.9,1.8,5.9,5.2s-4.2,6.4-8.4,6.4-8.6-1.6-8.7-6.4h4.8v-.2h0ZM61.2,17.3c0,3.3,1.6,4.7,4.6,4.7s3.8-1.3,4-2.3h4.5c-1.4,4.3-4.5,6.2-8.7,6.2s-9.5-4-9.5-9.7,3.9-9.7,9.5-9.7,9.4,5.3,9,10.9h-13.4ZM69.5,14.1c-.5-2.6-1.5-3.9-4.1-3.9s-4.1,2.5-4.2,3.9h8.3Z";
-const offT = el("path", {d: NOSE_LOGO, fill:"#e10e15", stroke:"#000", "paint-order":"stroke", "stroke-linejoin":"round"}, off);
+// Nose: roter Kreis mit dem «n» aus der Wortmarke von nose.ch
+const offR = el("circle", {r:1, fill:"#e10e15"}, off);
+const offT = el("path", {d: "M0,6.8h4.8v2.6h0c1.3-2.1,3.5-3,5.6-3,5.4,0,6.8,3,6.8,7.6v11.4h-5v-10.5c0-3-.8-4.6-3.3-4.6s-4,1.5-4,5.3v9.6H0V6.8Z", fill:"#fff"}, off);
 
 // Pins (sehr nahe Punkte leicht auseinanderziehen)
 for (const p of places) { [p._x, p._y] = P(p.lat, p.lng); }
@@ -454,14 +452,14 @@ function apply() {
     c.setAttribute("r", b * s); c.setAttribute("stroke-width", 2 * s);
     g.querySelector(".bd")?.setAttribute("transform", `translate(${c.getAttribute("cx")} ${c.getAttribute("cy")}) scale(${.9 * s})`);
     t.setAttribute("x", +c.getAttribute("cx") + 15 * s); t.setAttribute("y", +c.getAttribute("cy") + 4 * s);
-    t.style.fontSize = 12.5 * s + "px"; t.style.strokeWidth = 3 * s + "px";
+    t.style.fontSize = 12.5 * s + "px";
     t.style.display = "";
   }
-  offR.setAttribute("transform", `scale(${8 * s})`);
-  // Logo 15 px hoch, links neben dem Quadrat beginnend; Buchstaben-Mitte auf Höhe des Quadrats
-  const ls = 15 * s / 19.4;
-  offT.setAttribute("transform", `translate(${12 * s} ${-16.1 * ls}) scale(${ls})`); offT.setAttribute("stroke-width", 3.5 * s / ls);
-  gLab.querySelectorAll("text").forEach(t => { t.style.fontSize = 11 * s + "px"; t.style.strokeWidth = 2.5 * s + "px"; t.style.display = s > 1.6 ? "none" : ""; });
+  offR.setAttribute("transform", `scale(${13 * s})`);
+  // «n» 11 px hoch, in der Kreismitte (Pfad-Mitte bei x 8.6, y 15.8)
+  const ls = 11 * s / 18.8;
+  offT.setAttribute("transform", `scale(${ls}) translate(-8.6 -15.8)`);
+  gLab.querySelectorAll("text").forEach(t => { t.style.fontSize = 11 * s + "px"; t.style.display = s > 1.6 ? "none" : ""; });
   declutter(s);
   placePop();
 }
