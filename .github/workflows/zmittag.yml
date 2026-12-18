@@ -8,6 +8,8 @@ on:
     # der erste im Fenster 11:00–13:00 Zürich baut und postet, die übrigen merken das und tun nichts.
     # (UTC: deckt Sommer- und Winterzeit ab)
     - cron: "5,25,45 9-11 * * 1-5"
+    # Nachtlauf: kurz nach Mitternacht Zürich die Seite auf den neuen Tag stellen (ohne Teams-Post)
+    - cron: "5,35 22,23 * * *"
   workflow_dispatch:
     inputs:
       design:
@@ -47,9 +49,15 @@ jobs:
           ZMITTAG_SITE_URL: ${{ vars.ZMITTAG_SITE_URL }}
         run: |
           ARGS="--out card.json --site public"
+          SITE_URL="https://henrikdesign.github.io/zmittag/"
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            ARGS="$ARGS --window 11:00-13:00 --once-per-day https://henrikdesign.github.io/zmittag/"
-            export ZMITTAG_RUN=schedule
+            if [ "$(TZ=Europe/Zurich date +%H)" -lt 6 ]; then
+              ARGS="$ARGS --no-post --window 00:00-05:00 --skip-if-today $SITE_URL"
+              export ZMITTAG_RUN=night
+            else
+              ARGS="$ARGS --window 11:00-13:00 --once-per-day $SITE_URL"
+              export ZMITTAG_RUN=schedule
+            fi
           fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           python -m zmittag $ARGS

@@ -549,6 +549,12 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && selected &
 let sortBy = "walk", filter = "today";
 // "Jetzt offen": aktuelle Uhrzeit (Zürich) liegt in den heutigen Öffnungszeiten – nur wenn die Seite von heute ist
 const zurich = () => { const f = new Intl.DateTimeFormat("de-CH", {timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}).formatToParts(new Date()); const g = t => f.find(x => x.type === t).value; return {day: `${g("year")}-${g("month")}-${g("day")}`, min: +g("hour") * 60 + +g("minute")}; };
+// Nach Mitternacht: zeigt die Seite noch gestern, alle 5 Minuten nachsehen und neu laden, sobald die neue Seite da ist
+setInterval(async () => {
+  if (D.date === zurich().day || document.hidden) return;
+  try { const t = await (await fetch(location.href, {cache: "no-store"})).text();
+    if (t.includes(`"date": "${zurich().day}"`) || t.includes(`"date":"${zurich().day}"`)) location.reload(); } catch (e) {}
+}, 5 * 60 * 1000);
 const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
 const openNow = p => { if (!p.open || !p.hours) return false; const z = zurich(); if (z.day !== D.date) return false;
   const m = p.hours.match(/(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})/); if (!m) return p.open; return z.min >= toMin(m[1]) && z.min < toMin(m[2]); };

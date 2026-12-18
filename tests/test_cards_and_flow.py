@@ -140,11 +140,14 @@ def test_all_sources_down_fails_loudly(monkeypatch):
     assert posted == []
 
 
-def test_weekend_and_only_at(monkeypatch):
-    called = []
-    monkeypatch.setattr(app, "collect", lambda *a: called.append(1))
-    assert app.main(["--date", "2026-12-19", "--dry-run"]) == 0   # Samstag
-    assert called == []
+def test_weekend_builds_page_but_never_posts(monkeypatch, fake_web, tmp_path):
+    from zmittag import teams
+    posted = []
+    monkeypatch.setattr(teams, "post", lambda *a: posted.append(1))
+    monkeypatch.setenv("TEAMS_WEBHOOK_URL", "https://example.invalid/hook")
+    monkeypatch.setattr(app, "_get_text", fake_web[0]); monkeypatch.setattr(app, "_get_bytes", fake_web[1])
+    assert app.main(["--date", "2026-12-19", "--site", str(tmp_path)]) == 0   # Samstag
+    assert (tmp_path / "index.html").exists() and posted == []
 
 
 def test_teams_post_retries(monkeypatch):

@@ -48,6 +48,8 @@ def main(argv=None) -> int:
     ap.add_argument("--no-post", action="store_true", help="nur Seite bauen, nichts in Teams posten")
     ap.add_argument("--only-at", help="nur senden, wenn es in Zürich gerade diese Stunde ist (z. B. 11) – für Sommer/Winterzeit")
     ap.add_argument("--window", help="Zeitfenster in Zürich, z. B. 11:00-13:00: nur darin laufen (GitHub startet geplante Läufe oft verspätet)")
+    ap.add_argument("--skip-if-today", metavar="URL",
+                    help="nicht laufen, wenn die Seite unter URL schon das heutige Datum zeigt (Nachtlauf)")
     ap.add_argument("--once-per-day", metavar="URL",
                     help="nicht laufen, wenn die Seite unter URL heute schon vom täglichen Lauf gebaut wurde")
     a = ap.parse_args(argv)
@@ -65,10 +67,14 @@ def main(argv=None) -> int:
     if a.once_per_day and _already_ran_today(a.once_per_day, now.date()):
         logging.info("Heute schon gelaufen (%s) – nichts zu tun.", a.once_per_day)
         return 0
+    if a.skip_if_today and _already_ran_today(a.skip_if_today, now.date(), any_run=True):
+        logging.info("Seite zeigt schon heute – nichts zu tun.")
+        return 0
     d = a.date or now.date()
     if d.weekday() >= 5:
-        logging.info("Wochenende – kein Post.")
-        return 0
+        # Am Wochenende nur die Seite nachführen (zeigt, wer offen hat), nie in Teams posten
+        logging.info("Wochenende – nur Seite, kein Post.")
+        a.no_post = True
 
     days = collect(d, _get_text, _get_bytes)
     real = [vd for vd in days if vd.venue_id != "foodtrucks" and vd.open]
@@ -117,7 +123,7 @@ def main(argv=None) -> int:
     return 0
 
 
-def _already_ran_today(url: str, today: date) -> bool:
+def _already_ran_today(url: str, today: date, any_run: bool = False) -> bool:
     """Steht auf der veröffentlichten Seite schon das heutige Datum aus dem täglichen Lauf?
     Im Zweifel (Seite nicht erreichbar) lieber laufen."""
     try:
@@ -125,8 +131,8 @@ def _already_ran_today(url: str, today: date) -> bool:
     except Exception as e:  # noqa: BLE001
         logging.warning("Seite %s nicht lesbar (%s) – laufe trotzdem.", url, e)
         return False
-    return (re.search(r'"date":\s*"%s"' % today.isoformat(), page) is not None
-            and re.search(r'"run":\s*"schedule"', page) is not None)
+    same_day = re.search(r'"date":\s*"%s"' % today.isoformat(), page) is not None
+    return same_day and (any_run or re.search(r'"run":\s*"schedule"', page) is not None)
 
 
 def _alert_if_errors(days) -> None:
