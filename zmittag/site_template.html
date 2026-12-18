@@ -21,7 +21,7 @@ html{scrollbar-width:thin;scrollbar-color:#3a3a3a transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "Nose Helvetica","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.6px;overflow-x:clip}
 h1,h2,h3{font-weight:300;line-height:1.05;margin:0}
 /* 45 Light nur für grosse Schrift: in kleinen Grössen verschwinden unter Windows die i-Punkte */
-.row .nm,.wheel-res b,.brand .z{font-weight:300}
+.row .nm,.wheel-res b{font-weight:300}
 b,strong{font-weight:600}
 button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
 a{color:inherit}
@@ -39,7 +39,7 @@ a{color:inherit}
 .brand{display:flex;align-items:baseline;gap:.3em;font-size:28px;line-height:1;white-space:nowrap}
 @media(max-width:560px){.brand{font-size:clamp(20px,6.4vw,26px)}}
 .brand .n{height:.52em;width:auto;aspect-ratio:75/18.6;display:block;overflow:visible}
-.brand .z{color:#c8c8c8}
+.brand .z{color:#d2d2d2;font-weight:600;letter-spacing:-.015em}  /* wie «design experience» auf nose.ch: fett, hellgrau */
 .day{color:#fff;font-size:clamp(30px,5vw,56px);margin-top:10px}
 .wx{text-decoration:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;font-size:12px;line-height:16px;color:var(--sub);white-space:nowrap}
 .wx svg{width:52px;height:52px;display:block}
