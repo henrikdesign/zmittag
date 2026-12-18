@@ -1994,5 +1994,303 @@
     ]
    ]
   ]
+ },
+ "La Penisola": {
+  "source": "https://lapenisolapuls5.ch/onlinebestellung",
+  "as_of": "2026-12-18",
+  "from": "Online-Bestellseite des Lokals",
+  "note": "Pastapreise laut Bestellseite nicht eindeutig zugeordnet.",
+  "sections": [
+   [
+    "Piadine",
+    [
+     [
+      "Piadine Caprese",
+      "",
+      9.5,
+      "veg"
+     ],
+     [
+      "Piadine Caprese Prosciutto Crudo",
+      "",
+      11.8,
+      ""
+     ],
+     [
+      "Piadine Caprese Prosciutto Cotto",
+      "",
+      10.5,
+      ""
+     ],
+     [
+      "Piadine Calabrese",
+      "",
+      10.5,
+      ""
+     ],
+     [
+      "Piadine Vegetariano",
+      "",
+      10.5,
+      "veg"
+     ],
+     [
+      "Piadine Capricciosa",
+      "",
+      10.5,
+      ""
+     ],
+     [
+      "Piadine Siciliano",
+      "",
+      10.5,
+      ""
+     ],
+     [
+      "Piadine al Tonno",
+      "",
+      11.0,
+      ""
+     ],
+     [
+      "Piadine Poulet",
+      "",
+      11.0,
+      ""
+     ],
+     [
+      "Piadine La Penisola",
+      "",
+      9.5,
+      ""
+     ],
+     [
+      "Piadine Pugliese",
+      "",
+      13.0,
+      ""
+     ],
+     [
+      "Piadine Salami",
+      "",
+      9.5,
+      ""
+     ],
+     [
+      "Piadine Mortadella",
+      "",
+      10.5,
+      ""
+     ],
+     [
+      "Piadine Porchetta",
+      "",
+      12.5,
+      ""
+     ],
+     [
+      "Piadine Primavera",
+      "",
+      10.5,
+      ""
+     ],
+     [
+      "Piadine Parma",
+      "",
+      11.0,
+      ""
+     ],
+     [
+      "Piadine Coppa",
+      "",
+      11.5,
+      ""
+     ],
+     [
+      "Piadine Bresaola",
+      "",
+      11.0,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Pizza",
+    [
+     [
+      "Margherita",
+      "",
+      15.0,
+      "veg"
+     ],
+     [
+      "Funghi",
+      "",
+      17.0,
+      "veg"
+     ],
+     [
+      "Prosciutto",
+      "",
+      17.0,
+      ""
+     ],
+     [
+      "Prosciutto e funghi",
+      "",
+      18.5,
+      ""
+     ],
+     [
+      "Hawaii",
+      "",
+      18.5,
+      ""
+     ],
+     [
+      "Calabrese",
+      "",
+      18.5,
+      ""
+     ],
+     [
+      "Al Tonno",
+      "",
+      18.5,
+      ""
+     ],
+     [
+      "Gorgonzola",
+      "",
+      17.5,
+      "veg"
+     ],
+     [
+      "Napoli",
+      "",
+      17.0,
+      ""
+     ],
+     [
+      "Exotica",
+      "",
+      17.0,
+      ""
+     ],
+     [
+      "Vegetariana",
+      "",
+      18.5,
+      "veg"
+     ],
+     [
+      "3 Formaggi",
+      "",
+      18.0,
+      "veg"
+     ],
+     [
+      "Quattro Stagioni",
+      "",
+      19.8,
+      ""
+     ],
+     [
+      "Saporita",
+      "",
+      19.8,
+      ""
+     ],
+     [
+      "Parmigiana",
+      "",
+      19.8,
+      ""
+     ],
+     [
+      "Appetitosa",
+      "",
+      19.9,
+      ""
+     ],
+     [
+      "Contadina",
+      "",
+      21.5,
+      ""
+     ],
+     [
+      "Pollo",
+      "",
+      19.9,
+      ""
+     ],
+     [
+      "Pugliese",
+      "",
+      23.0,
+      ""
+     ],
+     [
+      "Provinciale",
+      "",
+      19.9,
+      ""
+     ],
+     [
+      "Mamma mia",
+      "",
+      21.5,
+      ""
+     ],
+     [
+      "Capricciosa",
+      "",
+      23.0,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Pasta",
+    [
+     [
+      "Lasagne al forno",
+      "",
+      19.9,
+      ""
+     ],
+     [
+      "Canneloni Vegi",
+      "",
+      19.9,
+      "veg"
+     ],
+     [
+      "Canelloni mit Fleisch",
+      "",
+      19.9,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Dessert",
+    [
+     [
+      "Tiramisu",
+      "hausgemacht",
+      7.5,
+      ""
+     ],
+     [
+      "Panacotta",
+      "",
+      5.5,
+      ""
+     ]
+    ]
+   ]
+  ]
  }
 }

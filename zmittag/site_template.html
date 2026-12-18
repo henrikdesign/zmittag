@@ -262,7 +262,7 @@ a{color:inherit}
  <div class="listhead">
   <h2 id="count">Lokale</h2>
   <div class="opts">
-   <input id="q" class="search" type="search" placeholder="Lokal oder Gericht suchen" aria-label="Lokal oder Gericht suchen">
+   <input id="q" class="search" type="search" placeholder="Lokal, Gericht oder z. B. Fisch, vegan, scharf" aria-label="Lokal oder Gericht suchen">
    <div class="seg" role="group" aria-label="Filter"><span>Zeigen</span>
     <button id="f-today" data-f="today" aria-pressed="true">Heute offen</button>
     <button id="f-open" data-f="open" aria-pressed="false">Jetzt offen</button>
@@ -710,7 +710,55 @@ try { sortBy = localStorage.getItem("zm-sort") || sortBy; sortDir = +(localStora
 if (filter === "daily") filter = "today";
 setInterval(() => { if (filter === "open") { renderList(); } }, 60000);
 let query = "";
-const hit = p => !query || [p.name, p.hint, p.group, ...(p.dishes || []).map(d => d.name)].join(" ").toLowerCase().includes(query);
+// Suche: Gross/klein, Umlaute und Akzente egal; mehrere Wörter müssen alle passen.
+// Oberbegriffe finden auch die einzelnen Zutaten (Fisch -> Lachs, Thon, Egli ...).
+const fold = t => String(t || "").toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const SYN = {
+  fisch: ["fisch", "fish", "lachs", "salmon", "thon", "thun", "tuna", "egli", "zander", "forelle", "kabeljau", "dorsch", "seelachs",
+          "dorade", "wolfsbarsch", "branzino", "sardine", "sardelle", "makrele", "hering", "pangasius", "felchen", "saibling", "heilbutt",
+          "tilapia", "sushi", "sashimi", "maki", "nigiri", "poke", "ceviche", "fish & chips", "fish and chips"],
+  meeresfruechte: ["meeresfruchte", "seafood", "crevette", "garnele", "shrimp", "prawn", "scampi", "moules", "muschel", "calamar",
+                   "tintenfisch", "octopus", "pulpo", "hummer", "krabbe", "frutti di mare"],
+  fleisch: ["fleisch", "meat", "rind", "beef", "kalb", "schwein", "pork", "lamm", "lamb", "poulet", "huhn", "chicken", "pute", "truthahn",
+            "turkey", "ente", "canard", "duck", "wurst", "speck", "bacon", "schinken", "steak", "hack", "bolognese", "kebab", "doner",
+            "burger", "pulled", "katsu", "karaage", "cordon", "schnitzel", "kotelett", "entrecote", "chorizo", "salami"],
+  poulet: ["poulet", "huhn", "hahnchen", "chicken", "pollo", "karaage", "katsu", "tikka", "chattinadu"],
+  rind: ["rind", "beef", "manzo", "angus", "entrecote", "tatar", "bolognese"],
+  pasta: ["pasta", "nudel", "noodle", "spaghetti", "penne", "paccheri", "casarecce", "maccheroncelli", "rigatoni", "tagliatelle",
+          "linguine", "ravioli", "tortellini", "gnocchi", "lasagne", "orecchiette", "fusilli", "ramen", "udon", "pho", "pad thai"],
+  pizza: ["pizza", "pinsa", "al taglio"],
+  suppe: ["suppe", "soup", "pho", "ramen", "eintopf"],
+  salat: ["salat", "salad", "bowl", "poke"],
+  curry: ["curry", "masala", "tikka", "makhni", "korma", "dal", "chattinadu"],
+  scharf: ["scharf", "spicy", "chili", "jalapeno", "hitzig", "piri piri", "sriracha", "kimchi"],
+  asiatisch: ["asiat", "asia", "thai", "chines", "japan", "korea", "vietnam", "sushi", "ramen", "bao", "momo", "gyoza", "pho", "poke", "bibimbap"],
+};
+const SYN_KEYS = Object.keys(SYN).map(k => [fold(k), SYN[k].map(fold)]);
+const isVeg = w => /^(vegi|veggie|vegetar)/.test(w), isVegan = w => /^vegan/.test(w);
+// Eigenes Suchwort: überall im Text. Ergänzte Begriffe ab 5 Buchstaben ebenfalls (Räucherlachs, Thunfisch),
+// kürzere nur am Wortanfang, damit z. B. «ente» nicht in «al dente» trifft.
+const tCache = {};
+function termsFor(w) {
+  if (tCache[w]) return tCache[w];
+  const out = [t => t.includes(w)];
+  if (w.length >= 3) for (const [k, list] of SYN_KEYS) if (k.startsWith(w) || w.startsWith(k))
+    for (const term of list) { if (term.length >= 5) out.push(t => t.includes(term));
+      else { const re = new RegExp("(^|[^a-z])" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")); out.push(t => re.test(t)); } }
+  return tCache[w] = out;
+}
+let qWords = [];
+const dishText = d => fold([d.name, d.desc, d.line].join(" "));
+const VEGAN_RE = /vegan|planted|plant[ -]based|v-leisch|beyond meat/, VEG_RE = /vegi|veggie|vegetar/;
+const wordHitsDish = (w, d) => isVegan(w) ? !!(d.vegan || VEGAN_RE.test(dishText(d)))
+  : isVeg(w) ? !!(d.veg || d.vegan || VEG_RE.test(dishText(d)) || VEGAN_RE.test(dishText(d)))
+  : termsFor(w).some(f => f(dishText(d)));
+const wordHitsPlace = (w, p) => termsFor(w).some(f => f(fold([p.name, p.hint, p.group].join(" "))));
+// Ein Lokal passt, wenn alle Wörter auf das Lokal selbst passen oder ein einzelnes Gericht alle übrigen erfüllt
+// («Fisch vegan» findet also nur ein Gericht, das beides ist, nicht Fisch hier und Vegan dort).
+const placeLiteral = (w, p) => fold([p.name, p.hint, p.group].join(" ")).includes(w);
+const dishFits = (p, d) => qWords.every(w => placeLiteral(w, p) || wordHitsDish(w, d));
+const hit = p => !qWords.length || qWords.every(w => wordHitsPlace(w, p)) || (p.dishes || []).some(d => dishFits(p, d));
+const matchDishes = p => qWords.length && !qWords.every(w => wordHitsPlace(w, p)) ? dishesOf(p).filter(d => dishFits(p, d)) : [];
 const visible0 = p => filter === "all" ? true : filter === "today" ? p.open : filter === "open" ? openNow(p)
   : filter === "seats" ? (p.open && p.seats !== false)
   : p.open;
@@ -731,12 +779,14 @@ function renderList() {
   const now = vis.filter(isNow), fixed = vis.filter(p => !isNow(p));
   const nD = now.filter(p => p.kind !== "trucks").length, nT = now.filter(p => p.kind === "trucks").length;
   const rowHTML = p => {
-    const st = status(p), ds = dishesOf(p), n = nVotes(p.id);
+    const st = status(p), hits = matchDishes(p), ds = hits.length ? hits : dishesOf(p), n = nVotes(p.id);
     let ang;
     if (p.kind === "trucks") ang = `<span class="a1">${esc(p.hint || "Foodtruck")}</span><span class="a2">Steht heute vor dem Toni-Areal</span>`;
     else if (p.kind !== "fixed" && ds.length) ang = `<span class="dl">${ds.slice(0, 3).map(d => `<span>${esc(d.name)}</span><i>${esc(d.price || "")}</i>`).join("")}${ds.length > 3 ? `<span class="mr">+${ds.length - 3} weitere</span>` : ""}</span>`;
     else if (p.kind !== "fixed") ang = `<span class="a1">${esc(p.status || "Tagesmenü noch nicht online")}</span>`;
     else ang = `<span class="a1">${esc(p.hint || "")}</span><span class="a2">${esc(p.group || "")}</span>`;
+    if ((p.kind === "fixed" || p.kind === "trucks") && hits.length)
+      ang = `<span class="dl">${hits.slice(0, 3).map(d => `<span>${esc(d.name)}</span><i>${esc(d.price || "")}</i>`).join("")}${hits.length > 3 ? `<span class="mr">+${hits.length - 3} weitere Treffer</span>` : ""}</span>`;
     return `<button class="row${p.open ? "" : " off"}" data-id="${esc(p.id)}">
       <span><span class="nm">${badgeSVG(p.kind)}${esc(p.name)}</span><br><span class="k st ${st.c}" style="padding-left:24px">${esc(st.t)}</span></span>
       <span class="sub">${ang}</span>
@@ -843,7 +893,7 @@ $("q").addEventListener("input", e => {
   const r = $("rows"), q = e.target.value.trim().toLowerCase();
   if (q && !query) r.style.minHeight = r.offsetHeight + "px";   // Höhe halten: die Seite darunter rutscht nicht nach
   if (!q) r.style.minHeight = "";
-  query = q; renderList();
+  query = q; qWords = fold(q).split(/\s+/).filter(Boolean); renderList();
 });
 if (D.preview) { const n = document.createElement("div"); n.className = "prevnote"; n.textContent = `Vorschau · Daten vom ${D.dateLabel}, Uhrzeit 12:10 angenommen`; document.body.prepend(n); }
 sync(); home(); renderList();

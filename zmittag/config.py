@@ -147,7 +147,8 @@ def _days(spec: str) -> dict[int, tuple[time, time]]:
 
 
 GROUPS = {
-    "burger": "Burger & Wurst",
+    "burger": "Burger",
+    "wurst": "Wurst",
     "asia": "Asiatisch",
     "italia": "Italienisch",
     "meze": "Mezze & Markt",
@@ -162,7 +163,7 @@ FIXED = [
     Fixed("Bill's Burger", "burger", "Burger, Wraps", "ChIJI_buNg0LkEcRM9RyrkBUjKE",
           Hours(_days("0-4 11:00-14:00"), closed=[XMAS]), url="https://www.billsburger.ch/"),
     Fixed("Burgermeister", "burger", "Escher Wyss", "ChIJl_roH6ILkEcRlO0VYUmaVNc", Hours(_days("0-6 11:00-22:30")), url="https://burger-meister.ch/"),
-    Fixed("Wurst & Moritz", "burger", "Currywurst", "ChIJFWaUMkAKkEcRsn-E7jkauPE", Hours(_days("0-6 11:00-22:00")), url="https://www.wurstundmoritz.com/"),
+    Fixed("Wurst & Moritz", "wurst", "Currywurst", "ChIJFWaUMkAKkEcRsn-E7jkauPE", Hours(_days("0-6 11:00-22:00")), url="https://www.wurstundmoritz.com/"),
     Fixed("Spoon Hardturm", "asia", "Thai", "ChIJfeIrE5wLkEcRmw2Y_GBO3Zs", Hours(_days("0-4 11:00-14:00")),
           url="https://www.spoonthaikitchen.ch/hardturm"),
     Fixed("Banh Mi", "asia", "Vietnam, Limmatstr.", "ChIJxZuHJmsKkEcRA_DAbMyzTfc", Hours(_days("0-4 11:30-14:00")), url="https://limmatladen.ch/"),
@@ -210,8 +211,8 @@ FIXED = [
           Hours(_days("0-4 11:30-14:00"), closed=[(date(2026, 12, 18), date(2027, 3, 31))]), url="http://www.restaurant-angkor.ch/"),
     Fixed("Marmar", "puls5", "orientalisch, Mezze", "ChIJPXRIP0ALkEcR3MkFNpdlZnU",
           Hours(_days("0-4 10:30-21:00")), url="https://www.mar-mar.ch/"),
-    Fixed("La Penisola", "puls5", "Paninoteca, Pizza – to go", "ChIJmXpx0UAKkEcRX6mqve1JEHE",
-          Hours(_days("0-4 10:00-20:00")), seats=False, url="https://puls5.ch/restaurants"),
+    Fixed("La Penisola", "puls5", "Pizza, Piadine, Pasta – to go", "ChIJmXpx0UAKkEcRX6mqve1JEHE",
+          Hours(_days("0-4 10:00-21:30") | _days("5-5 10:00-21:00")), seats=False, url="https://lapenisolapuls5.ch/"),  # Website, 18.12.2026
     Fixed("Noodle House", "puls5", "asiatische Nudeln, Lunch-Buffet", "ChIJ1aYCGKYLkEcRabDALtn2bbI",
           Hours(_days("0-4 11:30-15:00")), url="https://puls5.ch/restaurants"),
     Fixed("The Flave Of Zurich", "andere", "im Novotel, Burger, Brasato", "ChIJZVdqdVgLkEcROpYGNHNxQXA",
