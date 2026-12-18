@@ -342,7 +342,7 @@ for (const p of places) {
   g.dataset.kind = p.kind;
   const trucks = p.kind === "trucks";
   el("circle", {class:"dot", cx:p._x, cy:p._y, fill: trucks ? "#000" : "#fff",
-    stroke: trucks ? "#fff" : "#000"}, g).dataset.base = trucks ? 7 : 6;
+    stroke: trucks ? "#fff" : "#000"}, g).dataset.base = trucks ? 4.2 : 6;   // Ring aussen gleich gross wie die weisse Fläche der Punkte
   const t = el("text", {}, g); t.textContent = p.short;
   g.addEventListener("click", e => { e.stopPropagation(); open(p.id); });
   g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(p.id); } });
@@ -389,7 +389,7 @@ function apply() {
   for (const g of Object.values(pinEls)) {
     const c = g.querySelector(".dot"), t = g.querySelector("text"), b = +c.dataset.base;
     c.setAttribute("r", b * s); c.setAttribute("stroke-width", 2 * s);
-    t.setAttribute("x", +c.getAttribute("cx") + (b + 5) * s); t.setAttribute("y", +c.getAttribute("cy") + 4 * s);
+    t.setAttribute("x", +c.getAttribute("cx") + 11 * s); t.setAttribute("y", +c.getAttribute("cy") + 4 * s);
     t.style.fontSize = 12.5 * s + "px"; t.style.strokeWidth = 3 * s + "px";
     t.style.display = "";
   }
