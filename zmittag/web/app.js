@@ -271,7 +271,7 @@ function popHTML(p) {
   else if (p.dishes.length) body = p.dishes.map(dishHTML).join("");
   else if (p.changing) body = `<p class="closed">Wechselnde Tageskarte – steht nicht online. Am besten vor Ort schauen.</p>`;
   else body = `<p class="closed">Speisekarte noch nicht erfasst.</p>`;
-  return `<button class="x" id="popX" aria-label="Schliessen">×</button><h2 id="popTitle">${esc(p.name)}</h2><div class="meta">${meta}</div><div class="body" tabindex="-1">${body}
+  return `<button class="x" id="popX" aria-label="Schliessen"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><h2 id="popTitle">${esc(p.name)}</h2><div class="meta">${meta}</div><div class="body" tabindex="-1">${body}
    ${p.note ? `<div class="d" style="font-size:12px;color:#888;margin:6px 0 10px">${esc(p.note)}</div>` : ""}</div>
    <div class="acts">
    ${p.route ? `<a href="${esc(p.route)}" target="_blank" rel="noopener">Fussweg ab Nose</a>` : ""}
