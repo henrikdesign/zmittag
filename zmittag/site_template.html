@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Zmittag – Karte</title>
+<title>nose zmittag experience</title>
 <meta name="claude:search" content="Interaktive Mittagskarte für Nose AG in Zürich-West: schwarze Vektorkarte, auf Nose zentriert, mit roten Pins für jedes Lokal. Pin antippen öffnet ein Fenster mit dem heutigen Menü samt Foto und Preis. Darunter eine Liste, sortierbar nach Name, Preis, Entfernung und Beliebtheit, oben rechts das Wetter über Mittag mit Regenhinweis. Gestaltet im Stil von Nose Design Experience. Auch bekannt als Lunch-Map oder Restaurant-Finder.">
 <style>
 /* Helvetica Neue LT Pro: nur die lokal installierte Schrift wird benutzt (Desktop-Lizenz), es wird keine Schriftdatei mitgeliefert */
@@ -35,8 +35,9 @@ a{color:inherit}
 <style>
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0 16px;padding-top:18px;padding-bottom:16px}
 .top .side{grid-column:2;grid-row:1/3}
-@media(max-width:560px){.top .lead{display:contents}.top .brand{grid-column:1;grid-row:1}.top .side{grid-row:1}.top .day{grid-column:1/-1;grid-row:2;font-size:clamp(26px,8vw,34px)}}
-.brand{display:flex;align-items:baseline;gap:.3em;font-size:28px;line-height:1}
+@media(max-width:560px){.top .lead{display:contents}.top .brand{grid-column:1/-1;grid-row:1;margin-bottom:10px}.top .side{grid-column:2;grid-row:2;align-self:start}.top .day{grid-column:1;grid-row:2;font-size:clamp(24px,7vw,32px)}}
+.brand{display:flex;align-items:baseline;gap:.3em;font-size:28px;line-height:1;white-space:nowrap}
+@media(max-width:560px){.brand{font-size:clamp(20px,6.4vw,26px)}}
 .brand .n{height:.52em;width:auto;aspect-ratio:75/18.6;display:block;overflow:visible}
 .brand .z{color:#c8c8c8}
 .day{color:#fff;font-size:clamp(30px,5vw,56px);margin-top:10px}
@@ -79,7 +80,7 @@ a{color:inherit}
 <header class="wrap">
  <div class="top">
   <div class="lead">
-   <div class="brand"><svg class="n" viewBox="0 6.8 75 18.6" role="img" aria-label="nose"><path fill="#e10e15" d="M0,6.8h4.8v2.6h0c1.3-2.1,3.5-3,5.6-3,5.4,0,6.8,3,6.8,7.6v11.4h-5v-10.5c0-3-.8-4.6-3.3-4.6s-4,1.5-4,5.3v9.6H0V6.8ZM28,6.4c5.9,0,9.6,3.9,9.6,9.7s-3.8,9.7-9.6,9.7-9.6-3.9-9.6-9.7,3.7-9.7,9.6-9.7M28,22c3.5,0,4.6-2.9,4.6-5.9s-1.1-5.9-4.6-5.9-4.5,2.9-4.5,5.9,1.1,5.9,4.5,5.9M43.1,19.3c0,2.2,2,3,3.9,3s3.3-.6,3.3-2.3-2.1-2.1-5.7-2.8c-2.9-.7-5.9-1.6-5.9-4.9,0-4.7,4.1-5.9,8.1-5.9s7.7,1.4,8.2,5.9h-4.8c0-2-1.6-2.5-3.5-2.5s-2.8.2-2.8,1.8,2.9,2.1,5.7,2.7c2.9.7,5.9,1.8,5.9,5.2s-4.2,6.4-8.4,6.4-8.6-1.6-8.7-6.4h4.8v-.2h0ZM61.2,17.3c0,3.3,1.6,4.7,4.6,4.7s3.8-1.3,4-2.3h4.5c-1.4,4.3-4.5,6.2-8.7,6.2s-9.5-4-9.5-9.7,3.9-9.7,9.5-9.7,9.4,5.3,9,10.9h-13.4ZM69.5,14.1c-.5-2.6-1.5-3.9-4.1-3.9s-4.1,2.5-4.2,3.9h8.3Z"/></svg><span class="z">zmittag</span></div>
+   <div class="brand"><svg class="n" viewBox="0 6.8 75 18.6" role="img" aria-label="nose"><path fill="#e10e15" d="M0,6.8h4.8v2.6h0c1.3-2.1,3.5-3,5.6-3,5.4,0,6.8,3,6.8,7.6v11.4h-5v-10.5c0-3-.8-4.6-3.3-4.6s-4,1.5-4,5.3v9.6H0V6.8ZM28,6.4c5.9,0,9.6,3.9,9.6,9.7s-3.8,9.7-9.6,9.7-9.6-3.9-9.6-9.7,3.7-9.7,9.6-9.7M28,22c3.5,0,4.6-2.9,4.6-5.9s-1.1-5.9-4.6-5.9-4.5,2.9-4.5,5.9,1.1,5.9,4.5,5.9M43.1,19.3c0,2.2,2,3,3.9,3s3.3-.6,3.3-2.3-2.1-2.1-5.7-2.8c-2.9-.7-5.9-1.6-5.9-4.9,0-4.7,4.1-5.9,8.1-5.9s7.7,1.4,8.2,5.9h-4.8c0-2-1.6-2.5-3.5-2.5s-2.8.2-2.8,1.8,2.9,2.1,5.7,2.7c2.9.7,5.9,1.8,5.9,5.2s-4.2,6.4-8.4,6.4-8.6-1.6-8.7-6.4h4.8v-.2h0ZM61.2,17.3c0,3.3,1.6,4.7,4.6,4.7s3.8-1.3,4-2.3h4.5c-1.4,4.3-4.5,6.2-8.7,6.2s-9.5-4-9.5-9.7,3.9-9.7,9.5-9.7,9.4,5.3,9,10.9h-13.4ZM69.5,14.1c-.5-2.6-1.5-3.9-4.1-3.9s-4.1,2.5-4.2,3.9h8.3Z"/></svg><span class="z">zmittag experience</span></div>
    <h1 class="day" id="day"></h1>
   </div>
   <div class="side">
