@@ -28,7 +28,9 @@ TZ = ZoneInfo("Europe/Zurich")
 def _get_text(url: str) -> str:
     r = requests.get(url, headers=UA, timeout=30)
     r.raise_for_status()
-    r.encoding = r.encoding or "utf-8"
+    # Ohne charset im Header nimmt requests ISO-8859-1 an (aus «ü» wird «Ã¼»); Websites sind heute UTF-8
+    if "charset" not in r.headers.get("Content-Type", "").lower():
+        r.encoding = "utf-8"
     return r.text
 
 

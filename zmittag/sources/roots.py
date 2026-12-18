@@ -47,9 +47,14 @@ def _week(lines: list[str], d: date) -> Optional[tuple[date, date]]:
 
 def parse_day(page: str, d: date) -> list[Dish]:
     lines = _lines(page)
-    wi = next((i for i, x in enumerate(lines) if x.lower() in ("weekly menu", "wochenmenü", "wochenmenu")), None)
+    # Überschrift «Weekly Menu» mit dem Datumsbereich in derselben oder einer der nächsten Zeilen
+    wi = next((i for i, x in enumerate(lines)
+               if ("weekly menu" in x.lower() or x.lower().startswith("wochenmen")) and _week(lines[i:i + 3], d)), None)
     if wi is None:
-        raise ValueError(f"Roots: kein Wochenmenü gefunden ({len(page)} Zeichen, Titel: {retry.title(page)})")
+        k = page.find("Weekly Menu")
+        snippet = re.sub(r"\s+", " ", page[max(0, k - 150):k + 250]) if k >= 0 else ""
+        raise ValueError(f"Roots: kein Wochenmenü gefunden ({len(page)} Zeichen, Titel: {retry.title(page)}, "
+                         f"Umfeld: {snippet!r})")
     wk = _week(lines[wi:wi + 3], d)
     if not wk or not (wk[0] <= d <= wk[1]):
         return []                                    # Wochenmenü einer anderen Woche
