@@ -750,5 +750,329 @@
   ],
   "note": "",
   "as_of": "2026-12-18"
+ },
+ "Peking Garden": {
+  "source": "https://www.peking-garden.ch/menue/",
+  "as_of": "2026-12-18",
+  "note": "Preise aus dem Online-Shop (Abholung/Lieferung); Buffetpreis vor Ort nicht publiziert.",
+  "sections": [
+   [
+    "Hauptgerichte",
+    [
+     [
+      "Chicken Katsu",
+      "Knuspriges Pouletschnitzel an Currysauce",
+      null,
+      ""
+     ],
+     [
+      "Peking Reis",
+      "Gebratener Reis mit Ei und Gemüse, Rind",
+      19.5,
+      ""
+     ],
+     [
+      "Peking-Spezial Rind Cansiu",
+      "Knusprige Rindfleischstreifen, süss-sauer-scharf, Naturreis",
+      20.5,
+      ""
+     ],
+     [
+      "Satay Nudeln",
+      "Gebratene Nudeln mit Erdnusssauce, Krevetten",
+      21.5,
+      ""
+     ],
+     [
+      "Satayspiessli Menü",
+      "Pouletspiesse an Erdnusssauce, gebratener Reis",
+      20.5,
+      ""
+     ],
+     [
+      "Chicken Teriyaki",
+      "Chicken Nuggets in Teriyaki-Sauce, gebratener Reis",
+      22.0,
+      ""
+     ],
+     [
+      "Ente kantonesischer Art",
+      "Entenbruststreifen an Hoi-Sin-Sauce, Naturreis",
+      21.5,
+      ""
+     ],
+     [
+      "Poulet Süss-Sauer",
+      "Chicken Nuggets im Backteig, Naturreis",
+      18.5,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Vorspeisen",
+    [
+     [
+      "Snackplatte",
+      "Nuggets, Satay, Wan-Ton, Krevetten, Frühlingsrolle",
+      32.5,
+      ""
+     ]
+    ]
+   ]
+  ],
+  "from": "Online-Shop des Lokals"
+ },
+ "Markthalle": {
+  "source": "https://www.restaurant-markthalle.ch/essen-trinken/",
+  "as_of": "2026-12-18",
+  "note": "Mittagskarte vom 18.12.2026; Plats du jour wechseln täglich, Preise als Richtwert.",
+  "sections": [
+   [
+    "Vorspeisen",
+    [
+     [
+      "Salat oder Suppe",
+      "kombinierbar mit Hauptgang",
+      4.5,
+      ""
+     ],
+     [
+      "Tagessuppe",
+      "gross",
+      19.5,
+      ""
+     ],
+     [
+      "Marktsalat",
+      "gross",
+      19.5,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Mittag – Plats du jour",
+    [
+     [
+      "Maccheroni von Pasta Mercato",
+      "Käsesauce, Kartoffeln, Bergkäse, Apfelmus",
+      21.0,
+      "veg"
+     ],
+     [
+      "Schwarzwurzel-Quiche",
+      "Brokkoli-Kürbissalat, Haselnüsse",
+      24.0,
+      "veg"
+     ],
+     [
+      "Tranchen vom Bio Weiderind Rippenstück",
+      "Annakartoffeln, Brokkoli, Molejus / Schweiz",
+      27.5,
+      ""
+     ],
+     [
+      "Gebratene Schweizer Felchenfilets",
+      "Pilawreis, Kürbis, Zitronen-Kapernbutter",
+      28.5,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Mittag – Plats de la semaine",
+    [
+     [
+      "Vegi-Omelette",
+      "Gemüse, Pilze, Bergkäse",
+      20.5,
+      "veg"
+     ],
+     [
+      "Moules et frites (650 g)",
+      "Knoblauch, Weisswein, Rahm, Pommes frites / Holland",
+      38.0,
+      ""
+     ],
+     [
+      "Hacktätschli (Rind & Kalb)",
+      "Kartoffelstampf, Jus, Röstzwiebeln / Schweiz",
+      30.5,
+      ""
+     ],
+     [
+      "Geheimes Metzgerstück vom Rind",
+      "Trüffel-Parmesan-Frites, Schalottenvinaigrette / Schweiz",
+      38.5,
+      ""
+     ],
+     [
+      "Rindstatar 100 g",
+      "getoastetes Baguette; 200 g 39.50; Pommes frites + 9.50",
+      24.0,
+      ""
+     ]
+    ]
+   ]
+  ],
+  "from": "Mittagskarte als Screenshot übermittelt"
+ },
+ "les halles": {
+  "source": "https://www.les-halles.ch/",
+  "as_of": "2026-12-18",
+  "note": "Die Website war nicht erreichbar. Bei Spannen zählt der tiefste Preis.",
+  "sections": [
+   [
+    "Vorspeisen",
+    [
+     [
+      "Tagessuppe",
+      "",
+      8.5,
+      ""
+     ],
+     [
+      "Salatteller klein",
+      "Selbstbedienung",
+      11.5,
+      "vegan"
+     ],
+     [
+      "Salatteller gross",
+      "Selbstbedienung",
+      16.5,
+      "vegan"
+     ],
+     [
+      "Samosa mit gemischtem Salat klein",
+      "",
+      18.0,
+      "vegan"
+     ],
+     [
+      "Salade au Chèvre chaud klein",
+      "",
+      15.5,
+      "veg"
+     ],
+     [
+      "Moules mit Frites klein",
+      "",
+      27.0,
+      ""
+     ],
+     [
+      "Le Tartare klein",
+      "",
+      26.0,
+      ""
+     ]
+    ]
+   ],
+   [
+    "Hauptspeisen",
+    [
+     [
+      "Plat du Jour",
+      "CHF 19 bis 32",
+      19.0,
+      ""
+     ],
+     [
+      "Pasta du Jour",
+      "CHF 17 bis 25",
+      17.0,
+      ""
+     ],
+     [
+      "Salade au Chèvre chaud gross",
+      "",
+      21.5,
+      "veg"
+     ],
+     [
+      "Moules mit Frites gross",
+      "",
+      33.0,
+      ""
+     ],
+     [
+      "Bio-Bistecca mit Frites und Saisongemüse",
+      "Mittag mit Salat oder Pasta CHF 31; sonst",
+      44.0,
+      ""
+     ],
+     [
+      "Bio-Beefsteak Tartare",
+      "",
+      32.0,
+      ""
+     ],
+     [
+      "Tagesspezialität",
+      "ab",
+      24.0,
+      ""
+     ],
+     [
+      "Samosa mit gemischtem Salat",
+      "",
+      27.0,
+      "vegan"
+     ]
+    ]
+   ]
+  ],
+  "from": "Speisekarte als Screenshot übermittelt"
+ },
+ "Salotto": {
+  "source": "https://salotto-zurich.com/",
+  "as_of": "2017-10",
+  "note": "Nur Richtwert: Die Tageskarte wechselt, heutige Preise können höher sein.",
+  "sections": [
+   [
+    "Warme Speisen (Tafel Okt. 2017)",
+    [
+     [
+      "Gnocchi Pomodoro",
+      "",
+      17.0,
+      "veg"
+     ],
+     [
+      "Gnocchi Bolognese",
+      "",
+      19.5,
+      ""
+     ],
+     [
+      "Wochenravioli",
+      "",
+      21.0,
+      ""
+     ],
+     [
+      "Chili con Carne (Beef)",
+      "",
+      19.0,
+      ""
+     ],
+     [
+      "Red Thai Curry vegi",
+      "",
+      15.5,
+      "veg"
+     ],
+     [
+      "Red Thai Curry Chicken",
+      "",
+      19.5,
+      ""
+     ]
+    ]
+   ]
+  ],
+  "from": "Foto der Tafel auf Google Maps"
  }
 }

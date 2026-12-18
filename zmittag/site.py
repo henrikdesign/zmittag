@@ -159,7 +159,7 @@ def build_data(days: list[VenueDay], d: date,
             "open": h is not None, "hours": f"{h[0]:%H:%M}–{h[1]:%H:%M}" if h else "",
             "status": "" if h else "Heute geschlossen.", "route": f.route, "dishes": md,
             **_price_stats(prices), "seats": f.seats, "changing": f.changing,
-            "source": m.get("source") or f.url, "menuNote": m.get("note", ""), "menuAsOf": m.get("as_of", ""),
+            "source": m.get("source") or f.url, "menuNote": m.get("note", ""), "menuAsOf": m.get("as_of", ""), "menuFrom": m.get("from", ""),
             "web": f.url or maps_url(f.name, f.place_id), "webMaps": not f.url,
         })
     return {
