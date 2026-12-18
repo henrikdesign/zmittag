@@ -1,4 +1,6 @@
-"""Simulation: echte Quellen für ein Datum lesen, Karte und Seite bauen, nichts senden.
+"""Simulation: echte Quellen für ein Datum lesen und die Seite bauen, ohne etwas zu veröffentlichen.
+
+Aufruf: SIM_DATE=2026-12-21 python scripts/simulate.py   (ohne SIM_DATE: morgen)
 
 Gibt eine Übersicht pro Quelle aus und am Schluss die Seitendaten (gzip + base64)
 zwischen Markierungen, damit sich die Seite ausserhalb nachbauen lässt.
@@ -15,7 +17,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from zmittag import cards, site, weather  # noqa: E402
+from zmittag import site, weather  # noqa: E402
 from zmittag.__main__ import _get_bytes, _get_text  # noqa: E402
 from zmittag.collect import collect  # noqa: E402
 
@@ -41,12 +43,6 @@ for vd in days:
 wx = weather.fetch(d, _get_text)
 print("\n--- Wetter 11–14 Uhr ---")
 print(json.dumps(wx, ensure_ascii=False) if wx else "KEIN WETTER")
-
-print("\n--- Teams-Karte ---")
-for name, fn in cards.DESIGNS.items():
-    msg = cards.teams_message(fn(days, weather=wx))
-    size = len(json.dumps(msg, ensure_ascii=False).encode())
-    print(f"{name:13} {size:6} Bytes  {'OK' if size <= cards.MAX_BYTES else 'ZU GROSS -> Rückfall auf kompakt'}")
 
 data = site.build_data(days, d, weather=wx)
 html = site.render(data)

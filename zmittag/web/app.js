@@ -1,296 +1,5 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>nose zmittag experience</title>
-<meta name="claude:search" content="Tägliche Mittagsübersicht für Nose AG in Zürich-West: schwarze Karte mit Plättchen für Tagesmenüs, feste Karten und Foodtrucks, darunter eine Liste mit den heutigen Gerichten, Preisen, Gehzeit und Bewertung. Mit Suche, Filtern und einem Rad zum Auslosen. Auch bekannt als Lunch-Map oder Restaurant-Finder.">
-<style>
-/* Helvetica Neue LT Pro: nur die lokal installierte Schrift wird benutzt (Desktop-Lizenz), es wird keine Schriftdatei mitgeliefert */
-@font-face{font-family:"Nose Helvetica";font-weight:200;src:local("HelveticaNeueLTPro-Th"),local("Helvetica Neue LT Pro 35 Thin")}
-@font-face{font-family:"Nose Helvetica";font-weight:300;src:local("HelveticaNeueLTPro-Lt"),local("Helvetica Neue LT Pro 45 Light")}
-@font-face{font-family:"Nose Helvetica";font-weight:400;src:local("HelveticaNeueLTPro-Roman"),local("Helvetica Neue LT Pro 55 Roman")}
-@font-face{font-family:"Nose Helvetica";font-weight:500;src:local("HelveticaNeueLTPro-Md"),local("Helvetica Neue LT Pro 65 Medium")}
-@font-face{font-family:"Nose Helvetica";font-weight:600;src:local("HelveticaNeueLTPro-Bd"),local("Helvetica Neue LT Pro 75 Bold")}
-@font-face{font-family:"Nose Helvetica";font-weight:700;src:local("HelveticaNeueLTPro-Bd"),local("Helvetica Neue LT Pro 75 Bold")}
-:root{color-scheme:dark;--bg:#000;--ink:#fff;--sub:#b4b4b4;--line:#2a2a2a;--red:#e10e15;--panel:#121212;--fill:#1a1a1a;--fill2:#2a2a2a;--r:10px;--m:48px;--g:24px}
-@media(max-width:1199px){:root{--m:32px}}@media(max-width:767px){:root{--m:16px;--g:16px}}
-html{scrollbar-width:thin;scrollbar-color:#3a3a3a transparent}
-::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#3a3a3a;border-radius:8px}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "Nose Helvetica","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.6px;overflow-x:clip}
-h1,h2,h3{font-weight:300;line-height:1.05;margin:0}
-/* 45 Light nur für grosse Schrift: in kleinen Grössen verschwinden unter Windows die i-Punkte */
-.row .nm,.wheel-res b{font-weight:300}
-b,strong{font-weight:600}
-button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.wrap{max-width:1440px;margin:0 auto;padding:0 var(--m)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-
-<style>
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0 var(--g);padding-top:32px;padding-bottom:32px}
-.top .side{grid-column:2;grid-row:1/3}
-@media(max-width:560px){.top .lead{display:contents}.top .brand{grid-column:1/-1;grid-row:1;margin-bottom:10px}.top .day{grid-column:1/-1;grid-row:2;font-size:clamp(30px,8.4vw,36px);line-height:40px;margin-top:0}.top .side{grid-column:1/-1;grid-row:3;margin-top:16px;gap:24px}.top .side svg{width:32px;height:32px}.top .side .spinbtn,.top .side .wx{flex-direction:row;gap:8px;align-items:center}}
-.brand{display:flex;align-items:baseline;gap:.3em;font-size:28px;line-height:1;white-space:nowrap}
-@media(max-width:560px){.brand{font-size:clamp(20px,6.4vw,26px)}}
-.brand .n{color:#e10e15;font-weight:600;letter-spacing:-.015em}
-.brand .z{color:#d2d2d2;font-weight:600;letter-spacing:-.015em}  /* wie «design experience» auf nose.ch: fett, hellgrau */
-.day{color:#fff;font-size:clamp(36px,4.4vw,64px);line-height:1;margin-top:8px}
-.wx{text-decoration:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;font-size:13px;line-height:16px;color:var(--sub);white-space:nowrap}
-.wx svg{width:52px;height:52px;display:block}
-.wx b{color:var(--ink);font-weight:600}
-.wx:hover span,.wx:focus-visible span{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.spinbtn span{line-height:16px}
-.side{display:flex;align-items:flex-start;gap:22px;flex:none}
-.spinbtn{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--sub)}
-.spinbtn svg{width:52px;height:52px;display:block;animation:wspin 12s linear infinite}
-.spinbtn:hover svg{animation-duration:2s}
-@keyframes wspin{to{transform:rotate(360deg)}}
-.spinbtn:hover{color:var(--ink)}
-.wheel-dlg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;padding:16px}
-.wheel-dlg.on{display:flex}
-.wheel-box{background:#0d0d0d;border:0;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.7);width:min(560px,100%);max-height:100%;overflow:auto;overflow-x:hidden;padding:20px;position:relative;text-align:center}
-.wheel-box h2{font-size:26px;text-align:left;padding-right:44px}
-.wheel-box h2 span{color:#64dbe4}
-.wheel-box .x,.pop .x{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--fill);border:0;font-size:20px;line-height:1;color:var(--sub);display:flex;align-items:center;justify-content:center}
-.wheel-box .x:hover,.pop .x:hover{background:var(--fill2);color:var(--ink)}
-.wheel-stage{position:relative;width:min(440px,100%,calc(100vh - 320px));min-width:240px;margin:16px auto 26px;aspect-ratio:1;overflow:hidden}
-.wheel-stage svg.w{width:100%;height:100%;display:block;transition:transform 4.2s cubic-bezier(.12,.72,.08,1)}
-.wheel-stage .ptr{position:absolute;left:50%;top:0;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid #fff;filter:drop-shadow(0 2px 2px #000)}
-.wheel-stage .hub{position:absolute;left:50%;top:50%;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#000;border:2px solid #fff;color:#fff;font-size:clamp(13px,3.4vw,17px);display:flex;align-items:center;justify-content:center}
-.wheel-stage .hub:disabled{opacity:.6;cursor:default}
-.wheel-res{min-height:96px;font-size:15px;color:var(--sub)}
-.wheel-res b{display:block;font-weight:300;font-size:32px;color:var(--ink);margin-bottom:4px}
-.wheel-res button{margin-top:12px;background:#e30003;border:0;border-radius:999px;color:#fff;padding:10px 20px}
-.wheel-res button:hover{background:#ff2a2a}
-.wheel-opts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:13px;margin-bottom:16px}
-.wheel-opts button{background:var(--fill);border:0;border-radius:999px;padding:7px 14px;color:var(--sub)}
-.wheel-opts button:hover{color:var(--ink)}
-.wheel-opts button[aria-pressed="true"]{background:#fff;color:#000}
-@media (max-width:560px){.side{gap:12px}.spinbtn svg,.wx svg{width:40px;height:40px}.spinbtn span{display:none}}
-.warn{display:none;border:0;border-left:3px solid var(--red);background:#1a0606;color:var(--ink);padding:10px 14px;margin:0 0 14px;font-size:15px}
-.warn.on{display:flex;gap:10px;align-items:center}
-.warn b{color:var(--red)}
-</style>
-<header class="wrap">
- <div class="top">
-  <div class="lead">
-   <div class="brand"><span class="n">nose</span><span class="z">zmittag experience</span></div>
-   <h1 class="day" id="day"></h1>
-  </div>
-  <div class="side">
-   <button class="spinbtn" id="spinbtn" type="button" aria-haspopup="dialog" title="Restaurant auslosen"><svg viewBox="-26 -26 52 52" aria-hidden="true"><path d="M0 0L0.00 -24.00A24 24 0 0 1 16.97 -16.97Z" fill="#e30003"/><path d="M0 0L16.97 -16.97A24 24 0 0 1 24.00 0.00Z" fill="#64dbe4"/><path d="M0 0L24.00 0.00A24 24 0 0 1 16.97 16.97Z" fill="#7100cb"/><path d="M0 0L16.97 16.97A24 24 0 0 1 0.00 24.00Z" fill="#e4de00"/><path d="M0 0L0.00 24.00A24 24 0 0 1 -16.97 16.97Z" fill="#e400e4"/><path d="M0 0L-16.97 16.97A24 24 0 0 1 -24.00 0.00Z" fill="#d0c597"/><path d="M0 0L-24.00 0.00A24 24 0 0 1 -16.97 -16.97Z" fill="#bc00d7"/><path d="M0 0L-16.97 -16.97A24 24 0 0 1 -0.00 -24.00Z" fill="#e48420"/><circle r="6" fill="#000" stroke="#fff" stroke-width="1.5"/></svg><span>Auslosen</span></button>
-   <a class="wx" id="wx" aria-live="polite" href="https://www.meteoschweiz.admin.ch/lokalprognose/zuerich/8005.html" target="_blank" rel="noopener" title="Wetterbericht von MeteoSchweiz für 8005 Zürich"></a>
-  </div>
- </div>
- <div class="warn" id="warn" role="alert"></div>
-</header>
-
-<style>
-/* Karte in derselben Breite wie der Text, mit runden Ecken */
-.mapwrap{position:relative;height:42vh;min-height:320px;max-height:520px;width:calc(min(100%, 1440px) - 2 * var(--m));margin:0 auto;background:#050505;border:0;border-radius:16px;overflow:hidden;touch-action:pan-x pan-y}
-/* Hinweis, wenn man über der Karte scrollt: die Seite scrollt weiter, die Karte bleibt stehen */
-.gesture{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font-size:17px;text-align:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
-.gesture.on{opacity:1}
-#map{width:100%;height:100%;display:block;cursor:grab;user-select:none;-webkit-user-select:none}
-@media(max-width:767px){.mapwrap{height:64vh;height:64svh;min-height:420px;max-height:680px}}
-.fiesta{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.fiesta-mute{position:absolute;left:16px;top:48px;z-index:5;background:#121212;color:#fff;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer}.fiesta-mute:hover{background:#2a2a2a}.fiesta-mute:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.mapwrap text{user-select:none;-webkit-user-select:none}
-#map.drag{cursor:grabbing}
-.ctrl{position:absolute;right:12px;top:12px;display:grid;gap:6px;z-index:3}
-.ctrl{gap:0;background:rgba(26,26,26,.92);border-radius:var(--r);overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.5)}
-.ctrl button{width:40px;height:40px;background:none;border:0;font-size:20px;line-height:1;color:#ddd}
-.ctrl button+button{border-top:1px solid #2c2c2c}
-.ctrl button:hover{background:var(--fill2);color:#fff}
-.legend{position:absolute;left:16px;top:12px;font-size:12px;color:var(--sub);display:flex;gap:14px;flex-wrap:wrap;padding:4px 0;z-index:2;text-shadow:0 0 4px #000,0 0 8px #000}
-.legend i{margin-right:6px;vertical-align:-1px}
-.legend em{font-style:normal;color:#8a8a8a;margin-left:4px}
-@media(max-width:767px){.legend em{display:none}}
-.mk{display:inline-block;width:16px;height:16px;flex:none;vertical-align:-3px}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-
-.row .nm .mk{margin-right:8px;vertical-align:-1px}
-.credit{position:absolute;right:14px;bottom:8px;font-size:11px;color:#777;z-index:2}
-.pin{cursor:pointer;outline:none}
-/* kein Rahmen um den angeklickten Namen; mit der Tastatur zeigt eine Unterstreichung, welcher Pin gewählt ist */
-.pin:focus,.pin:focus-visible{outline:none}
-.pin:focus-visible text{text-decoration:underline}
-.pin:focus-visible .dot{stroke:#fff}
-.pin .sc{transition:transform .15s ease-out}
-.pin:hover .sc,.pin.sel .sc,.pin.hl .sc,.pin:focus-visible .sc{transform:scale(1.3)}
-.pin:hover text,.pin.sel text{fill:var(--red)}
-@media (prefers-reduced-motion:reduce){.pin .sc{transition:none}}
-/* Foodtruck-Ring beim Darüberfahren genau wie die weissen Punkte: weisse Scheibe, aussen Radius 7 (Ring-Radius 4.2 + halber Rand 2.8) */
-.pin.hl text{fill:var(--red)}
-.pin.dim{opacity:.22}
-.pin text,.office text,.street{pointer-events:none;stroke:none}
-.pin text{fill:#fff;letter-spacing:.2px;font-weight:300}  /* gleicher Schnitt wie die Namen in der Liste */
-.street{fill:#777;font-size:11px;letter-spacing:.3px;font-weight:300}
-/* Popup */
-.pop{position:absolute;z-index:4;width:340px;max-height:calc(100% - 24px);overflow:hidden;background:#121212;border:0;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.7);padding:16px 16px 12px;display:none}
-.pop.on{display:flex;flex-direction:column}
-.pop .body{overflow-y:auto;overflow-x:hidden;min-height:0;flex:1 1 auto;overscroll-behavior:contain;margin-right:-8px;padding-right:8px}
-.pop h2{color:var(--red);font-size:26px;padding-right:40px}
-.pop .menu{border-bottom:1px solid #222}
-.pop .menu h3.sec{font-size:13px;letter-spacing:.4px;color:var(--sub);font-weight:600;margin:14px 0 2px}
-.pop .menu .dish{grid-template-columns:minmax(0,1fr)}
-.pop .mnote{font-size:11px;color:#888;margin-top:6px}
-.pop .meta{color:var(--sub);font-size:13px;margin:6px 0 10px}
-.pop .acts{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:0;padding-top:12px;border-top:1px solid #222;font-size:14px;flex:none}
-.pop .acts a{text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:1px}
-.pop .acts a:hover{color:var(--red);border-color:var(--red)}
-.pts{display:inline-flex;gap:4px}
-.pt{width:32px;height:32px;border-radius:50%;border:0;background:var(--fill);color:var(--sub);font-size:13px;padding:0;display:inline-flex;align-items:center;justify-content:center}
-.pt:hover{background:var(--fill2);color:var(--ink)}
-.pt.on{background:#fff;color:#000}
-.score small{color:var(--sub);font-size:12px}
-.votes{display:inline-flex;gap:6px;align-items:center;flex:0 0 auto}
-.score{min-width:44px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px;color:#fff}
-.score i{flex:0 0 auto;display:inline-block;width:12px;height:12px;border-radius:50%;box-sizing:border-box}
-.score.big i{width:16px;height:16px}
-@media(max-width:700px){.pop{left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto;max-height:60%}}
-.dish{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid #222}
-.dish.noimg{grid-template-columns:minmax(0,1fr)}
-.dish img{width:72px;height:54px;object-fit:cover;display:block;background:#222;border-radius:6px}
-.dish .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.dish .p{white-space:nowrap}
-.dish .d{color:var(--sub);font-size:13px}
-.tags{font-size:12px;margin-top:2px;color:#7ad67a}
-.closed{color:var(--sub)}
-</style>
-<div class="wheel-dlg" id="wheel" role="dialog" aria-modal="true" aria-labelledby="wheel-h">
- <div class="wheel-box">
-  <h2 id="wheel-h">Wohin <span>zmittag?</span></h2>
-  <button class="x" id="wheel-x" type="button" aria-label="Schliessen">×</button>
-  <div class="wheel-stage"><svg class="w" id="wheel-svg" viewBox="-100 -100 200 200" aria-hidden="true"></svg><div class="ptr"></div><button class="hub" id="wheel-go" type="button">Drehen</button></div>
-  <div class="wheel-opts" role="group" aria-label="Was kommt aufs Rad">
-   <button type="button" data-w="open">Alle offenen</button><button type="button" data-w="near">Unter 10 Min.</button><button type="button" id="wheel-cheap" aria-pressed="false" title="Typischer Preis eines Hauptgerichts unter 20 CHF; Lokale ohne Preisangabe fallen weg">Unter 20 CHF</button><button type="button" id="wheel-new" hidden>Neu mischen</button>
-  </div>
-  <div class="wheel-res" id="wheel-res" aria-live="polite"></div>
- </div>
-</div>
-
-<style>
-.st{font-size:13px;line-height:16px;color:var(--sub)}
-.st.on{color:var(--sub)}.st.soon{color:var(--red)}.st.off{color:#6a6a6a}
-.prevnote{background:var(--fill);color:var(--sub);font-size:13px;line-height:16px;padding:8px var(--m);text-align:center}
-</style>
-<section class="mapwrap" id="mapwrap" aria-label="Karte">
- <div class="edge" id="edge" aria-hidden="true"><i></i><span></span></div>
- <div class="gesture" id="gesture" aria-hidden="true"></div>
- <svg id="map" role="application" aria-label="Karte der Lokale rund um Nose. Ziehen zum Verschieben, Pins antippen für Details."></svg>
- <div class="legend" id="legend"></div>
- <div class="ctrl"><button id="zin" aria-label="Hineinzoomen">+</button><button id="zout" aria-label="Herauszoomen">−</button><button id="home" aria-label="Zurück zu Nose">⌖</button></div>
- <div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="popTitle"></div>
- <div class="credit" id="credit"></div>
-</section>
-
-<style>
-.listhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px var(--g);padding:64px 0 24px}
-.listhead h2{color:var(--red);font-size:clamp(28px,3vw,40px);line-height:1.2}
-.opts{display:flex;flex-direction:column;gap:8px;align-items:stretch}
-.search{font:inherit;font-size:16px;letter-spacing:0;background:var(--fill);color:var(--ink);border:0;border-radius:999px;padding:10px 16px;min-height:44px;width:100%}
-.search::placeholder{color:#8a8a8a}
-.search:focus,.search:focus-visible{outline:2px solid #fff;outline-offset:0}
-.seg{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center;font-size:15px}
-.seg span{color:var(--sub);font-size:13px;flex:0 0 64px}
-.seg button{background:none;border:0;border-bottom:1px solid transparent;padding:8px 0 3px;min-height:40px}
-.seg button[aria-pressed=true]{border-bottom-color:var(--ink)}
-.seg button:hover{color:var(--red)}
-@media(max-width:700px){.opts{align-items:stretch;width:100%}.seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 16px;margin:0 -20px;padding:0 20px}.seg::-webkit-scrollbar{display:none}.seg span{flex:0 0 auto;margin-right:2px}.seg button{flex:0 0 auto;white-space:nowrap}}
-.rows{border-top:1px solid var(--line)}
-.rowhead{display:grid;grid-template-columns:var(--cols);gap:0 var(--g);align-items:end;padding:10px 0 8px;position:sticky;top:0;z-index:3;background:var(--bg)}
-.rowhead button,.rowhead .hsub{background:none;border:0;padding:4px 0;font-size:13px;color:var(--sub);text-align:left;white-space:nowrap}
-.rowhead button{cursor:pointer}
-.rowhead button{justify-self:start}
-.rowhead button.r{text-align:right;justify-self:end}
-.rowhead button:hover{color:var(--red)}
-.rowhead button[aria-sort=ascending],.rowhead button[aria-sort=descending]{color:var(--ink)}
-.rowhead button{position:relative}
-.rowhead button .dir{position:absolute;left:100%;margin-left:3px}
-.rowhead button.r .dir{left:auto;right:100%;margin:0 3px 0 0}
-.rowhead .short{display:none}
-.listwrap{--cols:repeat(12,minmax(0,1fr))}
-.row{display:grid;grid-template-columns:var(--cols);gap:0 var(--g);align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 0;min-height:72px}
-.row>:nth-child(1),.rowhead>:nth-child(1){grid-column:span 3}.row>:nth-child(2),.rowhead>:nth-child(2){grid-column:span 5}
-.row>:nth-child(3),.rowhead>:nth-child(3){grid-column:span 2}.row>:nth-child(4),.rowhead>:nth-child(4){grid-column:span 2}
-.row.hl .nm{color:var(--red)}
-.row .a1{display:block;font-size:15px;line-height:24px;color:var(--ink)}
-.row .a2{display:block;font-size:13px;line-height:16px;color:var(--sub)}
-.row .num .q{display:block;color:#8a8a8a;font-size:11px}
-.grp{display:flex;gap:12px;align-items:baseline;padding:48px 0 16px;border-bottom:1px solid var(--line)}
-.grp:first-child{padding-top:8px}
-.grp h3{font-size:20px;line-height:24px;font-weight:600}
-.grp span{font-size:20px;line-height:24px;font-weight:300;color:var(--sub)}
-.grp+.none{padding:16px 0;color:var(--sub);font-size:15px;border-bottom:1px solid var(--line)}
-.row .dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;font-size:15px;line-height:24px}
-.row .dl i{font-style:normal;color:var(--sub);text-align:right}
-.row .dl .mr{grid-column:1/-1;font-size:13px;color:var(--sub)}
-.pin .core{pointer-events:none}
-/* Zeigt zum Lokal, wenn es beim Überfahren der Liste ausserhalb des Kartenausschnitts liegt */
-.edge{position:absolute;z-index:4;display:none;align-items:center;gap:6px;pointer-events:none;transform:translate(-50%,-50%);font-size:13px;color:#fff;text-shadow:0 0 4px #000,0 0 8px #000;white-space:nowrap}
-.edge.on{display:flex}
-.edge i{width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:12px solid #fff;filter:drop-shadow(0 0 3px #000)}
-.pin.gone{display:none}
-.row:hover .nm{color:var(--red)}
-.row .nm{font-size:20px;line-height:24px}
-.row .k{font-size:13px;line-height:16px}
-.row .sub{color:var(--sub);font-size:14px}
-.row .num{text-align:right;white-space:nowrap;font-size:15px;line-height:24px}
-.row .num small{display:block;color:var(--sub);font-size:12px;line-height:16px}
-.row .num .um{color:var(--sub);font-size:12px}
-.row.off{opacity:.45}
-.row .rm{display:none}
-@media(max-width:767px){.listwrap{--cols:minmax(0,1fr) 56px 64px}.row>:nth-child(5),.rowhead>:nth-child(5){display:none}.row .rm{display:inline;margin-left:8px;color:var(--sub);font-size:13px}.row .rm .score{font-size:13px}.row .num .um{display:none}.row .nm{font-size:18px}.row>*,.rowhead>*{grid-column:auto!important}.row,.rowhead{gap:4px 8px}.row .sub{grid-column:1/-1!important;order:5}.rowhead .hsub{display:none}.rowhead button{font-size:12px}.rowhead .long{display:none}.rowhead .short{display:inline}}
-.foot{font-size:13px;color:#888;padding:22px 0 6px;max-width:80ch}
-.more{font-size:12px;color:#777;max-width:80ch;margin:0 0 40px}
-.more summary{cursor:pointer;color:#999;padding:4px 0;list-style:none}
-.more summary::-webkit-details-marker{display:none}
-.more summary::before{content:"+ "}
-.more[open] summary::before{content:"– "}
-.more summary:hover{color:var(--ink)}
-.more p{margin:6px 0}
-</style>
-<section class="wrap listwrap" aria-label="Liste">
- <div class="listhead">
-  <h2 id="count">Lokale</h2>
-  <div class="opts">
-   <input id="q" class="search" type="search" placeholder="Lokal, Gericht oder z. B. Fisch, vegan, scharf" aria-label="Lokal oder Gericht suchen">
-   <div class="seg" role="group" aria-label="Filter"><span>Zeigen</span>
-    <button id="f-today" data-f="today" aria-pressed="true">Heute offen</button>
-    <button id="f-open" data-f="open" aria-pressed="false">Jetzt offen</button>
-    <button id="f-seats" data-f="seats" aria-pressed="false" title="Lokale mit Sitzplätzen – ohne reine Take-aways und Foodtrucks">Mit Sitzplätzen</button>
-    <button id="f-all" data-f="all" aria-pressed="false">Alle</button>
-   </div>
-  </div>
- </div>
- <!-- Kopfzeile: ein Klick auf einen Spaltentitel sortiert danach, ein zweiter Klick kehrt die Richtung um -->
- <div class="rowhead" role="group" aria-label="Sortieren nach">
-  <button id="s-name" data-s="name">Lokal</button>
-  <span class="hsub">Angebot</span>
-  <button id="s-walk" data-s="walk" class="r">Gehzeit</button>
-  <button id="s-price" data-s="price" class="r" title="Typischer Preis eines Hauptgerichts (Median der Karte bzw. der heutigen Menüs)">Preis</button>
- </div>
- <div class="rows" id="rows"></div>
- <p class="foot" id="foot">Angaben ohne Gewähr – massgebend ist das Angebot vor Ort.</p>
- <details class="more"><summary>Wie funktioniert das?</summary>
-  <p>Preise in CHF (Mensen: Preis für Externe), „ca.“ = typischer Preis eines Hauptgerichts (Median); „Richtwert“ = Preis aus älterer oder indirekter Quelle. Speisekarten stammen von den Websites der Lokale (Stand im Fenster). „Mit Sitzplätzen“ blendet reine Take-aways und Foodtrucks aus.</p>
-  <p>Gehzeit: Fussweg ab Nose, berechnet mit einem Routenplaner auf OpenStreetMap-Daten. Wetter: Open-Meteo, 11–14 Uhr; Klick aufs Wetter öffnet MeteoSchweiz.</p>
-  <p id="fontinfo"></p>
- </details>
-</section>
-
-<script>
-window.ZMITTAG = /*ZMITTAG_DATA*/null;
-</script>
-<script>
+// Zmittag – Logik der Tagesseite (wird beim Bauen in index.html eingesetzt).
+// Die Tagesdaten liegen in window.ZMITTAG; alles läuft in einem Block, damit nichts global wird.
 {
 const Z = window.ZMITTAG || {day:{places:[]}, map:{}};
 const D = Z.day, M = Z.map || {};
@@ -532,88 +241,8 @@ svg.addEventListener("pointerup", e => { const tap = moved < 6 && ptr.size === 1
 svg.addEventListener("pointercancel", up);
 new ResizeObserver(() => vb && apply()).observe(svg);
 
-// ---------- Bewertung: 1 bis 5 Punkte pro Lokal, eine Stimme pro Gerät (jederzeit änderbar)
-// Speicher, in dieser Reihenfolge: 1) Bewertungs-Server (Cloudflare, D.voteApi) – geteilt mit allen,
-// 2) Datenbank des Claude-Artifacts – geteilt mit allen, die es offen haben, 3) nur dieser Browser.
-const agg = {};            // agg[id] = {avg, n}
-const myVote = {};         // myVote[id] = 1..5
-let store = null, uid = null, mode = "local";
-try { Object.assign(myVote, JSON.parse(localStorage.getItem("zm-score") || "{}")); } catch (e) {}
-// Zufällige Geräte-ID, nur in diesem Browser gespeichert: damit gehört die Stimme diesem Gerät und lässt sich ändern
-function deviceId() {
-  let id = null;
-  try { id = localStorage.getItem("zm-device"); } catch (e) {}
-  if (!/^[a-f0-9]{32}$/.test(id || "")) {
-    id = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
-    try { localStorage.setItem("zm-device", id); } catch (e) {}
-  }
-  return id;
-}
-const DEVICE = deviceId();
-const avg = id => agg[id]?.avg ?? null, nVotes = id => agg[id]?.n || 0;
-// Farbe nach Durchschnitt: Signalrot – Orange – Gelb – Hellgrün – Dunkelgrün
-const SCORE_COLORS = ["#c1121c", "#f28c00", "#f2d000", "#8fd14f", "#1e7a34"];
-const scoreColor = id => avg(id) == null ? null : SCORE_COLORS[Math.max(0, Math.min(4, Math.round(avg(id)) - 1))];
-const fmt = x => x.toFixed(1).replace(".0", "");
-function scoreDot(id, big) {
-  const c = scoreColor(id), n = nVotes(id);
-  const label = n ? `Durchschnitt ${avg(id).toFixed(1)} von 5, ${n} ${n === 1 ? "Stimme" : "Stimmen"}` : "noch keine Bewertung";
-  return `<span class="score${big ? " big" : ""}" title="${label}" aria-label="${label}"><i style="${c ? "background:" + c : "border:1px solid #666"}"></i>${n ? fmt(avg(id)) + (big ? ` <small>(${n})</small>` : "") : ""}</span>`;
-}
-function votesHTML(id) {
-  const mine = myVote[id] || 0;
-  const dots = [1, 2, 3, 4, 5].map(v => `<button class="pt${v <= mine ? " on" : ""}" data-id="${esc(id)}" data-v="${v}" aria-pressed="${v === mine}" aria-label="${v} von 5 Punkten${v === mine ? " – nochmals tippen nimmt die Stimme zurück" : ""}" title="${v} von 5">${v}</button>`).join("");
-  return `<span class="votes"><span class="pts" role="group" aria-label="Deine Bewertung">${dots}</span>${scoreDot(id, true)}</span>`;
-}
-function localAgg() { for (const k in agg) delete agg[k]; for (const [id, v] of Object.entries(myVote)) agg[id] = {avg: v, n: 1}; }
-function applyServer(r) {
-  for (const k in agg) delete agg[k]; Object.assign(agg, r.scores || {});
-  for (const k in myVote) delete myVote[k]; Object.assign(myVote, r.mine || {});
-  try { localStorage.setItem("zm-score", JSON.stringify(myVote)); } catch (e) {}
-  renderList(); refreshPop();
-}
-async function api(path, opts) {
-  const r = await fetch(D.voteApi.replace(/\/$/, "") + path, opts);
-  if (!r.ok) throw new Error(r.status); return r.json();
-}
-async function connect() {
-  localAgg();
-  if (D.voteApi) {
-    try { applyServer(await api("/scores?device=" + DEVICE)); mode = "server";
-      setInterval(async () => { if (!document.hidden) try { applyServer(await api("/scores?device=" + DEVICE)); } catch (e) {} }, 60000);
-      return; } catch (e) { /* Server nicht erreichbar: lokal weiter */ }
-  }
-  try {
-    const db = await window.claude?.use?.("db"), user = await window.claude?.use?.("user");
-    if (!db || !user) return;
-    uid = await user.id(); if (!uid) return;
-    store = db; mode = "artifact";
-    db.collection("votes").onSnapshot(snap => {
-      const sum = {}, cnt = {}, me = {};
-      for (const d of snap.docs) for (const [id, v] of Object.entries(d.data().scores || {})) {
-        if (!(v >= 1 && v <= 5)) continue;
-        sum[id] = (sum[id] || 0) + v; cnt[id] = (cnt[id] || 0) + 1; if (d.id === uid) me[id] = v;
-      }
-      for (const k in agg) delete agg[k];
-      for (const id in sum) agg[id] = {avg: Math.round(sum[id] / cnt[id] * 10) / 10, n: cnt[id]};
-      if (!snap.metadata?.fromCache) { for (const k in myVote) delete myVote[k]; Object.assign(myVote, me); }
-      renderList(); refreshPop();
-    }, () => {});
-  } catch (e) {}
-}
-async function vote(id, v) {
-  const score = myVote[id] === v ? 0 : v;   // gleiche Zahl nochmals = Stimme zurücknehmen
-  if (score) myVote[id] = score; else delete myVote[id];
-  try { localStorage.setItem("zm-score", JSON.stringify(myVote)); } catch (e) {}
-  if (mode === "server") {
-    try { applyServer(await api("/vote", {method: "PUT", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({device: DEVICE, place: id, score})})); return; } catch (e) {}
-  } else if (mode === "artifact") {
-    try { await store.doc("votes/" + uid).set({scores: {...myVote}}); } catch (e) {}
-  } else localAgg();
-  renderList(); refreshPop();
-}
-// connect();   // Bewertung entfernt – siehe Zweig «mit-bewertung»
+// (Bewertung entfernt am 18.12.2026 – der Stand mit Bewertung liegt im Zweig «mit-bewertung»)
+
 
 // ---------- Popup
 let selected = null;
@@ -652,7 +281,7 @@ function popHTML(p) {
 function refreshPop() {
   const p = places.find(x => x.id === selected); if (!p) return;
   const pop = $("pop"), b0 = pop.querySelector(".body"), y = b0 ? b0.scrollTop : 0; pop.innerHTML = popHTML(p); const b1 = pop.querySelector(".body"); if (b1) b1.scrollTop = y;
-  $("popX").onclick = close; pop.querySelectorAll("button[data-v]").forEach(b => b.onclick = () => vote(b.dataset.id, +b.dataset.v));
+  $("popX").onclick = close;
 }
 function placePop() {
   const p = places.find(x => x.id === selected), pop = $("pop"); if (!p || !pop.classList.contains("on")) return;
@@ -800,18 +429,18 @@ const SORT = {
   name: (a, b) => a.name.localeCompare(b.name, "de"),
   price: (a, b) => (a.typPrice ?? 1e9) - (b.typPrice ?? 1e9) || a.walk - b.walk,
   // ohne Stimmen ans Ende; sonst Durchschnitt, bei Gleichstand mehr Stimmen zuerst
-  likes: (a, b) => (avg(b.id) ?? -1) - (avg(a.id) ?? -1) || nVotes(b.id) - nVotes(a.id) || a.walk - b.walk,
 };
+if (!SORT[sortBy]) sortBy = "walk";   // z. B. alte Einstellung «Bewertung» aus dem Browser
 function renderList() {
   const cmp = SORT[sortBy] || SORT.walk;
   // Umkehren, aber Lokale ohne Preis bzw. ohne Bewertung bleiben immer am Ende
-  const missing = p => (sortBy === "price" && p.typPrice == null) || (sortBy === "likes" && !nVotes(p.id));
+  const missing = p => (sortBy === "price" && p.typPrice == null);
   const vis = places.filter(visible).sort((a, b) => (missing(a) - missing(b)) || cmp(a, b) * sortDir);
   const isNow = p => p.kind === "trucks" || (p.kind !== "fixed" && dishesOf(p).length > 0) || (p.kind !== "fixed" && p.kind !== "trucks");
   const now = vis.filter(isNow), fixed = vis.filter(p => !isNow(p));
   const nD = now.filter(p => p.kind !== "trucks").length, nT = now.filter(p => p.kind === "trucks").length;
   const rowHTML = p => {
-    const st = status(p), hits = matchDishes(p), ds = hits.length ? hits : dishesOf(p), n = nVotes(p.id);
+    const st = status(p), hits = matchDishes(p), ds = hits.length ? hits : dishesOf(p);
     let ang;
     if (p.kind === "trucks") ang = `<span class="a1">${esc(p.hint || "Foodtruck")}</span><span class="a2">Steht heute vor dem Toni-Areal</span>`;
     else if (p.kind !== "fixed" && ds.length) ang = `<span class="dl">${ds.slice(0, 3).map(d => `<span>${esc(d.name)}</span><i>${esc(d.price || "")}</i>`).join("")}${ds.length > 3 ? `<span class="mr">+${ds.length - 3} weitere</span>` : ""}</span>`;
@@ -843,9 +472,8 @@ const seg = (attr, set) => document.querySelectorAll(`[${attr}]`).forEach(b => {
   b.addEventListener("click", () => { set(b.getAttribute(attr)); sync(); renderList(); });
 });
 // Standardrichtung je Spalte: Gehzeit/Preis aufsteigend, Bewertung beste zuerst, Lokal A–Z
-const DIR_LABEL = {walk: ["kürzeste zuerst", "längste zuerst"], price: ["günstigste zuerst", "teuerste zuerst"],
-                   likes: ["beste zuerst", "schlechteste zuerst"], name: ["A–Z", "Z–A"]};
-const UP = {walk: true, price: true, likes: false, name: true};   // zeigt der Pfeil im Standard nach oben (aufsteigend)?
+const DIR_LABEL = {walk: ["kürzeste zuerst", "längste zuerst"], price: ["günstigste zuerst", "teuerste zuerst"], name: ["A–Z", "Z–A"]};
+const UP = {walk: true, price: true, name: true};   // zeigt der Pfeil im Standard nach oben (aufsteigend)?
 function sync() {
   document.querySelectorAll("[data-s]").forEach(x => {
     const on = x.dataset.s === sortBy, k = x.dataset.s;
@@ -862,16 +490,16 @@ function sync() {
 seg("data-s", v => { sortDir = v === sortBy ? -sortDir : 1; sortBy = v; }); seg("data-f", v => filter = v);
 
 // ---------- Glücksrad
-let wMode = "open", wTop = false, wCheap = false, wRot = 0, wSpin = false, wList = [], wTotal = 0;
+let wMode = "open", wCheap = false, wRot = 0, wSpin = false, wList = [], wTotal = 0;
 // Alle passenden Lokale kommen ins Rad (keine Obergrenze mehr); «Ab 4 Punkten»: Durchschnitt mindestens 4
-const wPick = () => { const all = places.filter(p => p.open && (wMode === "near" ? p.walk < 10 : true) && (!wTop || (avg(p.id) ?? 0) >= 4) && (!wCheap || (p.typPrice != null && p.typPrice < 20))); wTotal = all.length;
+const wPick = () => { const all = places.filter(p => p.open && (wMode === "near" ? p.walk < 10 : true) && (!wCheap || (p.typPrice != null && p.typPrice < 20))); wTotal = all.length;
   return all.sort((a, b) => a.name.localeCompare(b.name, "de")); };
 function wDraw() {
   wList = wPick(); const n = wList.length, svg = $("wheel-svg");
   document.querySelectorAll("[data-w]").forEach(b => b.setAttribute("aria-pressed", b.dataset.w === wMode));
   $("wheel-cheap").setAttribute("aria-pressed", wCheap);
   $("wheel-go").disabled = n < 2;
-  if (n < 2) { svg.innerHTML = '<circle r="98" fill="#111" stroke="#333"/>'; $("wheel-res").textContent = n ? "Nur " + wList[0].name + " – da gibt's nichts zu losen." : (wTop || wCheap) ? "Kein offenes Lokal passt zu dieser Auswahl." : "Gerade ist nichts offen."; return; }
+  if (n < 2) { svg.innerHTML = '<circle r="98" fill="#111" stroke="#333"/>'; $("wheel-res").textContent = n ? "Nur " + wList[0].name + " – da gibt's nichts zu losen." : wCheap ? "Kein offenes Lokal passt zu dieser Auswahl." : "Gerade ist nichts offen."; return; }
   const a = 2 * Math.PI / n, pt = t => `${(98 * Math.sin(t)).toFixed(2)} ${(-98 * Math.cos(t)).toFixed(2)}`;
   const fs = Math.max(7, Math.min(11, 150 / n));
   // eine Schriftgrösse für alle Felder: so gross, dass auch der längste Name zwischen Nabe und Rand passt
@@ -908,7 +536,6 @@ $("wheel-go").addEventListener("click", wGo);
 $("wheel-new").addEventListener("click", () => { if (!wSpin) wDraw(); });
 $("wheel").addEventListener("click", e => { if (e.target.id === "wheel") wClose(); });
 document.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => { if (!wSpin) { wMode = b.dataset.w; wDraw(); } }));
-// Bewertung entfernt (Code im Zweig «mit-bewertung»)
 $("wheel-cheap").addEventListener("click", () => { if (!wSpin) { wCheap = !wCheap; wDraw(); } });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("wheel").classList.contains("on")) wClose(); });
 // Welche Schrift ist aktiv? (lokal installierte Helvetica Neue LT Pro oder Ersatzschrift)
@@ -1006,6 +633,3 @@ function showMute() {
 }
 function hideMute() { const b = $("fiesta-mute"); if (b) b.hidden = true; }
 }
-</script>
-</body>
-</html>

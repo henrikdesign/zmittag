@@ -1,63 +1,75 @@
-# Zmittag – Mittagsübersicht für Nose AG im Teams-Kanal
+# nose zmittag experience
 
-Jeden Werktag um 11:15 Uhr erscheint **ein** Beitrag im Teams-Kanal *Zmittag*. Er zeigt die Tagesmenüs der Mensa Molki (ZHdK), des Bistro Tonino, der Migros Topolino und des Restaurant Viadukt, mit Fotos, Preisen und Vegi-Hinweis. Dazu kommen die Foodtrucks vor dem Toni-Areal und unter „Immer da“ 23 Lokale mit fester Karte (Bill's Burger, Burgermeister, Wurst & Moritz, Banh Mi, anne., Spoon, naanu, die Stände der Markthalle im Viadukt usw.), nur wenn sie heute offen sind. Jeder Lokalname ist ein Link mit der Fussroute ab Hardturmstrasse 171. Es gibt keine Mail und keinen Newsletter. Wer will, schaut in den Kanal. Wer nicht will, bekommt nichts mit, denn Teams meldet neue Beiträge in einem Kanal nur, wenn man die Benachrichtigungen dafür selbst einschaltet.
+Tägliche Mittagsübersicht für Nose AG (Hardturmstrasse 171, Zürich-West):
+**https://henrikdesign.github.io/zmittag/**
 
-## Die Karte (interaktive Seite)
+Eine Seite mit Karte und Liste: welche Lokale heute offen sind, was es gibt, wie weit es ist und was es ungefähr kostet.
+Dazu das aktuelle Wetter, eine Suche (versteht Oberbegriffe wie «Fisch» oder «vegan») und ein Drehrad zum Auslosen.
 
-Zusätzlich zum Post entsteht jeden Morgen eine Seite im Nose-Look (`public/index.html`):
-- **Karte:** auf Nose zentriert, verschieben und zoomen mit Maus oder Fingern. Rote Pins sind Lokale mit Tagesmenü, weisse Pins Lokale mit fester Karte. Ein Klick öffnet ein Fenster mit den Speisen (Foto, Preis, vegi/vegan, Klima), dem Fussweg ab Nose und 👍.
-- **Liste darunter:** sortierbar nach Entfernung, Preis (günstigstes Hauptgericht), Beliebtheit (👍) und A–Z, filterbar nach „Jetzt offen“, „Mit Tagesmenü“, „Vegi“ und „Alle“.
-- **Wetter oben rechts:** Symbol und Temperatur für 11–14 Uhr (Open-Meteo). Bei Regen oder Schnee erscheint ein roter Hinweis, im Teams-Post ebenfalls.
-- **Strassenkarte:** aus OpenStreetMap-Daten selbst gezeichnet (`zmittag/data/map_zurich_west.txt`). Es gibt keine Kartenkacheln, keinen API-Schlüssel und keine Cookies.
+## Wie es funktioniert
 
-**Als Reiter im Teams-Kanal:** Der Workflow veröffentlicht die Seite auf GitHub Pages (*Settings → Pages → Source: GitHub Actions*). Danach im Kanal **+ → Website** die Pages-Adresse eintragen. Dieselbe Adresse als Variable `ZMITTAG_SITE_URL` hinterlegen, dann bekommt der Post einen Knopf „🗺️ Karte“.
-*Hinweis:* GitHub Pages ist öffentlich, bei privaten Repos nur mit einem bezahlten Plan. Die Seite enthält nur öffentliche Menüdaten. Wer sie intern halten will, legt `public/index.html` auf SharePoint oder ins Intranet. Die Seite ist eine einzige Datei ohne Abhängigkeiten.
-*Beliebtheit:* Auf GitHub Pages zählt 👍 nur im eigenen Browser, weil es dort keinen gemeinsamen Speicher gibt. In der claude.ai-Version zählen die 👍 aller, die die Seite öffnen. Für gemeinsame Zahlen auf Pages bräuchte es einen kleinen Speicher, zum Beispiel eine SharePoint-Liste per Power Automate.
+```
+Quellen (Websites, PDF)  ->  zmittag/sources/*   ->  collect.py  ->  site.py  ->  public/index.html  ->  GitHub Pages
+feste Angaben            ->  config.py, data/menus.json  ---------^
+Seitenvorlage            ->  web/index.html + style.css + app.js  -^
+```
 
-## So funktioniert es
+- **Täglich gelesen:** Mensa Molki und Bistro Tonino (food2050), Migros Topolino (Wochen-PDF), Restaurant Viadukt,
+  Westhive, Roots Kitchen, naanu, dazu der Foodtrucks-Plan der ZHdK.
+- **Feste Karten:** stehen in `zmittag/data/menus.json` (von den Websites der Lokale übernommen, Stand im Infofenster).
+- **Typischer Preis:** Median der Hauptgerichte; Beilagen, Snacks, Desserts und Getränke zählen nicht.
+- **Wetter:** Die Seite holt das aktuelle Wetter direkt bei Open-Meteo (alle 10 Minuten). Fällt das aus,
+  steht die Prognose für 11–14 Uhr aus dem Tageslauf da.
+- **Strassenkarte:** aus OpenStreetMap-Daten selbst gezeichnet (`zmittag/data/map_zurich_west.txt`), ohne Kartenkacheln,
+  ohne Cookies, ohne API-Schlüssel.
+- Die fertige Seite ist **eine einzige HTML-Datei**. Sie lädt nur das Wetter nach.
 
-| Schritt | Was passiert |
+## Zeitplan
+
+`.github/workflows/zmittag.yml` baut die Seite
+- werktags über Mittag (11:00–13:00 Zürich, erster erfolgreicher Lauf zählt),
+- kurz nach Mitternacht (damit morgens schon der neue Tag steht),
+- nach jeder Änderung auf `main`,
+- und von Hand unter *Actions → Zmittag → Run workflow*.
+
+Vorher laufen alle Tests. Ist keine einzige Quelle lesbar, schlägt der Lauf fehl und die alte Seite bleibt stehen
+(GitHub meldet das per Mail).
+
+## Ordner
+
+| Pfad | Inhalt |
 |---|---|
-| Daten holen | **Molki & Tonino:** food2050 (ZFV) liefert Tageskarte (Name, Beschreibung, Preise, Foto, Klimawert) und Wochenplan (vegan/vegetarisch, Allergene). **Topolino:** Die Migros-Seite verlinkt jede Woche neue PDFs. Das Skript liest die Links von der Seite und nimmt das PDF, das den heutigen Tag enthält. **Viadukt:** liest `restaurant-viadukt.ch/mittag` (Menü I–III und Special pro Wochentag). Die Seite nennt kein Datum. Darum wird nur gepostet, wenn auch eine Quelle mit Datum (food2050 oder Topolino) heute ein Menü hat. So erscheint in den Ferien kein veraltetes Menü. **Foodtrucks & „Immer da“:** feste Listen mit Öffnungszeiten in `zmittag/config.py` |
-| Prüfen | Stimmt das Datum? Gibt es Gerichte? Fällt eine Quelle aus, zeigt der Post für dieses Lokal einen Hinweis mit Link aufs Original. Die anderen Lokale erscheinen normal |
-| Posten | Eine Adaptive Card per Teams-Workflow-Webhook. Sind alle Lokale zu (Ferien, Feiertag), wird nichts gepostet |
-| Fehler | Nur an den Betreuer (optionaler zweiter Webhook `ALERT_WEBHOOK_URL`), nie in den Kanal |
+| `zmittag/config.py` | **Lokale, Öffnungszeiten, Ferien, Foodtruck-Plan, Koordinaten, Gehzeiten** – hier wird gepflegt |
+| `zmittag/data/menus.json` | Speisekarten der Lokale mit fester Karte |
+| `zmittag/sources/` | ein Leser pro Quelle mit Tagesmenü |
+| `zmittag/collect.py` | ruft alle Leser auf; fällt einer aus, laufen die anderen weiter |
+| `zmittag/site.py` | baut die Daten für die Seite (Preise, Gehzeit, Foodtrucks) und setzt die Datei zusammen |
+| `zmittag/web/` | Seitenvorlage: `index.html` (Gerüst), `style.css` (Aussehen), `app.js` (Karte, Liste, Suche, Drehrad) |
+| `zmittag/weather.py` | Prognose für über Mittag |
+| `tests/` | Tests mit gespeicherten Originalseiten in `tests/fixtures/` |
+| `preview/build.py` | Vorschau mit festen Testdaten, ohne Netz |
+| `scripts/simulate.py` | echte Quellen für ein Datum lesen und die Seite bauen, ohne zu veröffentlichen |
 
-Preise: Angezeigt wird die Kategorie **Externe** (dritte food2050-Preisstufe). Preise unter CHF 4.50 bei Molki gelten als Gewichtspreis („pro 100 g“, z. B. *Your Choice*). Diese Regel bitte vor Ort einmal überprüfen.
+## Häufige Anpassungen
 
-## Einrichtung (ca. 20 Minuten)
-
-1. **Teams-Kanal:** Kanal *Zmittag* anlegen (Standardkanal-Einstellungen, niemand wird automatisch benachrichtigt).
-2. **Workflow-Webhook:** Im Kanal **⋯ → Workflows** öffnen und die Vorlage **„Bei Eingang einer Webhookanforderung im Kanal posten“** wählen. Team und Kanal auswählen, dann die erzeugte URL kopieren.
-   *Hinweis:* Die alten „Eingehenden Webhooks“ (Office-365-Connectors) hat Microsoft im Mai 2026 abgeschaltet. Darum braucht es einen Workflow. Er gehört der Person, die ihn anlegt. Tragt am besten eine zweite Person als Mitbesitzer ein, sonst steht der Post still, wenn diese Person das Unternehmen verlässt.
-3. **GitHub:** Diesen Ordner als **privates** Repository hochladen. Dann unter *Settings → Secrets and variables → Actions*:
-   - Secret `TEAMS_WEBHOOK_URL` = URL aus Schritt 2
-   - optional Secret `ALERT_WEBHOOK_URL` = Webhook in einen Chat mit dem Betreuer (für Fehlermeldungen)
-   - optional Variable `ZMITTAG_DESIGN` = `kompakt` (Standard), `schaufenster` oder `lust`
-4. **Testen:** *Actions → Zmittag → Run workflow* mit „Nur anzeigen“ = an. Die Karte liegt danach als Datei `karte` beim Lauf. Dann einmal mit „Nur anzeigen“ = aus. So landet ein echter Post im Kanal.
-5. **Fertig:** Ab dann läuft es werktags automatisch.
-
-Statt GitHub geht jeder Server mit Python 3.11+ und einem Cron-Job:
-`15 11 * * 1-5  cd /pfad/zmittag && TEAMS_WEBHOOK_URL=… python -m zmittag`
-
-## Pflege
-
-- **Öffnungszeiten, Ferien, Foodtrucks:** `zmittag/config.py`. Bereits eingetragen: Tonino Betriebsferien 19.12.2026–3.1.2027, Topolino Sonderzeiten 21.–31.12.2026, Foodtruck-Pause über Weihnachten. ZHdK-Semesterferien für die Foodtrucks bitte ergänzen.
-- **„Immer da“-Lokale:** Liste `FIXED` in `zmittag/config.py` (Name, Küche, Google-Place-ID für den Route-Link, Öffnungszeiten, Ferien). Lokal hinzufügen = eine Zeile.
-- **Gehzeit:** `walk_min` je Lokal in `config.py` eintragen, dann erscheint „🚶 5 Min.“ im Post (bewusst leer, bitte selbst messen).
-- **Wenn eine Quelle umgebaut wird:** Der Post zeigt dann „Menü konnte nicht gelesen werden“, und der Betreuer bekommt eine Meldung. Die Adapter liegen in `zmittag/sources/`, die Tests in `tests/` (mit echten Daten vom 17.12.2026).
+- **Lokal hinzufügen:** in `config.py` einen `Fixed(...)`-Eintrag (Name, Gruppe, Kurzbeschreibung, Google-Place-ID,
+  Öffnungszeiten, Website), dazu Koordinaten in `COORDS` und Gehweg in Metern in `WALK`. Die Speisekarte kommt
+  als Eintrag mit gleichem Namen in `data/menus.json` (`source`, `as_of`, optional `from`/`note`, `sections`).
+- **Ferien/Öffnungszeiten:** `Hours(..., closed=[(von, bis)])` beim Lokal.
+- **Foodtrucks:** `FOODTRUCKS` (Wochentag → Trucks) in `config.py`.
+- **Aussehen:** Farben und Abstände stehen als Variablen oben in `web/style.css` (`--red`, `--sub`, `--m`, `--g` …).
+- **Suchbegriffe:** Liste `SYN` in `web/app.js` (z. B. welche Wörter zu «Fisch» gehören).
 
 ## Lokal ausprobieren
 
-```bash
+```
 pip install -r requirements.txt
-python -m pytest -q                       # 40 Tests
-python -m zmittag --dry-run --design lust # Karte als JSON ausgeben, nichts senden
-python -m zmittag --site public --no-post   # nur die Karten-Seite bauen
+python -m pytest -q                 # Tests
+python preview/build.py             # Vorschau -> preview/out/index.html
+python -m zmittag --site public     # echte Seite von heute -> public/index.html
 ```
 
-Die fertige Karte lässt sich im [Adaptive Cards Designer](https://adaptivecards.microsoft.com/designer) ansehen (JSON unter `content` einfügen).
+## Früherer Stand
 
-## Rechtliches & Fairness
-
-Die Menüdaten sind öffentlich. Das Skript fragt jede Quelle nur einmal pro Tag ab (wenige Anfragen) und verlinkt immer das Original. Die Fotos werden von food2050 direkt in Teams geladen, nicht kopiert. Falls ihr die Bilder intern prominent nutzt, lohnt sich eine kurze Info an ZFV.
+- Zweig `mit-bewertung`: Stand mit Bewertungen (1–5 Punkte) und vorbereitetem Bewertungsserver.
+- Zweig `vor-umbau`: Stand vor dem Aufräumen vom 18.12.2026 (mit Teams-Post).

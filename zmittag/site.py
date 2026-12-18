@@ -1,6 +1,7 @@
-"""Erzeugt die interaktive Tagesseite (eine HTML-Datei, Daten eingebettet).
+"""Erzeugt die Tagesseite: eine einzige HTML-Datei mit eingebetteten Daten, Stil und Logik.
 
-python -m zmittag --site public/   schreibt public/index.html (für GitHub Pages / Teams-Reiter)
+Quellen der Seite liegen in zmittag/web/ (index.html, style.css, app.js) und werden hier zusammengesetzt.
+python -m zmittag --site public/   schreibt public/index.html (für GitHub Pages)
 """
 from __future__ import annotations
 
@@ -14,12 +15,12 @@ from datetime import date
 from pathlib import Path
 from typing import Callable, Optional
 
-from . import cards
+from .fmt import chf, de_date
 from .config import FOODTRUCK_FOOD, FOODTRUCK_URLS, maps_url, COORDS, FIXED, GROUPS, HOURS, OFFICE_LATLNG, VENUE_BY_ID, WALK
 from .models import Dish, VenueDay
 
 HERE = Path(__file__).resolve().parent
-TEMPLATE = HERE / "site_template.html"
+WEB = HERE / "web"   # index.html, style.css, app.js
 MAP_DATA = HERE / "data" / "map_zurich_west.txt"
 
 
@@ -41,7 +42,7 @@ def walk_minutes(lat: float, lng: float) -> int:
 def _dish(x: Dish, image: Callable[[Optional[str]], Optional[str]]) -> dict:
     return {
         "name": x.name, "line": x.line, "desc": x.description, "incl": x.included,
-        "price": cards.chf(x), "img": image(x.image_url), "vegan": bool(x.vegan),
+        "price": chf(x), "img": image(x.image_url), "vegan": bool(x.vegan),
         "veg": bool(x.vegetarian or x.vegan), "climate": x.climate == "LOW", "origin": x.origin,
         "soup": x.is_soup,
     }
@@ -168,11 +169,9 @@ def build_data(days: list[VenueDay], d: date,
             "web": f.url or maps_url(f.name, f.place_id), "webMaps": not f.url,
         })
     return {
-        "date": d.isoformat(), "dateLabel": cards.de_date(d),
+        "date": d.isoformat(), "dateLabel": de_date(d),
         # wer die Seite gebaut hat: "schedule" (täglicher Lauf) oder "manual" – der Zeitplan prüft das
         "run": os.environ.get("ZMITTAG_RUN", "manual"),
-        # Adresse des Bewertungs-Servers (Cloudflare Worker); leer = Bewertungen nur im Browser bzw. im Artifact
-        "voteApi": os.environ.get("ZMITTAG_VOTE_API", ""),
         "office": {"lat": OFFICE_LATLNG[0], "lng": OFFICE_LATLNG[1], "label": "Nose"},
         "places": places, "weather": weather,
     }
@@ -184,7 +183,11 @@ def render(data: dict, map_data: Optional[dict] = None) -> str:
         map_data = {"enc": "\n".join(lines), "credit": "© OpenStreetMap-Mitwirkende"}
     blob = json.dumps({"day": data, "map": map_data or {}}, ensure_ascii=False, separators=(",", ":"))
     blob = blob.replace("<", "\\u003c")  # jedes < maskieren: sicher in <script> einbetten
-    return TEMPLATE.read_text(encoding="utf-8").replace("/*ZMITTAG_DATA*/null", blob)
+    page = (WEB / "index.html").read_text(encoding="utf-8")
+    # Reihenfolge wichtig: Daten zuletzt, damit Text aus den Menüs nie als Platzhalter gelesen wird
+    page = page.replace("/*ZMITTAG_CSS*/", (WEB / "style.css").read_text(encoding="utf-8"))
+    page = page.replace("/*ZMITTAG_JS*/", (WEB / "app.js").read_text(encoding="utf-8"))
+    return page.replace("/*ZMITTAG_DATA*/null", blob)
 
 
 def write(days: list[VenueDay], d: date, out_dir: str | Path, weather: Optional[dict] = None) -> Path:

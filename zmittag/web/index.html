@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>nose zmittag experience</title>
+<meta name="claude:search" content="Tägliche Mittagsübersicht für Nose AG in Zürich-West: schwarze Karte mit Plättchen für Tagesmenüs, feste Karten und Foodtrucks, darunter eine Liste mit den heutigen Gerichten, Preisen und Gehzeit. Mit Suche, Filtern und einem Rad zum Auslosen. Auch bekannt als Lunch-Map oder Restaurant-Finder.">
+<style>
+/*ZMITTAG_CSS*/
+</style>
+</head>
+<body>
+
+<header class="wrap">
+ <div class="top">
+  <div class="lead">
+   <div class="brand"><span class="n">nose</span><span class="z">zmittag experience</span></div>
+   <h1 class="day" id="day"></h1>
+  </div>
+  <div class="side">
+   <button class="spinbtn" id="spinbtn" type="button" aria-haspopup="dialog" title="Restaurant auslosen"><svg viewBox="-26 -26 52 52" aria-hidden="true"><path d="M0 0L0.00 -24.00A24 24 0 0 1 16.97 -16.97Z" fill="#e30003"/><path d="M0 0L16.97 -16.97A24 24 0 0 1 24.00 0.00Z" fill="#64dbe4"/><path d="M0 0L24.00 0.00A24 24 0 0 1 16.97 16.97Z" fill="#7100cb"/><path d="M0 0L16.97 16.97A24 24 0 0 1 0.00 24.00Z" fill="#e4de00"/><path d="M0 0L0.00 24.00A24 24 0 0 1 -16.97 16.97Z" fill="#e400e4"/><path d="M0 0L-16.97 16.97A24 24 0 0 1 -24.00 0.00Z" fill="#d0c597"/><path d="M0 0L-24.00 0.00A24 24 0 0 1 -16.97 -16.97Z" fill="#bc00d7"/><path d="M0 0L-16.97 -16.97A24 24 0 0 1 -0.00 -24.00Z" fill="#e48420"/><circle r="6" fill="#000" stroke="#fff" stroke-width="1.5"/></svg><span>Auslosen</span></button>
+   <a class="wx" id="wx" aria-live="polite" href="https://www.meteoschweiz.admin.ch/lokalprognose/zuerich/8005.html" target="_blank" rel="noopener" title="Wetterbericht von MeteoSchweiz für 8005 Zürich"></a>
+  </div>
+ </div>
+ <div class="warn" id="warn" role="alert"></div>
+</header>
+
+<div class="wheel-dlg" id="wheel" role="dialog" aria-modal="true" aria-labelledby="wheel-h">
+ <div class="wheel-box">
+  <h2 id="wheel-h">Wohin <span>zmittag?</span></h2>
+  <button class="x" id="wheel-x" type="button" aria-label="Schliessen">×</button>
+  <div class="wheel-stage"><svg class="w" id="wheel-svg" viewBox="-100 -100 200 200" aria-hidden="true"></svg><div class="ptr"></div><button class="hub" id="wheel-go" type="button">Drehen</button></div>
+  <div class="wheel-opts" role="group" aria-label="Was kommt aufs Rad">
+   <button type="button" data-w="open">Alle offenen</button><button type="button" data-w="near">Unter 10 Min.</button><button type="button" id="wheel-cheap" aria-pressed="false" title="Typischer Preis eines Hauptgerichts unter 20 CHF; Lokale ohne Preisangabe fallen weg">Unter 20 CHF</button><button type="button" id="wheel-new" hidden>Neu mischen</button>
+  </div>
+  <div class="wheel-res" id="wheel-res" aria-live="polite"></div>
+ </div>
+</div>
+
+<section class="mapwrap" id="mapwrap" aria-label="Karte">
+ <div class="edge" id="edge" aria-hidden="true"><i></i><span></span></div>
+ <div class="gesture" id="gesture" aria-hidden="true"></div>
+ <svg id="map" role="application" aria-label="Karte der Lokale rund um Nose. Ziehen zum Verschieben, Pins antippen für Details."></svg>
+ <div class="legend" id="legend"></div>
+ <div class="ctrl"><button id="zin" aria-label="Hineinzoomen">+</button><button id="zout" aria-label="Herauszoomen">−</button><button id="home" aria-label="Zurück zu Nose">⌖</button></div>
+ <div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="popTitle"></div>
+ <div class="credit" id="credit"></div>
+</section>
+
+<section class="wrap listwrap" aria-label="Liste">
+ <div class="listhead">
+  <h2 id="count">Lokale</h2>
+  <div class="opts">
+   <input id="q" class="search" type="search" placeholder="Lokal, Gericht oder z. B. Fisch, vegan, scharf" aria-label="Lokal oder Gericht suchen">
+   <div class="seg" role="group" aria-label="Filter"><span>Zeigen</span>
+    <button id="f-today" data-f="today" aria-pressed="true">Heute offen</button>
+    <button id="f-open" data-f="open" aria-pressed="false">Jetzt offen</button>
+    <button id="f-seats" data-f="seats" aria-pressed="false" title="Lokale mit Sitzplätzen – ohne reine Take-aways und Foodtrucks">Mit Sitzplätzen</button>
+    <button id="f-all" data-f="all" aria-pressed="false">Alle</button>
+   </div>
+  </div>
+ </div>
+ <!-- Kopfzeile: ein Klick auf einen Spaltentitel sortiert danach, ein zweiter Klick kehrt die Richtung um -->
+ <div class="rowhead" role="group" aria-label="Sortieren nach">
+  <button id="s-name" data-s="name">Lokal</button>
+  <span class="hsub">Angebot</span>
+  <button id="s-walk" data-s="walk" class="r">Gehzeit</button>
+  <button id="s-price" data-s="price" class="r" title="Typischer Preis eines Hauptgerichts (Median der Karte bzw. der heutigen Menüs)">Preis</button>
+ </div>
+ <div class="rows" id="rows"></div>
+ <p class="foot" id="foot">Angaben ohne Gewähr – massgebend ist das Angebot vor Ort.</p>
+ <details class="more"><summary>Wie funktioniert das?</summary>
+  <p>Preise in CHF (Mensen: Preis für Externe), „ca.“ = typischer Preis eines Hauptgerichts (Median); „Richtwert“ = Preis aus älterer oder indirekter Quelle. Speisekarten stammen von den Websites der Lokale (Stand im Fenster). „Mit Sitzplätzen“ blendet reine Take-aways und Foodtrucks aus.</p>
+  <p>Gehzeit: Fussweg ab Nose, berechnet mit einem Routenplaner auf OpenStreetMap-Daten. Wetter: Open-Meteo, 11–14 Uhr; Klick aufs Wetter öffnet MeteoSchweiz.</p>
+  <p id="fontinfo"></p>
+ </details>
+</section>
+
+<script>
+window.ZMITTAG = /*ZMITTAG_DATA*/null;
+</script>
+<script>
+/*ZMITTAG_JS*/
+</script>
+</body>
+</html>

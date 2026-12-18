@@ -1,7 +1,7 @@
 import json
 import re
 
-from zmittag import cards, site, weather
+from zmittag import site, weather
 from zmittag.collect import collect
 from conftest import THU
 
@@ -51,27 +51,6 @@ def test_site_escapes_hostile_text(fake_web):
     assert "<script>alert(1)" not in html
 
 
-def test_card_shows_weather_and_map_button(fake_web, monkeypatch):
-    monkeypatch.setenv("ZMITTAG_SITE_URL", "https://nose.example/zmittag/")
-    days = collect(THU, *fake_web)
-    wet = weather.summarize(_wx([61] * 6, [90] * 6, [1] * 6))
-    card = cards.card_kompakt(days, weather=wet)
-    text = json.dumps(card, ensure_ascii=False)
-    assert "Wetter:" in text and wet["warn"] in text and "☔" not in text
-    assert card["actions"][0] == {"type": "Action.OpenUrl", "title": "Karte", "url": "https://nose.example/zmittag/"}
-
-
-def test_cli_builds_site_without_posting(monkeypatch, fake_web, tmp_path):
-    from zmittag import __main__ as app
-    get_text, get_bytes = fake_web
-    monkeypatch.setattr(app, "_get_text", get_text)
-    monkeypatch.setattr(app, "_get_bytes", get_bytes)
-    monkeypatch.setattr(app.teams, "post", lambda *a: (_ for _ in ()).throw(AssertionError("darf nicht posten")))
-    assert app.main(["--date", "2026-12-17", "--site", str(tmp_path), "--no-post"]) == 0
-    html = (tmp_path / "index.html").read_text(encoding="utf-8")
-    assert "Donnerstag, 17. Dezember" in html and "Weissweinrisotto" in html
-
-
 def test_every_place_has_routed_walk_time():
     from zmittag.config import COORDS, FIXED, VENUES, WALK
     keys = [v.id for v in VENUES] + [f.name for f in FIXED]
@@ -80,8 +59,7 @@ def test_every_place_has_routed_walk_time():
 
 
 def test_page_has_spin_wheel_next_to_weather(tmp_path):
-    from pathlib import Path
-    html = Path("zmittag/site_template.html").read_text(encoding="utf-8")
+    html = site.render({"date": "2026-12-17", "dateLabel": "", "places": []})
     side = html[html.index('<div class="side">'):html.index('<div class="warn"')]
     assert 'id="spinbtn"' in side and 'id="wx"' in side
     for c in ("#e30003", "#e48420", "#7100cb", "#e400e4", "#bc00d7", "#64dbe4", "#e4de00", "#d0c597"):
@@ -98,15 +76,8 @@ def test_every_place_has_a_web_link(fake_web):
 def test_no_emojis_anywhere(fake_web):
     import re
     pat = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF]")
-    days = collect(THU, *fake_web)
-    for name in ("card_kompakt", "card_lust", "card_schaufenster"):
-        fn = getattr(cards, name, None)
-        if fn:
-            assert not pat.search(json.dumps(fn(days), ensure_ascii=False)), name
-    from zmittag import site
-    tpl = (site.Path(site.__file__).parent / "site_template.html").read_text(encoding="utf-8")
-    assert not pat.search(tpl)
-
+    for f in ("index.html", "style.css", "app.js"):
+        assert not pat.search((site.WEB / f).read_text(encoding="utf-8")), f
 
 def test_foodtrucks_are_separate_places(fake_web):
     from zmittag import site
