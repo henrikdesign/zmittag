@@ -524,7 +524,7 @@ function popHTML(p) {
   let body;
   if (p.status) body = `<p class="closed">${esc(p.status)}</p>`;
   // Foodtruck: Link zur eigenen Website des Trucks (so wie auf der Gastronomie-Seite der ZHdK verlinkt)
-  else if (p.kind === "trucks") body = `<p class="closed">Steht heute vor dem Toni-Areal.${p.web && !p.webMaps ? ` Angebot und Menü: <a href="${esc(p.web)}" target="_blank" rel="noopener">Website von ${esc(p.name)}</a>` : ""}</p>`;
+  else if (p.kind === "trucks") body = `<p class="closed">Steht heute vor dem Toni-Areal. Angebot und Menü auf der Website des Trucks.</p>`;
   else if (p.kind === "fixed" && p.dishes.length) {
     let sec = null, html = "";
     for (const d of p.dishes) { if (d.line !== sec) { sec = d.line; html += `<h3 class="sec">${esc(sec)}</h3>`; } html += dishHTML({...d, line: ""}); }
