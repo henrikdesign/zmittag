@@ -148,6 +148,8 @@ def build_data(days: list[VenueDay], d: date,
         "date": d.isoformat(), "dateLabel": cards.de_date(d),
         # wer die Seite gebaut hat: "schedule" (täglicher Lauf) oder "manual" – der Zeitplan prüft das
         "run": os.environ.get("ZMITTAG_RUN", "manual"),
+        # Adresse des Bewertungs-Servers (Cloudflare Worker); leer = Bewertungen nur im Browser bzw. im Artifact
+        "voteApi": os.environ.get("ZMITTAG_VOTE_API", ""),
         "office": {"lat": OFFICE_LATLNG[0], "lng": OFFICE_LATLNG[1], "label": "Nose"},
         "places": places, "weather": weather,
     }

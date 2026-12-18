@@ -47,6 +47,7 @@ jobs:
           ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
           ZMITTAG_DESIGN: ${{ inputs.design || vars.ZMITTAG_DESIGN || 'kompakt' }}
           ZMITTAG_SITE_URL: ${{ vars.ZMITTAG_SITE_URL }}
+          ZMITTAG_VOTE_API: ${{ vars.ZMITTAG_VOTE_API }}
         run: |
           ARGS="--out card.json --site public"
           SITE_URL="https://henrikdesign.github.io/zmittag/"

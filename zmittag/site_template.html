@@ -129,12 +129,11 @@ a{color:inherit}
 .pop .acts{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:0;padding-top:12px;border-top:1px solid #222;font-size:14px;flex:none}
 .pop .acts a{text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:1px}
 .pop .acts a:hover{color:var(--red);border-color:var(--red)}
-.vote{background:var(--fill);border:0;border-radius:50%;color:#fff;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;padding:0}
-.vote svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linejoin:round}
-.vote.down svg{transform:rotate(180deg)}
-.vote[aria-pressed=true]{background:#3a3a3a}
-.vote[aria-pressed=true] svg{fill:#fff}
-.vote:hover{background:var(--fill2)}
+.pts{display:inline-flex;gap:4px}
+.pt{width:32px;height:32px;border-radius:50%;border:0;background:var(--fill);color:var(--sub);font-size:13px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.pt:hover{background:var(--fill2);color:var(--ink)}
+.pt.on{background:#fff;color:#000}
+.score small{color:var(--sub);font-size:12px}
 .votes{display:inline-flex;gap:6px;align-items:center;flex:0 0 auto}
 .score{min-width:44px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px;color:#fff}
 .score i{flex:0 0 auto;display:inline-block;width:12px;height:12px;border-radius:50%;box-sizing:border-box}
@@ -221,7 +220,7 @@ a{color:inherit}
  <details class="more"><summary>Wie funktioniert das?</summary>
   <p>Preise in CHF (Mensen: Preis für Externe), „ab“ = günstigstes Hauptgericht. Speisekarten stammen von den Websites der Lokale (Stand im Fenster). „Vor Ort essen“ blendet reine Take-aways und Foodtrucks aus.</p>
   <p>Gehzeit: Fussweg ab Nose, berechnet mit einem Routenplaner auf OpenStreetMap-Daten. Wetter: Open-Meteo, 11–14 Uhr; Klick aufs Wetter öffnet MeteoSchweiz.</p>
-  <p>Beliebtheit = Daumen hoch minus Daumen runter von Kolleginnen und Kollegen; der Farbkreis zeigt den Anteil Daumen hoch (rot = wenige, dunkelgrün = fast alle).</p>
+  <p>Bewertung: 1 bis 5 Punkte, eine Stimme pro Gerät – nochmals tippen ändert sie, dieselbe Zahl nimmt sie zurück. Der Farbkreis zeigt den Durchschnitt (rot = 1, dunkelgrün = 5). Gespeichert wird nur eine zufällige Geräte-Nummer, kein Name.</p>
   <p id="fontinfo"></p>
  </details>
 </section>
@@ -427,57 +426,85 @@ svg.addEventListener("pointerup", e => { const tap = moved < 6 && ptr.size === 1
 svg.addEventListener("pointercancel", up);
 new ResizeObserver(() => vb && apply()).observe(svg);
 
-// ---------- Bewertungen: geteilt über die Datenbank der Seite, sonst nur in diesem Browser
-// ---------- Bewertung: Daumen hoch / runter, Score als Farbkreis
-const ups = {}, downs = {}; const myVote = {};   // myVote[id] = 1 | -1
-let store = null, uid = null;
-try { const o = JSON.parse(localStorage.getItem("zm-votes") || "{}"); Object.assign(myVote, o); } catch (e) {}
-try { JSON.parse(localStorage.getItem("zm-likes") || "[]").forEach(id => { if (!(id in myVote)) myVote[id] = 1; }); } catch (e) {}
-// Jeder Foodtruck ist ein eigener Eintrag mit eigener ID (truck-…) und eigener Bewertung
-const upN = id => ups[id] || 0, downN = id => downs[id] || 0, score = id => upN(id) - downN(id);
-function votesHTML(id, name) {
-  const lab = name ? " für " + esc(name) : "";
-  return `<span class="votes"><button class="vote up" data-id="${esc(id)}" data-v="1" aria-pressed="${myVote[id] === 1}" aria-label="Daumen hoch${lab}" title="Daumen hoch">${THUMB}</button>`
-    + `<button class="vote down" data-id="${esc(id)}" data-v="-1" aria-pressed="${myVote[id] === -1}" aria-label="Daumen runter${lab}" title="Daumen runter">${THUMB}</button>${scoreDot(id, true)}</span>`;
+// ---------- Bewertung: 1 bis 5 Punkte pro Lokal, eine Stimme pro Gerät (jederzeit änderbar)
+// Speicher, in dieser Reihenfolge: 1) Bewertungs-Server (Cloudflare, D.voteApi) – geteilt mit allen,
+// 2) Datenbank des Claude-Artifacts – geteilt mit allen, die es offen haben, 3) nur dieser Browser.
+const agg = {};            // agg[id] = {avg, n}
+const myVote = {};         // myVote[id] = 1..5
+let store = null, uid = null, mode = "local";
+try { Object.assign(myVote, JSON.parse(localStorage.getItem("zm-score") || "{}")); } catch (e) {}
+// Zufällige Geräte-ID, nur in diesem Browser gespeichert: damit gehört die Stimme diesem Gerät und lässt sich ändern
+function deviceId() {
+  let id = null;
+  try { id = localStorage.getItem("zm-device"); } catch (e) {}
+  if (!/^[a-f0-9]{32}$/.test(id || "")) {
+    id = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
+    try { localStorage.setItem("zm-device", id); } catch (e) {}
+  }
+  return id;
 }
-// Farbe nach Anteil Daumen hoch: Signalrot – Orange – Gelb – Hellgrün – Dunkelgrün; ohne Stimmen grau
+const DEVICE = deviceId();
+const avg = id => agg[id]?.avg ?? null, nVotes = id => agg[id]?.n || 0;
+// Farbe nach Durchschnitt: Signalrot – Orange – Gelb – Hellgrün – Dunkelgrün
 const SCORE_COLORS = ["#c1121c", "#f28c00", "#f2d000", "#8fd14f", "#1e7a34"];
-function scoreColor(id) { const n = upN(id) + downN(id); if (!n) return null; const r = upN(id) / n; return SCORE_COLORS[Math.min(4, Math.floor(r * 5))]; }
+const scoreColor = id => avg(id) == null ? null : SCORE_COLORS[Math.max(0, Math.min(4, Math.round(avg(id)) - 1))];
+const fmt = x => x.toFixed(1).replace(".0", "");
 function scoreDot(id, big) {
-  const c = scoreColor(id), sc = score(id), n = upN(id) + downN(id);
-  const label = n ? `${upN(id)}× hoch, ${downN(id)}× runter` : "noch keine Bewertung";
-  return `<span class="score${big ? " big" : ""}" title="${label}" aria-label="Bewertung: ${label}"><i style="${c ? "background:" + c : "border:1px solid #666"}"></i>${n ? (sc > 0 ? "+" : "") + sc : ""}</span>`;
+  const c = scoreColor(id), n = nVotes(id);
+  const label = n ? `Durchschnitt ${avg(id).toFixed(1)} von 5, ${n} ${n === 1 ? "Stimme" : "Stimmen"}` : "noch keine Bewertung";
+  return `<span class="score${big ? " big" : ""}" title="${label}" aria-label="${label}"><i style="${c ? "background:" + c : "border:1px solid #666"}"></i>${n ? fmt(avg(id)) + (big ? ` <small>(${n})</small>` : "") : ""}</span>`;
 }
-const THUMB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10h4zm0 0 4-8c1.7 0 3 1.3 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.3 8A2 2 0 0 1 19.2 21H7"/></svg>';
-function localCounts() { for (const k in ups) delete ups[k]; for (const k in downs) delete downs[k];
-  for (const [id, v] of Object.entries(myVote)) { if (v > 0) ups[id] = 1; else if (v < 0) downs[id] = 1; } }
-localCounts();
+function votesHTML(id) {
+  const mine = myVote[id] || 0;
+  const dots = [1, 2, 3, 4, 5].map(v => `<button class="pt${v <= mine ? " on" : ""}" data-id="${esc(id)}" data-v="${v}" aria-pressed="${v === mine}" aria-label="${v} von 5 Punkten${v === mine ? " – nochmals tippen nimmt die Stimme zurück" : ""}" title="${v} von 5">${v}</button>`).join("");
+  return `<span class="votes"><span class="pts" role="group" aria-label="Deine Bewertung">${dots}</span>${scoreDot(id, true)}</span>`;
+}
+function localAgg() { for (const k in agg) delete agg[k]; for (const [id, v] of Object.entries(myVote)) agg[id] = {avg: v, n: 1}; }
+function applyServer(r) {
+  for (const k in agg) delete agg[k]; Object.assign(agg, r.scores || {});
+  for (const k in myVote) delete myVote[k]; Object.assign(myVote, r.mine || {});
+  try { localStorage.setItem("zm-score", JSON.stringify(myVote)); } catch (e) {}
+  renderList(); refreshPop();
+}
+async function api(path, opts) {
+  const r = await fetch(D.voteApi.replace(/\/$/, "") + path, opts);
+  if (!r.ok) throw new Error(r.status); return r.json();
+}
 async function connect() {
+  localAgg();
+  if (D.voteApi) {
+    try { applyServer(await api("/scores?device=" + DEVICE)); mode = "server";
+      setInterval(async () => { if (!document.hidden) try { applyServer(await api("/scores?device=" + DEVICE)); } catch (e) {} }, 60000);
+      return; } catch (e) { /* Server nicht erreichbar: lokal weiter */ }
+  }
   try {
     const db = await window.claude?.use?.("db"), user = await window.claude?.use?.("user");
     if (!db || !user) return;
     uid = await user.id(); if (!uid) return;
-    store = db;
+    store = db; mode = "artifact";
     db.collection("votes").onSnapshot(snap => {
-      for (const k in ups) delete ups[k]; for (const k in downs) delete downs[k];
-      const me = {};
-      for (const d of snap.docs) {
-        const v = d.data(); const u = v.up || v.likes || [], dn = v.down || [];
-        u.forEach(id => { ups[id] = (ups[id] || 0) + 1; if (d.id === uid) me[id] = 1; });
-        dn.forEach(id => { downs[id] = (downs[id] || 0) + 1; if (d.id === uid) me[id] = -1; });
+      const sum = {}, cnt = {}, me = {};
+      for (const d of snap.docs) for (const [id, v] of Object.entries(d.data().scores || {})) {
+        if (!(v >= 1 && v <= 5)) continue;
+        sum[id] = (sum[id] || 0) + v; cnt[id] = (cnt[id] || 0) + 1; if (d.id === uid) me[id] = v;
       }
+      for (const k in agg) delete agg[k];
+      for (const id in sum) agg[id] = {avg: Math.round(sum[id] / cnt[id] * 10) / 10, n: cnt[id]};
       if (!snap.metadata?.fromCache) { for (const k in myVote) delete myVote[k]; Object.assign(myVote, me); }
-      $("foot").dataset.shared = "1"; renderList(); refreshPop();
+      renderList(); refreshPop();
     }, () => {});
   } catch (e) {}
 }
 async function vote(id, v) {
-  if (myVote[id] === v) delete myVote[id]; else myVote[id] = v;   // gleicher Knopf nochmals = zurücknehmen
-  try { localStorage.setItem("zm-votes", JSON.stringify(myVote)); } catch (e) {}
-  if (store && uid) {
-    const u = Object.keys(myVote).filter(k => myVote[k] > 0), d = Object.keys(myVote).filter(k => myVote[k] < 0);
-    try { await store.doc("votes/" + uid).set({up: u, down: d}); } catch (e) {}
-  } else localCounts();
+  const score = myVote[id] === v ? 0 : v;   // gleiche Zahl nochmals = Stimme zurücknehmen
+  if (score) myVote[id] = score; else delete myVote[id];
+  try { localStorage.setItem("zm-score", JSON.stringify(myVote)); } catch (e) {}
+  if (mode === "server") {
+    try { applyServer(await api("/vote", {method: "PUT", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({device: DEVICE, place: id, score})})); return; } catch (e) {}
+  } else if (mode === "artifact") {
+    try { await store.doc("votes/" + uid).set({scores: {...myVote}}); } catch (e) {}
+  } else localAgg();
   renderList(); refreshPop();
 }
 connect();
@@ -568,7 +595,8 @@ const SORT = {
   walk: (a, b) => a.walk - b.walk || a.name.localeCompare(b.name, "de"),
   name: (a, b) => a.name.localeCompare(b.name, "de"),
   price: (a, b) => (a.minPrice ?? 1e9) - (b.minPrice ?? 1e9) || a.walk - b.walk,
-  likes: (a, b) => score(b.id) - score(a.id) || upN(b.id) - upN(a.id) || a.walk - b.walk,
+  // ohne Stimmen ans Ende; sonst Durchschnitt, bei Gleichstand mehr Stimmen zuerst
+  likes: (a, b) => (avg(b.id) ?? -1) - (avg(a.id) ?? -1) || nVotes(b.id) - nVotes(a.id) || a.walk - b.walk,
 };
 function renderList() {
   const vis = places.filter(visible).sort(SORT[sortBy] || SORT.walk);
@@ -581,7 +609,7 @@ function renderList() {
       <span class="sub">${esc(sub)}</span>
       <span class="num">${p.minPrice != null ? `ab ${p.minPrice.toFixed(2)}<small>CHF</small>` : ""}</span>
       <span class="num">${p.walk} Min.<small>zu Fuss</small></span>
-      <span class="num lk">${upN(p.id) + downN(p.id) ? scoreDot(p.id) : ""}</span></button>`;
+      <span class="num lk">${nVotes(p.id) ? scoreDot(p.id) : ""}</span></button>`;
   }).join("");
   for (const p of places) pinEls[p.id].classList.toggle("dim", !visible(p));
   $("rows").querySelectorAll("[data-id]").forEach(b => b.addEventListener("click", () => {
