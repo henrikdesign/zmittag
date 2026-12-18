@@ -55,7 +55,8 @@ jobs:
               ARGS="$ARGS --no-post --window 00:00-05:00 --skip-if-today $SITE_URL"
               export ZMITTAG_RUN=night
             else
-              ARGS="$ARGS --window 11:00-13:00 --once-per-day $SITE_URL"
+              # Kein Teams-Post gewünscht (18.12.2026): über Mittag nur die Seite mit frischen Daten neu bauen
+              ARGS="$ARGS --no-post --window 11:00-13:00 --once-per-day $SITE_URL"
               export ZMITTAG_RUN=schedule
             fi
           fi
