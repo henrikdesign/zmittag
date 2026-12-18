@@ -18,7 +18,7 @@
 html{scrollbar-width:thin;scrollbar-color:#3a3a3a transparent}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#3a3a3a;border-radius:8px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "Nose Helvetica","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.6px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "Nose Helvetica","Helvetica Neue",Helvetica,"Nimbus Sans","Nimbus Sans L","TeX Gyre Heros",Arial,"Liberation Sans",sans-serif;letter-spacing:.6px;overflow-x:clip}
 h1,h2,h3{font-weight:300;line-height:1.05;margin:0}
 /* 45 Light nur für grosse Schrift: in kleinen Grössen verschwinden unter Windows die i-Punkte */
 .row .nm,.wheel-res b{font-weight:300}
@@ -121,7 +121,7 @@ a{color:inherit}
 .pin[data-kind=trucks]:hover .dot,.pin[data-kind=trucks].sel .dot{fill:#fff;stroke-width:calc(5.6px * var(--s, 1))}
 .pin.dim{opacity:.22}
 .pin text,.office text,.street{pointer-events:none;paint-order:stroke;stroke:#000}
-.pin text{fill:#fff}
+.pin text{fill:#fff;letter-spacing:.2px}
 .street{fill:#777;font-size:11px;letter-spacing:.3px}
 /* Popup */
 .pop{position:absolute;z-index:4;width:340px;max-height:calc(100% - 24px);overflow:hidden;background:#121212;border:0;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.7);padding:16px 16px 12px;display:none}
