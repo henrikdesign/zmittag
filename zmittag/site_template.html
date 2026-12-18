@@ -162,7 +162,7 @@ a{color:inherit}
 
 <section class="mapwrap" id="mapwrap" aria-label="Karte">
  <svg id="map" role="application" aria-label="Karte der Lokale rund um Nose. Ziehen zum Verschieben, Pins antippen für Details."></svg>
- <div class="legend"><span><i style="background:#fff"></i>Restaurant</span><span><i style="background:#000;border:2px solid var(--red)"></i>Foodtruck</span></div>
+ <div class="legend"><span><i style="background:#fff"></i>Restaurant</span><span><i style="background:#000;border:2px solid #fff"></i>Foodtruck</span></div>
  <div class="ctrl"><button id="zin" aria-label="Hineinzoomen">+</button><button id="zout" aria-label="Herauszoomen">−</button><button id="home" aria-label="Zurück zu Nose">⌖</button></div>
  <div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="popTitle"></div>
  <div class="credit" id="credit"></div>
@@ -342,7 +342,7 @@ for (const p of places) {
   g.dataset.kind = p.kind;
   const trucks = p.kind === "trucks";
   el("circle", {class:"dot", cx:p._x, cy:p._y, fill: trucks ? "#000" : "#fff",
-    stroke: trucks ? "#f00000" : "#000"}, g).dataset.base = trucks ? 7 : 6;
+    stroke: trucks ? "#fff" : "#000"}, g).dataset.base = trucks ? 7 : 6;
   const t = el("text", {}, g); t.textContent = p.short;
   g.addEventListener("click", e => { e.stopPropagation(); open(p.id); });
   g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(p.id); } });
