@@ -312,15 +312,47 @@ const ICONS = {
   snow: '<path d="M13 30h26a9 9 0 0 0-1-18 12 12 0 0 0-23 4 7 7 0 0 0-2 14z" fill="none" stroke="#fff" stroke-width="2"/><g fill="#fff"><circle cx="17" cy="38" r="2"/><circle cx="26" cy="42" r="2"/><circle cx="35" cy="38" r="2"/></g>',
   storm: '<path d="M13 30h26a9 9 0 0 0-1-18 12 12 0 0 0-23 4 7 7 0 0 0-2 14z" fill="none" stroke="#fff" stroke-width="2"/><path d="M27 32l-6 9h6l-4 8" fill="none" stroke="#f00000" stroke-width="2.5" stroke-linejoin="round"/>',
 };
+// ---------- Wetter: aktuelles Wetter direkt von Open-Meteo (alle 10 Minuten neu).
+// Bis die Antwort da ist (oder wenn sie ausbleibt), steht die Prognose für 11–14 Uhr aus dem Morgenlauf da.
+ICONS.moon = '<path d="M31 12a14 14 0 1 0 9 22 11 11 0 0 1-9-22z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>';
 const W = D.weather;
+function wxShow(icon, text, temp, title) {
+  $("wx").innerHTML = `<svg viewBox="0 0 52 52" role="img" aria-label="${esc(text)}">${ICONS[icon] || ICONS.cloud}</svg>
+    <span><b>${esc(temp)}°</b> ${esc(text)}</span>`;
+  $("wx").title = title + " Klick: ganzer Wetterbericht bei MeteoSchweiz";
+}
+function wxClassify(code, day) {
+  if (code <= 1) return day ? ["sun", "sonnig"] : ["moon", "klar"];
+  if (code === 2) return day ? ["partly", "teils bewölkt"] : ["moon", "teils bewölkt"];
+  if (code === 3) return ["cloud", "bedeckt"];
+  if (code === 45 || code === 48) return ["fog", "Nebel"];
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return ["snow", "Schnee"];
+  if (code >= 95) return ["storm", "Gewitter"];
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return ["rain", "Regen"];
+  return ["cloud", "bewölkt"];
+}
 if (W) {
-  $("wx").innerHTML = `<svg viewBox="0 0 52 52" role="img" aria-label="${esc(W.text)}">${ICONS[W.icon] || ICONS.cloud}</svg>
-    <span><b>${esc(W.tmin === W.tmax ? W.tmax : W.tmin + "–" + W.tmax)}°</b> ${esc(W.text)}</span>`;
-  $("wx").title = `Wetter über Mittag (11–14 Uhr): ${W.text}, ${W.tmin}–${W.tmax} °C. Klick: ganzer Wetterbericht bei MeteoSchweiz`;
-  if (W.warn) { const w = $("warn"); w.classList.add("on"); w.innerHTML = `<b>${W.icon === "snow" ? "Schnee" : "Regen"}</b><span>${esc(W.warn)}</span>`; }
+  wxShow(W.icon, W.text, W.tmin === W.tmax ? W.tmax : W.tmin + "–" + W.tmax, `Prognose über Mittag (11–14 Uhr): ${W.text}, ${W.tmin}–${W.tmax} °C.`);
+  // Regenhinweis betrifft den Mittag: nach 14 Uhr nicht mehr zeigen
+  if (W.warn && (D.preview || (() => { const f = new Intl.DateTimeFormat("sv-SE", {timeZone: "Europe/Zurich", dateStyle: "short", timeStyle: "short"}).format(new Date());
+      return f.slice(0, 10) === D.date && f.slice(11, 16) < "14:00"; })())) {
+    const w = $("warn"); w.classList.add("on"); w.innerHTML = `<b>${W.icon === "snow" ? "Schnee" : "Regen"}</b><span>${esc(W.warn)}</span>`; }
 } else {
   $("wx").innerHTML = `<span>Wetterbericht</span>`;   // ohne Prognose trotzdem der Weg zu MeteoSchweiz
 }
+const WX_URL = "https://api.open-meteo.com/v1/forecast?latitude=47.3933&longitude=8.5110"
+  + "&current=temperature_2m,weather_code,is_day&timezone=Europe%2FZurich";
+async function wxNow() {
+  if (D.preview || document.hidden) return;
+  try {
+    const r = await fetch(WX_URL, {cache: "no-store"}); if (!r.ok) return;
+    const c = (await r.json()).current; if (!c || c.temperature_2m == null) return;
+    const [icon, text] = wxClassify(c.weather_code ?? 3, c.is_day !== 0);
+    wxShow(icon, text, Math.round(c.temperature_2m), `Aktuell in Zürich-West (${(c.time || "").slice(11, 16)} Uhr): ${text}, ${Math.round(c.temperature_2m)} °C.`);
+  } catch (e) { /* offline: Prognose bleibt stehen */ }
+}
+wxNow(); setInterval(wxNow, 10 * 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) wxNow(); });
 
 // ---------- Karte zeichnen (Meter relativ zu Nose, y nach Süden)
 const lat0 = D.office?.lat ?? 47.3933464, lng0 = D.office?.lng ?? 8.5110497;
