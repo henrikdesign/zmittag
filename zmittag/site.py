@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import re
+import statistics
 import math
 import os
 import unicodedata
@@ -46,15 +47,32 @@ def _dish(x: Dish, image: Callable[[Optional[str]], Optional[str]]) -> dict:
     }
 
 
-def _min_price(dishes: list[Dish]) -> Optional[float]:
-    p = [x.price_chf for x in dishes if x.price_chf and not x.is_soup and x.price_note != "pro 100 g"]
-    return min(p) if p else None
+def _price_stats(prices: list[float]) -> dict:
+    """Typischer Preis = Median der Hauptgerichte (bei gerader Anzahl der tiefere der beiden mittleren,
+    damit es ein echter Preis von der Karte ist), dazu die Spanne für das Popup."""
+    p = sorted(x for x in prices if x)
+    if not p:
+        return {"typPrice": None, "priceMin": None, "priceMax": None}
+    return {"typPrice": statistics.median_low(p), "priceMin": p[0], "priceMax": p[-1]}
+
+
+def _daily_prices(dishes: list[Dish]) -> list[float]:
+    return [x.price_chf for x in dishes if x.price_chf and not x.is_soup and x.price_note != "pro 100 g"]
 
 
 MENUS_FILE = Path(__file__).parent / "data" / "menus.json"
 
 
-SIDE_RE = re.compile(r"beilage|sides|extra|hinweis|vorspeise|naan|dessert|getränk", re.I)
+# Abschnitte, die keine Hauptgerichte sind (am Anfang des Abschnittsnamens; «Lunch-Menüs (mit Getränk)» zählt also)
+SIDE_RE = re.compile(r"^\s*(beilage|sides?\b|extra|hinweis|vorspeise|starter|naan|dessert|getränk|drinks?\b|nachos|snack|chips|apéro|apero)", re.I)
+LUNCH_RE = re.compile(r"mittag|lunch", re.I)
+
+
+def _fixed_prices(md: list[dict]) -> list[float]:
+    """Preise der Hauptgerichte; gibt es Mittagsabschnitte, zählen nur diese."""
+    mains = [x for x in md if x["p"] and not SIDE_RE.search(x["line"])]
+    lunch = [x for x in mains if LUNCH_RE.search(x["line"])]
+    return [x["p"] for x in (lunch or mains)]
 
 
 def load_menus() -> dict:
@@ -118,10 +136,10 @@ def build_data(days: list[VenueDay], d: date,
             "open": bool(vd.open and vd.ok), "hours": vd.hours,
             "status": ("" if vd.ok else "Menü konnte heute nicht gelesen werden.")
                       or ("" if vd.open else (vd.note if vd.note.startswith("Heute") else "Heute geschlossen.")),
-            "note": vd.note if vd.venue_id in ("topolino", "viadukt", "westhive") else "",
+            "note": vd.note if vd.venue_id in ("topolino", "viadukt", "westhive", "naanu") else "",
             "source": vd.source_url, "route": v.route if v.place_id else None,
             "dishes": [_dish(x, image) for x in vd.dishes] if vd.ok else [],
-            "minPrice": _min_price(vd.dishes) if vd.ok and vd.open else None,
+            **_price_stats(_daily_prices(vd.dishes) if vd.ok and vd.open else []),
             "seats": vd.venue_id != "foodtrucks",
             "web": v.url or maps_url(v.name, v.place_id), "webMaps": not v.url,
         })
@@ -132,8 +150,7 @@ def build_data(days: list[VenueDay], d: date,
         h = f.hours.for_day(d)
         m = menus.get(f.name) or {}
         md = _menu_dishes(m)
-        # "ab"-Preis: günstigstes Hauptgericht, ohne Beilagen, Vorspeisen und Hinweise
-        prices = [x["p"] for x in md if x["p"] and not SIDE_RE.search(x["line"])]
+        prices = _fixed_prices(md)
         places.append({
             "id": "fx-" + f.name.lower().replace(" ", "-").replace("'", "").replace(".", ""),
             "name": f.name, "short": f.name, "emoji": "",
@@ -141,7 +158,7 @@ def build_data(days: list[VenueDay], d: date,
             "lat": lat, "lng": lng, "walk": walk(f.name, lat, lng)[0], "meters": walk(f.name, lat, lng)[1],
             "open": h is not None, "hours": f"{h[0]:%H:%M}–{h[1]:%H:%M}" if h else "",
             "status": "" if h else "Heute geschlossen.", "route": f.route, "dishes": md,
-            "minPrice": min(prices) if prices else None, "seats": f.seats, "changing": f.changing,
+            **_price_stats(prices), "seats": f.seats, "changing": f.changing,
             "source": m.get("source") or f.url, "menuNote": m.get("note", ""), "menuAsOf": m.get("as_of", ""),
             "web": f.url or maps_url(f.name, f.place_id), "webMaps": not f.url,
         })

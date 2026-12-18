@@ -193,7 +193,7 @@ def card_kompakt(days: list[VenueDay], weather: Optional[dict] = None) -> dict:
     d = days[0].day
     body = _header(d, "Was es heute rund ums Toni-Areal gibt") + _weather_blocks(weather)
     for vd in days:
-        if vd.venue_id == "foodtrucks":
+        if vd.venue_id in ("foodtrucks", "naanu"):   # naanu: Platz im 28-KB-Limit; steht auf der Website
             continue
         c = {"type": "Container", "spacing": "Medium", "separator": True,
              "items": [_txt(_venue_title(vd), spacing="None")]}

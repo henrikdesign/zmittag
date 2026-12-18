@@ -8,7 +8,7 @@ from typing import Callable, Optional
 from . import config
 from .config import HOURS, VENUE_BY_ID
 from .models import Dish, VenueDay
-from .sources import food2050, migros, viadukt, westhive
+from .sources import food2050, migros, naanu, viadukt, westhive
 
 log = logging.getLogger("zmittag")
 
@@ -94,6 +94,18 @@ def collect(d: date, get_text: Callable[[str], str], get_bytes: Callable[[str], 
             if not vd.dishes:
                 vd.open = False
                 vd.note = "Heute kein Menü publiziert."
+        except Exception as e:  # noqa: BLE001
+            vd.error = f"{type(e).__name__}: {e}"
+    out.append(vd)
+
+    v = VENUE_BY_ID["naanu"]
+    is_open, hours = _hours_str("naanu", d)
+    vd = VenueDay("naanu", v.name, d, open=is_open, hours=hours, source_url=naanu.URL)
+    if is_open:
+        try:
+            vd.dishes = naanu.fetch(d, get_text)
+            if not vd.dishes:      # offen, aber (noch) kein Mittagsmenü – à la carte gibt es trotzdem
+                vd.note = "Mittagsmenü noch nicht publiziert – Karte auf der Website."
         except Exception as e:  # noqa: BLE001
             vd.error = f"{type(e).__name__}: {e}"
     out.append(vd)

@@ -30,11 +30,11 @@ def test_site_data_and_html(fake_web):
     wh = ps["westhive"]
     assert wh["kind"] == "daily" and wh["dishes"][0]["price"].startswith("20.90") and wh["walk"] == 2
     bills = ps["fx-bills-burger"]
-    assert len(bills["dishes"]) > 20 and bills["minPrice"] == 10.90 and bills["source"].startswith("https://www.billsburger.ch")
+    assert len(bills["dishes"]) > 20 and bills["priceMin"] == 10.90 and bills["typPrice"] == 17.9 and bills["source"].startswith("https://www.billsburger.ch")
     assert ps["truck-mundo-del-gusto"]["seats"] is False and ps["fx-mini-metzg"]["seats"] is False and ps["fx-salotto"]["changing"]
-    assert ps["molki"]["minPrice"] == 14.8 and ps["molki"]["walk"] == 5 and ps["molki"]["meters"] == 436
+    assert ps["molki"]["priceMin"] == 14.8 and ps["molki"]["walk"] == 5 and ps["molki"]["meters"] == 436
     assert ps["fx-bills-burger"]["walk"] == 3 and ps["fx-bills-burger"]["open"]
-    assert ps["topolino"]["minPrice"] == 12.5
+    assert ps["topolino"]["priceMin"] == 12.5
     html = site.render(data)
     m = re.search(r"window\.ZMITTAG = (\{.*?\});\n</script>", html, re.S)
     blob = json.loads(m.group(1))
@@ -137,3 +137,13 @@ def test_rain_possible_vs_expected():
     assert maybe["icon"] == "rain" and "möglich" in maybe["warn"]
     sure = weather.summarize(_wx([61] * 6, [80] * 6, [0.5] * 6))
     assert "erwartet" in sure["warn"]
+
+
+def test_typical_price_ignores_snacks_and_prefers_lunch():
+    from zmittag import site
+    menus = site.load_menus()
+    tp = site._price_stats(site._fixed_prices(site._menu_dishes(menus["Tacos Plaza"])))
+    assert tp["priceMin"] == 15.5 and tp["typPrice"] == 18.5      # Nachos/Chips zählen nicht
+    kr = site._fixed_prices(site._menu_dishes(menus["Kitchen Republic"]))
+    assert len(kr) == 8                                             # «Lunch-Menüs (mit Getränk)» zählt mit
+    assert site._price_stats([24.0, 22.5, 22.5, 19.5, 17.5])["typPrice"] == 22.5

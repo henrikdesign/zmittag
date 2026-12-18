@@ -67,6 +67,8 @@ HOURS = {
     "viadukt": Hours(weekly=_week("11:30-14:30", "11:30-14:30")),
     # Westhive Kitchen Hardturm (neben Nose): warme Küche Mo–Fr 11:30–14:00 (westhive.com)
     "westhive": Hours(weekly=_week("11:30-14:00", "11:30-14:00")),
+    # naanu: Mo–Fr 10.00–14.00 (naanu.ch), Betriebsferien 21.12.2026–3.1.2027; Mittagsmenü täglich auf der Startseite
+    "naanu": Hours(weekly=_week("10:00-14:00", "10:00-14:00"), closed=[(date(2026, 12, 21), date(2027, 1, 3))]),
     # Foodtrucks vor dem Toni-Areal: werktags 11:30–13:30, nur während des Semesters.
     "foodtrucks": Hours(
         weekly=_week("11:30-13:30", "11:30-13:30"),
@@ -108,6 +110,7 @@ VENUES = [
     Venue("topolino", "Migros Topolino", "Topolino", "", "ChIJ52NUNUgKkEcRTJagh3J3bLo", url="https://www.betriebsrestaurants-migros.ch/landingpages/topolino/info-menueplan"),
     Venue("viadukt", "Restaurant Viadukt", "Viadukt", "", "ChIJ83nLYxUKkEcRZjj6fpa85JQ", url="https://www.restaurant-viadukt.ch/"),
     Venue("westhive", "Westhive Kitchen", "Westhive", "", "ChIJZ8UC5loLkEcR72jSjfJkqXg", url="https://www.westhive.com/de/eat-drink/westhive-kitchen-zuerich-hardturm/"),
+    Venue("naanu", "naanu", "naanu", "", "ChIJ0YuoUEgKkEcRpI39OaBrBYg", url="https://naanu.ch/"),
     Venue("foodtrucks", "Foodtrucks Toni-Areal", "Foodtrucks", "", url="https://www.zhdk.ch/campustoniareal/gastronomie"),
 ]
 VENUE_BY_ID = {v.id: v for v in VENUES}
@@ -158,8 +161,6 @@ FIXED = [
     Fixed("Burgermeister", "burger", "Escher Wyss", "ChIJl_roH6ILkEcRlO0VYUmaVNc", Hours(_days("0-6 11:00-22:30")), url="https://burger-meister.ch/"),
     Fixed("Wurst & Moritz", "burger", "Currywurst", "ChIJFWaUMkAKkEcRsn-E7jkauPE", Hours(_days("0-6 11:00-22:00")), url="https://www.wurstundmoritz.com/"),
     Fixed("Spoon Hardturm", "asia", "Thai", "ChIJfeIrE5wLkEcRmw2Y_GBO3Zs", Hours(_days("0-4 11:00-14:00"))),
-    Fixed("naanu", "asia", "Indisch/Nepal", "ChIJ0YuoUEgKkEcRpI39OaBrBYg", Hours(_days("0-4 10:00-14:00"), closed=[XMAS]),
-          url="https://naanu.ch/takeout/"),
     Fixed("Banh Mi", "asia", "Vietnam, Limmatstr.", "ChIJxZuHJmsKkEcRA_DAbMyzTfc", Hours(_days("0-4 11:30-14:00")), url="https://limmatladen.ch/"),
     Fixed("kaisin.", "asia", "Poke Bowls", "ChIJO4AORB0LkEcRnW8vk-9TTmI", Hours(_days("0-4 11:30-20:00")), url="https://kaisin.ch/"),
     # Ergänzt am 18.12.2026 (Hinweis von Henrik); Zeiten: Peking Garden und Bibim Shack laut zuri.net, Tacos Plaza laut eigener Website

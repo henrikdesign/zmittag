@@ -204,6 +204,7 @@ a{color:inherit}
 .row .sub{color:var(--sub);font-size:14px}
 .row .num{text-align:right;white-space:nowrap;font-size:15px}
 .row .num small{display:block;color:var(--sub);font-size:11px}
+.row .num .um{color:var(--sub);font-size:12px}
 .row.off{opacity:.45}
 @media(max-width:700px){.listwrap{--cols:minmax(0,1fr) 58px 72px 48px}.row,.rowhead{gap:4px 8px}.row .sub{grid-column:1/-1;order:5}.rowhead .hsub{display:none}.rowhead button{font-size:12px}.rowhead .long{display:none}.rowhead .short{display:inline}}
 .foot{font-size:13px;color:#888;padding:22px 0 6px;max-width:80ch}
@@ -232,7 +233,7 @@ a{color:inherit}
   <button id="s-name" data-s="name">Lokal</button>
   <span class="hsub">Angebot</span>
   <button id="s-walk" data-s="walk" class="r">Gehzeit</button>
-  <button id="s-price" data-s="price" class="r">Preis</button>
+  <button id="s-price" data-s="price" class="r" title="Typischer Preis eines Hauptgerichts (Median der Karte bzw. der heutigen Menüs)">Preis</button>
   <button id="s-likes" data-s="likes" class="r" data-short="Punkte">Bewertung</button>
  </div>
  <div class="rows" id="rows"></div>
@@ -541,7 +542,9 @@ function dishHTML(d) {
 }
 function popHTML(p) {
   const meta = [p.kind === "fixed" ? `${p.group} · ${p.hint}` : (p.kind === "trucks" ? ["Foodtruck", p.hint, "vor dem Toni-Areal"].filter(Boolean).join(" · ") : ""),
-    p.hours ? "heute " + p.hours : "", `${p.walk} Min. zu Fuss` + (p.meters ? ` (${p.meters < 1000 ? p.meters + " m" : (p.meters / 1000).toFixed(1) + " km"})` : "")].filter(Boolean).map(esc).join(" · ");
+    p.hours ? "heute " + p.hours : "",
+    p.priceMin != null ? (p.priceMin === p.priceMax ? `Hauptgerichte CHF ${p.priceMin.toFixed(2)}` : `Hauptgerichte CHF ${p.priceMin.toFixed(2)}–${p.priceMax.toFixed(2)}, typisch ${p.typPrice.toFixed(2)}`) : "",
+    `${p.walk} Min. zu Fuss` + (p.meters ? ` (${p.meters < 1000 ? p.meters + " m" : (p.meters / 1000).toFixed(1) + " km"})` : "")].filter(Boolean).map(esc).join(" · ");
   let body;
   if (p.status) body = `<p class="closed">${esc(p.status)}</p>`;
   // Foodtruck: Link zur eigenen Website des Trucks (so wie auf der Gastronomie-Seite der ZHdK verlinkt)
@@ -616,14 +619,14 @@ const visible = p => filter === "all" ? true : filter === "today" ? p.open : fil
 const SORT = {
   walk: (a, b) => a.walk - b.walk || a.name.localeCompare(b.name, "de"),
   name: (a, b) => a.name.localeCompare(b.name, "de"),
-  price: (a, b) => (a.minPrice ?? 1e9) - (b.minPrice ?? 1e9) || a.walk - b.walk,
+  price: (a, b) => (a.typPrice ?? 1e9) - (b.typPrice ?? 1e9) || a.walk - b.walk,
   // ohne Stimmen ans Ende; sonst Durchschnitt, bei Gleichstand mehr Stimmen zuerst
   likes: (a, b) => (avg(b.id) ?? -1) - (avg(a.id) ?? -1) || nVotes(b.id) - nVotes(a.id) || a.walk - b.walk,
 };
 function renderList() {
   const cmp = SORT[sortBy] || SORT.walk;
   // Umkehren, aber Lokale ohne Preis bzw. ohne Bewertung bleiben immer am Ende
-  const missing = p => (sortBy === "price" && p.minPrice == null) || (sortBy === "likes" && !nVotes(p.id));
+  const missing = p => (sortBy === "price" && p.typPrice == null) || (sortBy === "likes" && !nVotes(p.id));
   const vis = places.filter(visible).sort((a, b) => (missing(a) - missing(b)) || cmp(a, b) * sortDir);
   $("count").textContent = `${vis.length} ${vis.length === 1 ? "Lokal" : "Lokale"}${filter === "today" ? " heute offen" : filter === "open" ? " jetzt offen" : ""}`;
   $("rows").innerHTML = vis.map(p => {
@@ -633,7 +636,7 @@ function renderList() {
       <span><span class="nm">${esc(p.name)}</span><br><span class="k">${kind}</span></span>
       <span class="sub">${esc(sub)}</span>
       <span class="num">${p.walk} Min.<small>zu Fuss</small></span>
-      <span class="num">${p.minPrice != null ? `ab ${p.minPrice.toFixed(2)}<small>CHF</small>` : ""}</span>
+      <span class="num">${p.typPrice != null ? `<span class="um">um</span> ${p.typPrice.toFixed(2)}<small>CHF</small>` : ""}</span>
       <span class="num lk">${nVotes(p.id) ? scoreDot(p.id) : ""}</span></button>`;
   }).join("");
   for (const p of places) pinEls[p.id].classList.toggle("dim", !visible(p));
