@@ -29,12 +29,6 @@ a{color:inherit}
 .wrap{max-width:1440px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>/* Vorschau Hintergrundkarte */
-.basemap{position:absolute;left:max(20px,calc((100% - 1440px) / 2 + 20px));bottom:12px;z-index:3;display:flex;gap:6px;font-size:12px}
-.basemap button{background:rgba(0,0,0,.65);border:1px solid #444;border-radius:999px;padding:5px 11px;color:#ccc}
-.basemap button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
-.prevnote{position:fixed;top:0;left:0;right:0;z-index:50;background:#e10e15;color:#fff;font-size:12px;text-align:center;padding:3px 8px}
-</style>
 </head>
 <body>
 
@@ -98,7 +92,10 @@ a{color:inherit}
 </header>
 
 <style>
-.mapwrap{position:relative;height:62vh;min-height:380px;background:var(--bg);border:0;overflow:hidden;touch-action:none}
+.mapwrap{position:relative;height:62vh;min-height:380px;background:var(--bg);border:0;overflow:hidden;touch-action:pan-x pan-y}
+/* Hinweis, wenn man über der Karte scrollt: die Seite scrollt weiter, die Karte bleibt stehen */
+.gesture{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font-size:17px;text-align:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
+.gesture.on{opacity:1}
 #map{width:100%;height:100%;display:block;cursor:grab;user-select:none;-webkit-user-select:none}
 /* Kartenrand läuft weich in den Seitenhintergrund aus */
 #map{--fade:56px;
@@ -174,6 +171,7 @@ a{color:inherit}
 </div>
 
 <section class="mapwrap" id="mapwrap" aria-label="Karte">
+ <div class="gesture" id="gesture" aria-hidden="true"></div>
  <svg id="map" role="application" aria-label="Karte der Lokale rund um Nose. Ziehen zum Verschieben, Pins antippen für Details."></svg>
  <div class="legend"><span><i style="background:#fff"></i>Restaurant</span><span><i style="background:#000;border:2px solid #fff"></i>Foodtruck</span></div>
  <div class="ctrl"><button id="zin" aria-label="Hineinzoomen">+</button><button id="zout" aria-label="Herauszoomen">−</button><button id="home" aria-label="Zurück zu Nose">⌖</button></div>
@@ -427,12 +425,21 @@ const toMap = (X, Y) => { const r = svg.getBoundingClientRect(), s = scale();
 const toScreen = (x, y) => { const r = svg.getBoundingClientRect(), s = scale();
   return [(x - vb.x + (r.width * s - vb.w) / 2) / s, (y - vb.y + (r.height * s - vb.h) / 2) / s]; };
 $("zin").onclick = () => zoom(.7); $("zout").onclick = () => zoom(1 / .7); $("home").onclick = () => { close(); home(); };
-svg.addEventListener("wheel", e => { e.preventDefault(); const [mx, my] = toMap(e.clientX, e.clientY); zoom(e.deltaY < 0 ? .85 : 1 / .85, mx, my); }, {passive:false});
+// Scrollen über der Karte scrollt die Seite. Zoomen mit Ctrl/⌘ + Scrollen (Trackpad-Pinch meldet sich auch so),
+// auf dem Handy verschieben und zoomen mit zwei Fingern – wie bei eingebetteten Karten üblich.
+const MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+let gestT = 0;
+const hint = text => { const g = $("gesture"); g.textContent = text; g.classList.add("on"); clearTimeout(gestT); gestT = setTimeout(() => g.classList.remove("on"), 1100); };
+svg.addEventListener("wheel", e => {
+  if (!e.ctrlKey && !e.metaKey) { hint(MAC ? "Zum Zoomen ⌘ + Scrollen" : "Zum Zoomen Ctrl + Scrollen"); return; }
+  e.preventDefault(); const [mx, my] = toMap(e.clientX, e.clientY); zoom(e.deltaY < 0 ? .85 : 1 / .85, mx, my);
+}, {passive:false});
 const ptr = new Map(); let pinch = null, moved = 0;
-svg.addEventListener("pointerdown", e => { if (e.target.closest(".pin")) return; svg.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; svg.classList.add("drag"); });
+svg.addEventListener("pointerdown", e => { if (e.target.closest(".pin")) return; if (e.pointerType !== "touch") svg.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; svg.classList.add("drag"); });
 svg.addEventListener("pointermove", e => {
   if (!ptr.has(e.pointerId)) return;
   const prev = ptr.get(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptr.size === 1 && e.pointerType === "touch") { moved += Math.abs(e.clientX - prev[0]) + Math.abs(e.clientY - prev[1]); if (moved > 12) hint("Karte mit zwei Fingern verschieben"); return; }
   if (ptr.size === 1) { const s = scale(); vb.x -= (e.clientX - prev[0]) * s; vb.y -= (e.clientY - prev[1]) * s; moved += Math.abs(e.clientX - prev[0]) + Math.abs(e.clientY - prev[1]); apply(); }
   else if (ptr.size === 2) { const [a, b] = [...ptr.values()], d = Math.hypot(a[0]-b[0], a[1]-b[1]);
     if (pinch) { const [mx, my] = toMap((a[0]+b[0])/2, (a[1]+b[1])/2); zoom(pinch / d, mx, my); } pinch = d; moved = 99; }
@@ -719,52 +726,7 @@ sync(); home(); renderList();
 const h = decodeURIComponent(location.hash.slice(1));
 if (places.some(p => p.id === h)) open(h, true);
 
-// Vorschau anderer Hintergrundkarten, nur mit ?vorschau=karte in der Adresse (swisstopo WMTS)
-if (new URLSearchParams(location.search).get("vorschau") === "karte") (() => {
-  // Vorschau: Hintergrundkarte als Kacheln von swisstopo (WMTS, Web-Mercator), hinter Pins und Namen
-  const LAYERS = {
-    sat: {name: "Luftbild", id: "ch.swisstopo.swissimage", ext: "jpeg", dim: .45, credit: "© swisstopo (SWISSIMAGE)"},
-    grau: {name: "Landeskarte grau", id: "ch.swisstopo.pixelkarte-grau", ext: "jpeg", dim: .0, invert: true, credit: "© swisstopo (Landeskarte)"},
-  };
-  const Z = 16, R = 2600;                       // Zoomstufe, Radius in Metern um Nose
-  const t2lng = (x, z) => x / 2 ** z * 360 - 180;
-  const t2lat = (y, z) => { const n = Math.PI - 2 * Math.PI * y / 2 ** z; return 180 / Math.PI * Math.atan(Math.sinh(n)); };
-  const lng2t = (lng, z) => Math.floor((lng + 180) / 360 * 2 ** z);
-  const lat2t = (lat, z) => Math.floor((1 - Math.log(Math.tan(lat * Math.PI / 180) + 1 / Math.cos(lat * Math.PI / 180)) / Math.PI) / 2 * 2 ** z);
-  const dLat = R / ky, dLng = R / kx;
-  const x0 = lng2t(lng0 - dLng, Z), x1 = lng2t(lng0 + dLng, Z), y0 = lat2t(lat0 + dLat, Z), y1 = lat2t(lat0 - dLat, Z);
-  const gBase = document.createElementNS(NS, "g");
-  svg.insertBefore(gBase, gMap);
-  const credit0 = $("credit").textContent;
-  function show(key) {
-    gBase.replaceChildren();
-    const L = LAYERS[key];
-    gMap.style.display = L ? "none" : "";
-    document.querySelectorAll(".street").forEach(t => t.style.fill = L ? "#ddd" : "");
-    if (L) {
-      for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
-        const [ax, ay] = P(t2lat(y, Z), t2lng(x, Z)), [bx, by] = P(t2lat(y + 1, Z), t2lng(x + 1, Z));
-        const im = document.createElementNS(NS, "image");
-        im.setAttribute("href", `https://wmts.geo.admin.ch/1.0.0/${L.id}/default/current/3857/${Z}/${x}/${y}.${L.ext}`);
-        im.setAttribute("x", ax); im.setAttribute("y", ay);
-        im.setAttribute("width", (bx - ax) + .6); im.setAttribute("height", (by - ay) + .6);
-        im.setAttribute("preserveAspectRatio", "none");
-        if (L.invert) im.setAttribute("style", "filter:invert(1) grayscale(1) brightness(.8) contrast(1.1)");
-        gBase.appendChild(im);
-      }
-      if (L.dim) { const r = document.createElementNS(NS, "rect"); Object.entries({x:-5000, y:-5000, width:10000, height:10000, fill:"#000", opacity:L.dim}).forEach(([k, v]) => r.setAttribute(k, v)); gBase.appendChild(r); }
-      $("credit").textContent = L.credit;
-    } else $("credit").textContent = credit0;
-    document.querySelectorAll(".basemap button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === (key || "osm")));
-  }
-  const bar = document.createElement("div"); bar.className = "basemap";
-  bar.innerHTML = `<button data-k="osm">Heutige Karte</button><button data-k="sat">Luftbild</button><button data-k="grau">Landeskarte</button>`;
-  bar.addEventListener("click", e => { const k = e.target.dataset?.k; if (k) show(k === "osm" ? null : k); });
-  svg.parentElement.appendChild(bar);
-  const note = document.createElement("div"); note.className = "prevnote"; note.textContent = "Vorschau: andere Hintergrundkarte – unten links umschalten";
-  document.body.appendChild(note);
-  show("sat");
-})();
+
 
 }
 </script>
