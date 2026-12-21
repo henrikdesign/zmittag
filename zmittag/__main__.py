@@ -25,7 +25,7 @@ import requests
 from . import site, weather
 from .collect import collect
 
-UA = {"User-Agent": "Zmittag/1.0 (Nose AG interne Mittagsübersicht)"}
+UA = {"User-Agent": "Zmittag/1.0 (Nose AG interne Mittagsuebersicht)", "Accept": "*/*"}   # nur ASCII: «ü» im Header führte bei Lunchgate zu HTTP 500
 TZ = ZoneInfo("Europe/Zurich")
 
 
