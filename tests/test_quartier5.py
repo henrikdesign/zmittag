@@ -9,11 +9,12 @@ PAGE = (FIX / "quartier5_box_2026-12-21.html").read_text(encoding="utf-8")
 def test_parse_today():
     ds = quartier5.parse_today(PAGE)
     assert [(d.line, d.price_chf) for d in ds] == [("Vegi Plate", 25.9), ("Daily Plate", 26.9), ("Klassiker", 25.5), ("Klassiker", 28.5)]
-    assert ds[1].name == "TAGLIATELLE MIT RINDSFLEISCH UND AN EINER PAPRIKA SAUCE"
-    assert ds[1].included == "KLEINER QUARTIER5 SALAT / TAGESSUPPE"
+    assert ds[1].name == "Tagliatelle mit Rindsfleisch und an einer Paprika Sauce"
+    assert ds[1].included == "Kleiner Quartier5 Salat / Tagessuppe"
     assert ds[0].vegetarian is True and ds[1].vegetarian is None
-    assert ds[2].description == "+ RACLETTE KÄSE CHF 4"
-    assert ds[3].name.startswith("CAESAR SALAT")
+    assert ds[2].description == "+ Raclette Käse CHF 4"
+    assert "(200 g)" in ds[2].name and "( vegetarisch )" in ds[2].name
+    assert ds[3].name == "Caesar Salat mit gegrilltem Poulet, knusprigem Speck, Parmesan Plättchen und hausgemachten Croutons"
 
 
 def test_other_first_tab_is_skipped():

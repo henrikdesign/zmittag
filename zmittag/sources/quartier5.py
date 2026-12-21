@@ -34,12 +34,47 @@ def _text(s: str) -> str:
     return re.sub(r"[ \t\r\f\v]+", " ", htmlmod.unescape(s)).strip()
 
 
+# Quartier5 schreibt alles in GROSSBUCHSTABEN. Für normale Schreibung: Nomen gross, Funktionswörter und
+# Adjektive/Partizipien klein. Kleingeschrieben wird nur, was in diesen Listen steht – im Zweifel gross (Nomen sind
+# auf Menükarten die Mehrheit).
+SMALL = {"mit", "und", "an", "am", "auf", "aus", "im", "in", "von", "vom", "zum", "zur", "der", "die", "das", "dem", "den",
+         "des", "ein", "eine", "einer", "einem", "einen", "oder", "sowie", "dazu", "nach", "art", "à", "la", "le", "al",
+         "alla", "di", "del", "con", "e", "serviert", "gefüllt", "begleitet", "verfeinert", "rosa", "vegan", "vegi",
+         "vegetarisch", "vegetarische", "gross", "grosse", "klein", "auf", "über", "unter", "dazu", "je", "pro"}
+ADJ_STEMS = ("hausgemacht", "gegrillt", "knusprig", "gebraten", "gebacken", "geschmort", "gefüllt", "frisch", "fein",
+             "cremig", "zart", "saftig", "klein", "gross", "gemischt", "scharf", "würzig", "mariniert", "paniert",
+             "glasiert", "geräuchert", "sautiert", "geröstet", "gedämpft", "warm", "kalt", "italienisch", "vegetarisch",
+             "aromatisch", "hell", "dunkel", "luftig", "sämig", "pikant", "mild", "süss", "sauer", "bunt", "jung",
+             "confiert", "gratiniert", "pochiert", "gehobelt", "geschnitten", "lauwarm", "kross", "zitronig")
+KEEP_UP = {"CHF", "BBQ", "XXL"}
+
+
+def _word(w: str, first: bool) -> str:
+    if not re.search(r"[A-ZÄÖÜ]", w) or w in KEEP_UP:
+        return w
+    low = w.lower()
+    core = re.sub(r"^\W+|\W+$", "", low)
+    if core == "gr":                     # «(200 GR)» -> «(200 g)»
+        return low.replace("gr", "g")
+    if not first and (core in SMALL or core.startswith(ADJ_STEMS)):
+        return low
+    return "-".join(p[:1].upper() + p[1:] for p in low.split("-"))   # auch Wortteile: Marsala-Trüffelsauce
+
+
+def nice(s: str) -> str:
+    """Grossbuchstaben-Text in normale Schreibung bringen; gemischte Schreibung bleibt unverändert."""
+    if s != s.upper():
+        return s
+    words = s.split(" ")
+    return " ".join(_word(w, i == 0 or words[i - 1].endswith((".", ":", "|", "/"))) for i, w in enumerate(words))
+
+
 def _lines(block: str) -> list[str]:
     spans = re.findall(r"<span[^>]*>(.*?)</span>", block, re.S | re.I)
     parts = spans if spans else [block]
     out: list[str] = []
     for p in parts:
-        out += [ln.strip() for ln in _text(p).split("\n") if ln.strip()]
+        out += [nice(ln.strip()) for ln in _text(p).split("\n") if ln.strip()]
     return out
 
 
