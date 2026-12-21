@@ -201,9 +201,11 @@ function apply() {
     t.style.display = "";
   }
   offR.setAttribute("transform", `scale(${13 * s})`);
-  // «n» 11 px hoch, in der Kreismitte (Pfad-Mitte bei x 8.6, y 15.8)
+  // «n» 11 px hoch, optisch zentriert: waagrecht nach dem Flächenschwerpunkt (x 8.48 – der volle linke Stamm
+  // wiegt mehr als die Schulter rechts), senkrecht nach der Mitte der Umrandung (y 15.9), dann ~0.4 px angehoben,
+  // weil genau mittig Gesetztes tiefer wirkt (wie der Querstrich im H)
   const ls = 11 * s / 18.8;
-  offT.setAttribute("transform", `scale(${ls}) translate(-8.6 -15.8)`);
+  offT.setAttribute("transform", `scale(${ls}) translate(-8.48 ${-(15.9 + 0.4 * s / ls).toFixed(3)})`);
   gLab.querySelectorAll("text").forEach(t => { t.style.fontSize = 11 * s + "px"; t.style.display = s > 1.6 ? "none" : ""; });
   declutter(s);
   placePop();
