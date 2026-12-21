@@ -310,7 +310,7 @@ COORDS = {
     "roots": (47.3923227, 8.5103773), "Kantine Bom e Belli": (47.3867205, 8.5206275),
     "westhive": (47.3933493, 8.5121607),
     "Salotto": (47.393454, 8.511219), "quartier5": (47.3939462, 8.5130885), "bigben": (47.387345, 8.519208),   # Big Ben: Hardstrasse 234 (sygic/OSM)
-    "Indian BBQ": (47.39195, 8.52680),   # Lage geschätzt (Breitensteinstrasse 21, beim Wipkingerplatz)
+    "Indian BBQ": (47.393128, 8.520988),   # Breitensteinstrasse 21 (Koordinaten aus local.ch/Tripadvisor)
     "Himalaya Burger & Co.": (47.3922255, 8.5126895), "Route twenty-six": (47.3904831, 8.5101754),
     "Pizzeria Fortuna": (47.3900822, 8.5178609), "Angkor": (47.3902801, 8.5173215),
     "Marmar": (47.3905012, 8.5174318), "La Penisola": (47.3909941, 8.51845), "Noodle House": (47.3903866, 8.5173856), "The Flave Of Zurich": (47.3891345, 8.5167546),
@@ -365,7 +365,7 @@ _WALK_M = {
     "roots": 140,
     "Kantine Bom e Belli": 1380,
     "westhive": 128,
-    "Salotto": 52, "quartier5": 229, "Indian BBQ": 1450,   # Indian BBQ geschätzt: über die Wipkingerbrücke, nicht per OSRM berechnet
+    "Salotto": 52, "quartier5": 229, "Indian BBQ": 1000,   # Indian BBQ geschätzt: Luftlinie 750 m, über den Ampèresteg; nicht per OSRM berechnet
     "bigben": 1200,   # Big Ben geschätzt (Luftlinie 910 m × 1.3), nicht per OSRM berechnet
     "Himalaya Burger & Co.": 288, "Route twenty-six": 463,
     "Pizzeria Fortuna": 844, "Angkor": 818, "Marmar": 800, "La Penisola": 763, "Noodle House": 813, "The Flave Of Zurich": 880, "Nooch Steinfels": 1272,
