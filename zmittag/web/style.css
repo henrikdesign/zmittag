@@ -234,3 +234,9 @@ a{color:inherit}
 /* Karte folgt der Liste (Computer): nicht sichtbare Lokale treten zurück */
 #map.spy .pin:not(.inview):not(.sel):not(.hl):not(:hover){opacity:.35;transition:opacity .25s}
 #map.spy .pin.inview{opacity:1;transition:opacity .25s}
+
+/* Drehrad: zeigt, wenn Suche oder Filter aus der Liste gelten */
+.wheel-scope{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 0;padding:10px 12px 10px 16px;background:var(--fill);border-radius:999px;font-size:13px;color:var(--sub);text-align:left}
+.wheel-scope b{color:var(--ink);font-weight:600}
+.wheel-scope button{flex:none;background:none;border:0;color:var(--ink);font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:4px}
+.wheel-scope[hidden]{display:none}

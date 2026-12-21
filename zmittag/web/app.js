@@ -497,7 +497,7 @@ function renderList() {
   const none = `<p class="none">Keine Treffer.</p>`;
   // Die Gruppenköpfe erklären die Kartensymbole (statt einer Legende auf der Karte)
   const key = (k, t) => `<em class="key">${badgeSVG(k)}${t}</em>`;
-  $("rows").innerHTML = `<div class="grp"><h3>Heute aktuell</h3><span title="${esc(parts)}">${now.length}</span><span class="keys">${key("daily", "Tagesmenü")}${key("trucks", "Foodtruck vor dem Toni-Areal")}</span></div>` + (now.length ? now.map(rowHTML).join("") : none)
+  $("rows").innerHTML = `<div class="grp"><h3>Heute aktuell</h3><span title="${esc(parts)}">${now.length}</span><span class="keys">${nD ? key("daily", "Tagesmenü") : ""}${nT ? key("trucks", "Foodtruck vor dem Toni-Areal") : ""}</span></div>` + (now.length ? now.map(rowHTML).join("") : none)
     + `<div class="grp"><h3>Feste Karte</h3><span>${fixed.length}</span><span class="keys">${key("fixed", "immer gleiche Karte")}</span></div>` + (fixed.length ? fixed.map(rowHTML).join("") : none);
   $("count").textContent = `${vis.length} ${vis.length === 1 ? "Lokal" : "Lokale"}${filter === "today" ? " heute offen" : filter === "open" ? " jetzt offen" : ""}`;
   for (const p of places) { pinEls[p.id].classList.toggle("dim", !visible0(p)); pinEls[p.id].classList.toggle("gone", !hit(p)); }
@@ -538,6 +538,15 @@ const wPick = () => { const all = places.filter(p => p.open && visible0(p) && hi
   return all.sort((a, b) => a.name.localeCompare(b.name, "de")); };
 function wDraw() {
   wList = wPick(); const n = wList.length, svg = $("wheel-svg");
+  // Auswahl aus der Liste sichtbar machen: Suche und Filter, die das Rad einschränken
+  const FN = {open: "jetzt offen", seats: "mit Sitzplätzen"}, sc = $("wheel-scope");
+  const scope = [query ? `Suche «${esc(query)}»` : "", FN[filter] || ""].filter(Boolean);
+  sc.hidden = !scope.length;
+  sc.innerHTML = scope.length ? `<span>Nur aus deiner Auswahl: <b>${scope.join(" · ")}</b></span><button type="button" id="wheel-all">Alle zeigen</button>` : "";
+  if (scope.length) $("wheel-all").onclick = () => {
+    $("q").value = ""; $("q").dispatchEvent(new Event("input", {bubbles: true}));
+    if (FN[filter]) document.querySelector('[data-f="today"]').click();
+    wDraw(); };
   document.querySelectorAll("[data-w]").forEach(b => b.setAttribute("aria-pressed", b.dataset.w === wMode));
   $("wheel-cheap").setAttribute("aria-pressed", wCheap);
   $("wheel-go").disabled = n < 2;
