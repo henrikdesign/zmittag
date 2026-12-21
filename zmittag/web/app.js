@@ -395,7 +395,7 @@ const dishesOf = p => (p.dishes || []).filter(d => !d.soup && d.line !== "Buffet
 const openNow = p => { if (!p.open || !p.hours) return false; const z = clock(); if (z.day !== D.date) return false;
   const m = p.hours.match(/(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})/); if (!m) return p.open; return z.min >= toMin(m[1]) && z.min < toMin(m[2]); };
 try { sortBy = localStorage.getItem("zm-sort") || sortBy; sortDir = +(localStorage.getItem("zm-dir") || 1) || 1; filter = localStorage.getItem("zm-filter2") || filter; } catch (e) {}
-if (filter === "daily") filter = "today";
+if (filter !== "open") filter = "today";   // nur noch «Heute offen» und «Jetzt offen»; geschlossene zeigt die Karte ausgegraut
 setInterval(() => { if (filter === "open") { renderList(); } }, 60000);
 let query = "";
 // Suche: Gross/klein, Umlaute und Akzente egal; mehrere Wörter müssen alle passen.
@@ -447,9 +447,7 @@ const placeLiteral = (w, p) => fold([p.name, p.hint, p.group].join(" ")).include
 const dishFits = (p, d) => qWords.every(w => placeLiteral(w, p) || wordHitsDish(w, d));
 const hit = p => !qWords.length || qWords.every(w => wordHitsPlace(w, p)) || (p.dishes || []).some(d => dishFits(p, d));
 const matchDishes = p => qWords.length && !qWords.every(w => wordHitsPlace(w, p)) ? dishesOf(p).filter(d => dishFits(p, d)) : [];
-const visible0 = p => filter === "all" ? true : filter === "today" ? p.open : filter === "open" ? openNow(p)
-  : filter === "seats" ? (p.open && p.seats !== false)
-  : p.open;
+const visible0 = p => filter === "open" ? openNow(p) : p.open;
 const visible = p => visible0(p) && hit(p);
 const SORT = {
   walk: (a, b) => a.walk - b.walk || a.name.localeCompare(b.name, "de"),
@@ -528,7 +526,7 @@ const wPick = () => { const all = places.filter(p => p.open && visible0(p) && hi
 function wDraw() {
   wList = wPick(); const n = wList.length, svg = $("wheel-svg");
   // Auswahl aus der Liste sichtbar machen: Suche und Filter, die das Rad einschränken
-  const FN = {open: "jetzt offen", seats: "mit Sitzplätzen"}, sc = $("wheel-scope");
+  const FN = {open: "jetzt offen"}, sc = $("wheel-scope");
   const scope = [query ? `Suche «${esc(query)}»` : "", FN[filter] || ""].filter(Boolean);
   sc.hidden = !scope.length;
   sc.innerHTML = scope.length ? `<span>Nur aus deiner Auswahl: <b>${scope.join(" · ")}</b></span><button type="button" id="wheel-all">Alle zeigen</button>` : "";
