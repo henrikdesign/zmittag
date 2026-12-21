@@ -201,6 +201,7 @@ function apply() {
     t.style.display = "";
   }
   offR.setAttribute("transform", `scale(${13 * s})`);
+  if (spyReady) requestAnimationFrame(spyPaint);   // nach Verschieben/Zoomen prüfen, ob die Zeilen-Lokale im Kartenausschnitt sind
   // «n» 11 px hoch, in der Kreismitte (Pfad-Mitte bei x 8.6, y 15.8)
   const ls = 11 * s / 18.8;
   offT.setAttribute("transform", `scale(${ls}) translate(-8.6 -15.8)`);
@@ -264,10 +265,15 @@ const spy = new IntersectionObserver(es => {
   for (const e of es) { const id = e.target.dataset.id; if (e.isIntersecting) inView.add(id); else inView.delete(id); }
   spyPaint();
 }, {threshold: 0.3});
+var spyReady = true;
 function spyWatch() { spy.disconnect(); inView.clear(); document.querySelectorAll("#rows [data-id]").forEach(r => spy.observe(r)); }
 function spyPaint() {
   const lw = document.querySelector(".listwrap");
-  const on = wide.matches && (lw.scrollTop > 120 || scrollY > 120) && inView.size > 0;
+  // Nur abdunkeln, wenn mindestens ein Lokal der sichtbaren Zeilen auch im Kartenausschnitt liegt –
+  // sonst wäre die ganze Karte grau (z. B. Markthalle-Stände ausserhalb des Ausschnitts)
+  const inMap = [...inView].some(id => { const c = pinEls[id]?.querySelector(".dot"); if (!c || getComputedStyle(pinEls[id]).display === "none") return false;
+    const x = +c.getAttribute("cx"), y = +c.getAttribute("cy"); return x >= vb.x && x <= vb.x + vb.w && y >= vb.y && y <= vb.y + vb.h; });
+  const on = wide.matches && (lw.scrollTop > 120 || scrollY > 120) && inMap;
   $("map").classList.toggle("spy", on);
   for (const [id, g] of Object.entries(pinEls)) g.classList.toggle("inview", on && inView.has(id));
 }
