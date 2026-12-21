@@ -62,11 +62,11 @@ def _word(w: str, first: bool) -> str:
 
 
 def nice(s: str) -> str:
-    """Grossbuchstaben-Text in normale Schreibung bringen; gemischte Schreibung bleibt unverändert."""
-    if s != s.upper():
-        return s
+    """Grossbuchstaben-Wörter in normale Schreibung bringen; normal geschriebene Wörter bleiben unverändert."""
     words = s.split(" ")
-    return " ".join(_word(w, i == 0 or words[i - 1].endswith((".", ":", "|", "/"))) for i, w in enumerate(words))
+    # nur Wörter in Grossbuchstaben anfassen (eine Zeile kann gemischt sein: «KLEINER … SALAT + Hausgemachter Apfelstrudel»)
+    return " ".join(_word(w, i == 0 or words[i - 1].endswith((".", ":", "|", "/", "+"))) if w == w.upper() else w
+                    for i, w in enumerate(words))
 
 
 def _lines(block: str) -> list[str]:
