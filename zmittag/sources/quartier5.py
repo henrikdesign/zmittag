@@ -51,11 +51,11 @@ ADJ_STEMS = ("hausgemacht", "gegrillt", "knusprig", "gebraten", "gebacken", "ges
              "glasiert", "geräuchert", "sautiert", "geröstet", "gedämpft", "warm", "kalt", "italienisch", "vegetarisch",
              "aromatisch", "hell", "dunkel", "luftig", "sämig", "pikant", "mild", "süss", "sauer", "bunt", "jung",
              "confiert", "gratiniert", "pochiert", "gehobelt", "geschnitten", "lauwarm", "kross", "zitronig")
-KEEP_UP = {"CHF", "BBQ", "XXL"}
+KEEP_UP = {"CHF", "BBQ", "XXL", "CH", "NOR", "DE", "FR", "IT", "AT", "EU", "USA", "UK", "IRL", "NZ", "FAO", "MSC", "ASC"}   # Preise, Herkunftsländer, Labels
 
 
 def _word(w: str, first: bool) -> str:
-    if not re.search(r"[A-ZÄÖÜ]", w) or w in KEEP_UP:
+    if not re.search(r"[A-ZÄÖÜ]", w) or re.sub(r"\W", "", w) in KEEP_UP:
         return w
     low = w.lower()
     core = re.sub(r"^\W+|\W+$", "", low)
@@ -63,7 +63,8 @@ def _word(w: str, first: bool) -> str:
         return low.replace("gr", "g")
     if not first and (core in SMALL or core.startswith(ADJ_STEMS)):
         return low
-    return "-".join(p[:1].upper() + p[1:] for p in low.split("-"))   # auch Wortteile: Marsala-Trüffelsauce
+    # ersten Buchstaben gross (auch nach Klammer) und bei Wortteilen: Marsala-Trüffelsauce
+    return "-".join(re.sub(r"[a-zäöüéèàâêîôûç]", lambda m: m.group(0).upper(), p, count=1) for p in low.split("-"))
 
 
 def nice(s: str) -> str:
