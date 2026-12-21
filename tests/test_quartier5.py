@@ -1,0 +1,24 @@
+from datetime import date
+
+from conftest import FIX
+from zmittag.sources import quartier5
+
+PAGE = (FIX / "quartier5_box_2026-12-21.html").read_text(encoding="utf-8")
+
+
+def test_parse_today():
+    ds = quartier5.parse_today(PAGE)
+    assert [(d.line, d.price_chf) for d in ds] == [("Vegi Plate", 25.9), ("Daily Plate", 26.9), ("Klassiker", 25.5), ("Klassiker", 28.5)]
+    assert ds[1].name == "TAGLIATELLE MIT RINDSFLEISCH UND AN EINER PAPRIKA SAUCE"
+    assert ds[1].included == "KLEINER QUARTIER5 SALAT / TAGESSUPPE"
+    assert ds[0].vegetarian is True and ds[1].vegetarian is None
+    assert ds[2].description == "+ RACLETTE KÄSE CHF 4"
+    assert ds[3].name.startswith("CAESAR SALAT")
+
+
+def test_other_first_tab_is_skipped():
+    assert quartier5.parse_today(PAGE.replace(">Heute<", ">Dienstag<")) == []
+
+
+def test_fetch(fake_web):
+    assert len(quartier5.fetch(date(2026, 12, 17), fake_web[0])) == 4

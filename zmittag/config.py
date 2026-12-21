@@ -72,6 +72,8 @@ HOURS = {
     "roots": Hours(weekly=_week("11:30-14:00", "11:30-14:00"), closed=[(date(2026, 12, 21), date(2026, 12, 23))]),
     # Restaurant Markthalle im Viadukt: Mo–Sa ab 11:30 warme Küche bis 23:00 (zuerich.com); Mittagskarte täglich als PDF
     "markthalle": Hours(weekly={i: (_t("11:30"), _t("23:00")) for i in range(5)}),   # Sa Brunch, keine Mittagskarte
+    # Quartier5: Mittag Mo–Fr 11:30–14:00 (quartier5.ch, 21.12.2026); Mittagsmenüs täglich in der Lunchgate-Menübox
+    "quartier5": Hours(weekly=_week("11:30-14:00", "11:30-14:00")),
     "naanu": Hours(weekly=_week("10:00-14:00", "10:00-14:00"), closed=[(date(2026, 12, 21), date(2027, 1, 3))]),
     # Foodtrucks vor dem Toni-Areal: werktags 11:30–13:30, nur während des Semesters.
     "foodtrucks": Hours(
@@ -116,6 +118,7 @@ VENUES = [
     Venue("westhive", "Westhive Kitchen", "Westhive", "", "ChIJZ8UC5loLkEcR72jSjfJkqXg", url="https://www.westhive.com/de/eat-drink/westhive-kitchen-zuerich-hardturm/"),
     Venue("roots", "Roots Kitchen", "Roots Kitchen", "", "ChIJf7Wo8NQLkEcRJDAvFiJsHSo", url="https://rootsandfriends.com/food/RootsKitchen"),
     Venue("markthalle", "Restaurant Markthalle", "Markthalle", "", "ChIJzfXvJGsKkEcRXdxK_k7BqT4", url="https://www.restaurant-markthalle.ch/essen-trinken/"),
+    Venue("quartier5", "Quartier5", "Quartier5", "", "ChIJcU_qIQALkEcRrwhQ8Ss_Cw0", url="https://www.quartier5.ch/mittagsmenue"),
     Venue("naanu", "naanu", "naanu", "", "ChIJ0YuoUEgKkEcRpI39OaBrBYg", url="https://naanu.ch/"),
     Venue("foodtrucks", "Foodtrucks Toni-Areal", "Foodtrucks", "", url="https://www.zhdk.ch/campustoniareal/gastronomie"),
 ]
@@ -192,21 +195,20 @@ FIXED = [
     Fixed("Mini Metzg", "viadukt", "Metzg, Tatar, Take-away", "ChIJu2mxYqoLkEcRxWjxqineY9g", Hours(_days("0-5 09:00-20:00")), seats=False, url="https://im-viadukt.ch/bogen/sudhang-mini-metzg"),
     Fixed("The Bagel Shop", "viadukt", "Sauerteig-Bagels", "ChIJBR6j8AQLkEcRTZSS5-lcQfo", Hours(_days("0-4 10:00-15:30")), url="https://im-viadukt.ch/bogen/the-bagel-shop"),
     # les halles: Küche mittags Mo–Fr 11:45–13:45; zu 24.–27.12.2026 und 31.12.2026–3.1.2027 (les-halles.ch)
-    Fixed("les halles", "meze", "Moules & Frites, wechselnde Karte", "ChIJ__KkZD8KkEcRtFIpA8nkRbc",
+    Fixed("les halles", "meze", "Moules & Frites, Tageskarte nicht online", "ChIJ__KkZD8KkEcRtFIpA8nkRbc",
           Hours(_days("0-4 11:45-13:45"), closed=[(date(2026, 12, 24), date(2026, 12, 27)), (date(2026, 12, 31), date(2027, 1, 3))]),
           changing=True, url="https://www.les-halles.ch/"),
-    Fixed("Lunch 5", "kantine", "3 Menüs, Salatbar", "ChIJi4RU80YKkEcRh9Gjomisv8U", Hours(_days("0-4 07:00-15:00")), url="https://www.lunch-5.ch/"),
-    Fixed("Kantine Bom e Belli", "kantine", "3 Tagesmenüs", "ChIJo3J7mT8KkEcR8zeO07QoZyc", Hours(_days("0-4 11:30-14:00")),
+    Fixed("Lunch 5", "kantine", "täglich neue Menüs, Salatbar", "ChIJi4RU80YKkEcRh9Gjomisv8U", Hours(_days("0-4 07:00-15:00")), url="https://www.lunch-5.ch/"),
+    Fixed("Kantine Bom e Belli", "kantine", "täglich neue Menüs, nicht online", "ChIJo3J7mT8KkEcR8zeO07QoZyc", Hours(_days("0-4 11:30-14:00")),
           url="https://www.zuerich.com/de/besuchen/restaurants/restaurant-kantine"),
-    Fixed("Salotto", "kantine", "Lunch-Café, wechselnde Karte", "ChIJneRPrUgKkEcR9NRDJrOewEA",
+    Fixed("Salotto", "kantine", "Lunch-Café, Tagesmenü nicht online", "ChIJneRPrUgKkEcR9NRDJrOewEA",
           Hours(_days("0-4 10:00-15:00")), changing=True, url="https://salotto-zurich.com/"),
-    Fixed("Quartier5", "italia", "Pizza, Grill", "ChIJcU_qIQALkEcRrwhQ8Ss_Cw0", Hours(_days("0-4 11:30-14:30")), url="https://quartier5.ch/"),
     Fixed("Himalaya Burger & Co.", "burger", "tibetische Burger, Momos", "ChIJ1di50y0LkEcRHGxa2sUQyGQ",
           Hours(_days("0-4 10:00-20:00")), url="https://www.himalaya-burger.com/"),
-    Fixed("Route twenty-six", "andere", "Steakhouse im Sheraton", "ChIJxXD7ZEgKkEcR1f3dtFZLpqo",
-          Hours(_days("0-4 11:30-14:00") | _days("5-6 12:00-14:00")), url="https://www.marriott.com/de/hotels/zrhzs-sheraton-zurich-hotel/dining/"),
+    Fixed("Route twenty-six", "andere", "Steakhouse, Lunch à la carte", "ChIJxXD7ZEgKkEcR1f3dtFZLpqo",
+          Hours(_days("0-4 11:30-14:00") | _days("5-6 12:00-14:00")), url="https://www.routetwentysix.ch/en/our-menus"),
     # Puls 5, Giessereistrasse 18 – Lokale und Mittagszeiten laut puls5.ch/restaurants
-    Fixed("Pizzeria Fortuna", "puls5", "Pizza, Pasta, Mittagsmenü wechselt wöchentlich", "ChIJlRgaGhILkEcRU8Z2JAqh3Gg",
+    Fixed("Pizzeria Fortuna", "puls5", "Pizza, Pasta, Wochenmenü auf der Website", "ChIJlRgaGhILkEcRU8Z2JAqh3Gg",
           Hours(_days("0-4 11:00-14:00")), changing=True, url="https://www.restaurant-fortuna.ch/"),
     Fixed("Angkor", "puls5", "asiatisch: Kambodscha, Thai, Japan", "ChIJmXpx0UAKkEcRgXAl-W1ymbM",
           # Website am 18.12.2026: «vorübergehend wegen Umbau geschlossen», ohne Datum – Ende prüfen
@@ -288,7 +290,7 @@ COORDS = {
     "les halles": (47.3878294, 8.5186164), "Lunch 5": (47.3920150, 8.5150050),
     "roots": (47.3923227, 8.5103773), "Kantine Bom e Belli": (47.3867205, 8.5206275),
     "westhive": (47.3933493, 8.5121607),
-    "Salotto": (47.393454, 8.511219), "Quartier5": (47.3939462, 8.5130885),
+    "Salotto": (47.393454, 8.511219), "quartier5": (47.3939462, 8.5130885),
     "Himalaya Burger & Co.": (47.3922255, 8.5126895), "Route twenty-six": (47.3904831, 8.5101754),
     "Pizzeria Fortuna": (47.3900822, 8.5178609), "Angkor": (47.3902801, 8.5173215),
     "Marmar": (47.3905012, 8.5174318), "La Penisola": (47.3909941, 8.51845), "Noodle House": (47.3903866, 8.5173856), "The Flave Of Zurich": (47.3891345, 8.5167546),
@@ -343,7 +345,7 @@ _WALK_M = {
     "roots": 140,
     "Kantine Bom e Belli": 1380,
     "westhive": 128,
-    "Salotto": 52, "Quartier5": 229, "Himalaya Burger & Co.": 288, "Route twenty-six": 463,
+    "Salotto": 52, "quartier5": 229, "Himalaya Burger & Co.": 288, "Route twenty-six": 463,
     "Pizzeria Fortuna": 844, "Angkor": 818, "Marmar": 800, "La Penisola": 763, "Noodle House": 813, "The Flave Of Zurich": 880, "Nooch Steinfels": 1272,
     "Peking Garden": 106, "Bibim Shack": 1090, "Tacos Plaza": 1086,   # OSRM, 18.12.2026
 }
