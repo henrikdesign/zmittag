@@ -12,16 +12,7 @@
 </head>
 <body>
 
-<header class="wrap">
- <div class="top">
-  <div class="lead">
-   <div class="brand"><span class="n">nose</span><span class="z">zmittag experience</span></div>
-   <div class="info"><h1 class="day" id="day"></h1><span class="sep" aria-hidden="true"></span><a class="wx" id="wx" aria-live="polite" href="https://www.meteoschweiz.admin.ch/lokalprognose/zuerich/8005.html" target="_blank" rel="noopener" title="Wetterbericht von MeteoSchweiz für 8005 Zürich"></a></div>
-  </div>
-  <button class="spinbtn" id="spinbtn" type="button" aria-haspopup="dialog" title="Restaurant auslosen"><svg viewBox="-26 -26 52 52" aria-hidden="true"><path d="M0 0L0.00 -24.00A24 24 0 0 1 16.97 -16.97Z" fill="#e30003"/><path d="M0 0L16.97 -16.97A24 24 0 0 1 24.00 0.00Z" fill="#64dbe4"/><path d="M0 0L24.00 0.00A24 24 0 0 1 16.97 16.97Z" fill="#7100cb"/><path d="M0 0L16.97 16.97A24 24 0 0 1 0.00 24.00Z" fill="#e4de00"/><path d="M0 0L0.00 24.00A24 24 0 0 1 -16.97 16.97Z" fill="#e400e4"/><path d="M0 0L-16.97 16.97A24 24 0 0 1 -24.00 0.00Z" fill="#d0c597"/><path d="M0 0L-24.00 0.00A24 24 0 0 1 -16.97 -16.97Z" fill="#bc00d7"/><path d="M0 0L-16.97 -16.97A24 24 0 0 1 -0.00 -24.00Z" fill="#e48420"/><circle r="6" fill="#000" stroke="#fff" stroke-width="1.5"/></svg><span>Auslosen</span></button>
- </div>
- <div class="warn" id="warn" role="alert"></div>
-</header>
+
 
 <div class="wheel-dlg" id="wheel" role="dialog" aria-modal="true" aria-labelledby="wheel-h">
  <div class="wheel-box">
@@ -35,19 +26,18 @@
  </div>
 </div>
 
-<section class="mapwrap" id="mapwrap" aria-label="Karte">
- <div class="edge" id="edge" aria-hidden="true"><i></i><span></span></div>
- <div class="gesture" id="gesture" aria-hidden="true"></div>
- <svg id="map" role="application" aria-label="Karte der Lokale rund um Nose. Ziehen zum Verschieben, Pins antippen für Details."></svg>
- <div class="legend" id="legend"></div>
- <div class="ctrl"><button id="zin" aria-label="Hineinzoomen">+</button><button id="zout" aria-label="Herauszoomen">−</button><button id="home" aria-label="Zurück zu Nose">⌖</button></div>
- <div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="popTitle"></div>
- <div class="credit" id="credit"></div>
-</section>
-
-<section class="wrap listwrap" aria-label="Liste">
- <div class="listhead">
-  <h2 id="count">Lokale</h2>
+<div class="split">
+<header class="wrap">
+ <div class="top">
+  <div class="lead">
+   <div class="brand"><span class="n">nose</span><span class="z">zmittag experience</span></div>
+   <div class="info"><h1 class="day" id="day"></h1><span class="sep" aria-hidden="true"></span><a class="wx" id="wx" aria-live="polite" href="https://www.meteoschweiz.admin.ch/lokalprognose/zuerich/8005.html" target="_blank" rel="noopener" title="Wetterbericht von MeteoSchweiz für 8005 Zürich"></a></div>
+  </div>
+  <button class="spinbtn" id="spinbtn" type="button" aria-haspopup="dialog" title="Restaurant auslosen"><svg viewBox="-26 -26 52 52" aria-hidden="true"><path d="M0 0L0.00 -24.00A24 24 0 0 1 16.97 -16.97Z" fill="#e30003"/><path d="M0 0L16.97 -16.97A24 24 0 0 1 24.00 0.00Z" fill="#64dbe4"/><path d="M0 0L24.00 0.00A24 24 0 0 1 16.97 16.97Z" fill="#7100cb"/><path d="M0 0L16.97 16.97A24 24 0 0 1 0.00 24.00Z" fill="#e4de00"/><path d="M0 0L0.00 24.00A24 24 0 0 1 -16.97 16.97Z" fill="#e400e4"/><path d="M0 0L-16.97 16.97A24 24 0 0 1 -24.00 0.00Z" fill="#d0c597"/><path d="M0 0L-24.00 0.00A24 24 0 0 1 -16.97 -16.97Z" fill="#bc00d7"/><path d="M0 0L-16.97 -16.97A24 24 0 0 1 -0.00 -24.00Z" fill="#e48420"/><circle r="6" fill="#000" stroke="#fff" stroke-width="1.5"/></svg><span>Auslosen</span></button>
+ </div>
+ <div class="warn" id="warn" role="alert"></div>
+</header>
+<section class="wrap finder" aria-label="Suche und Filter">
   <div class="opts">
    <input id="q" class="search" type="search" placeholder="Lokal, Gericht oder z. B. Fisch, vegan, scharf" aria-label="Lokal oder Gericht suchen">
    <div class="seg" role="group" aria-label="Filter"><span>Zeigen</span>
@@ -57,13 +47,26 @@
     <button id="f-all" data-f="all" aria-pressed="false">Alle</button>
    </div>
   </div>
+</section>
+<section class="mapwrap" id="mapwrap" aria-label="Karte">
+ <div class="edge" id="edge" aria-hidden="true"><i></i><span></span></div>
+ <div class="gesture" id="gesture" aria-hidden="true"></div>
+ <svg id="map" role="application" aria-label="Karte der Lokale rund um Nose. Ziehen zum Verschieben, Pins antippen für Details."></svg>
+ <div class="ctrl"><button id="zin" aria-label="Hineinzoomen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></g></svg></button><button id="zout" aria-label="Herauszoomen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></g></svg></button><button id="home" aria-label="Zurück zu Nose"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></g></svg></button></div>
+ <div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="popTitle"></div>
+ <div class="credit" id="credit"></div>
+</section>
+
+<section class="wrap listwrap" aria-label="Liste">
+ <div class="listhead">
+  <h2 id="count">Lokale</h2>
  </div>
  <!-- Kopfzeile: ein Klick auf einen Spaltentitel sortiert danach, ein zweiter Klick kehrt die Richtung um -->
  <div class="rowhead" role="group" aria-label="Sortieren nach">
   <button id="s-name" data-s="name">Lokal</button>
   <span class="hsub">Angebot</span>
-  <button id="s-walk" data-s="walk" class="r">Gehzeit</button>
-  <button id="s-price" data-s="price" class="r" title="Typischer Preis eines Hauptgerichts (Median der Karte bzw. der heutigen Menüs)">Preis</button>
+  <button id="s-walk" data-s="walk" class="r" title="Gehzeit ab Nose">Gehzeit</button>
+  <button id="s-price" data-s="price" class="r" title="Typischer Preis eines Hauptgerichts in CHF (Median der Karte bzw. der heutigen Menüs)">Preis CHF</button>
  </div>
  <div class="rows" id="rows"></div>
  <p class="foot" id="foot">Angaben ohne Gewähr – massgebend ist das Angebot vor Ort.</p>
@@ -73,6 +76,7 @@
   <p id="fontinfo"></p>
  </details>
 </section>
+</div>
 
 <script>
 window.ZMITTAG = /*ZMITTAG_DATA*/null;

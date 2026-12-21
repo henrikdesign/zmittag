@@ -14,18 +14,19 @@ const places = D.places || [];
 $("credit").textContent = M.credit || "";
 
 // ---------- Wetter
+// Wettersymbole, Variante A: gefüllte weisse Flächen wie die Zeichen in den Kartenplättchen; Niederschlag grau
 const ICONS = {
-  sun: '<circle cx="26" cy="26" r="10" fill="none" stroke="#fff" stroke-width="2"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M26 6v6M26 40v6M6 26h6M40 26h6M12 12l4 4M36 36l4 4M40 12l-4 4M16 36l-4 4"/></g>',
-  partly: '<circle cx="19" cy="18" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 40h22a8 8 0 0 0-1-16 10 10 0 0 0-19 3 6.5 6.5 0 0 0-2 13z" fill="#000" stroke="#fff" stroke-width="2"/>',
-  cloud: '<path d="M13 38h26a9 9 0 0 0-1-18 12 12 0 0 0-23 4 7 7 0 0 0-2 14z" fill="none" stroke="#fff" stroke-width="2"/>',
-  fog: '<path d="M13 30h26a9 9 0 0 0-1-18 12 12 0 0 0-23 4 7 7 0 0 0-2 14z" fill="none" stroke="#fff" stroke-width="2"/><path d="M10 37h32M14 43h24" stroke="#aaa" stroke-width="2" stroke-linecap="round"/>',
-  rain: '<path d="M13 30h26a9 9 0 0 0-1-18 12 12 0 0 0-23 4 7 7 0 0 0-2 14z" fill="none" stroke="#fff" stroke-width="2"/><path d="M18 35l-3 7M27 35l-3 7M36 35l-3 7" stroke="#f00000" stroke-width="2.5" stroke-linecap="round"/>',
-  snow: '<path d="M13 30h26a9 9 0 0 0-1-18 12 12 0 0 0-23 4 7 7 0 0 0-2 14z" fill="none" stroke="#fff" stroke-width="2"/><g fill="#fff"><circle cx="17" cy="38" r="2"/><circle cx="26" cy="42" r="2"/><circle cx="35" cy="38" r="2"/></g>',
-  storm: '<path d="M13 30h26a9 9 0 0 0-1-18 12 12 0 0 0-23 4 7 7 0 0 0-2 14z" fill="none" stroke="#fff" stroke-width="2"/><path d="M27 32l-6 9h6l-4 8" fill="none" stroke="#f00000" stroke-width="2.5" stroke-linejoin="round"/>',
+  sun: '<circle cx="26" cy="26" r="9" fill="#fff"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M26 7v4M26 41v4M7 26h4M41 26h4M12.6 12.6l2.8 2.8M36.6 36.6l2.8 2.8M39.4 12.6l-2.8 2.8M15.4 36.6l-2.8 2.8"/></g>',
+  partly: '<circle cx="19" cy="18" r="7" fill="#fff"/><path d="M15 40h22a8 8 0 0 0-1-16 10 10 0 0 0-19 3 6.5 6.5 0 0 0-2 13z" fill="#fff" stroke="#000" stroke-width="2.5"/>',
+  cloud: '<path d="M13 38h26a9 9 0 0 0-1-18 12 12 0 0 0-23 4 7 7 0 0 0-2 14z" fill="#fff"/>',
+  fog: '<path d="M13 30h26a9 9 0 0 0-1-18 12 12 0 0 0-23 4 7 7 0 0 0-2 14z" fill="#fff"/><path d="M10 37h32M14 43h24" stroke="#b4b4b4" stroke-width="3" stroke-linecap="round"/>',
+  rain: '<path d="M13 30h26a9 9 0 0 0-1-18 12 12 0 0 0-23 4 7 7 0 0 0-2 14z" fill="#fff"/><path d="M18 35l-3 7M27 35l-3 7M36 35l-3 7" stroke="#b4b4b4" stroke-width="3" stroke-linecap="round"/>',
+  snow: '<path d="M13 30h26a9 9 0 0 0-1-18 12 12 0 0 0-23 4 7 7 0 0 0-2 14z" fill="#fff"/><g fill="#b4b4b4"><circle cx="17" cy="38" r="2.5"/><circle cx="26" cy="42" r="2.5"/><circle cx="35" cy="38" r="2.5"/></g>',
+  storm: '<path d="M13 30h26a9 9 0 0 0-1-18 12 12 0 0 0-23 4 7 7 0 0 0-2 14z" fill="#fff"/><path d="M27 32l-6 9h6l-4 8" fill="none" stroke="#b4b4b4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>',
 };
 // ---------- Wetter: aktuelles Wetter direkt von Open-Meteo (alle 10 Minuten neu).
 // Bis die Antwort da ist (oder wenn sie ausbleibt), steht die Prognose für 11–14 Uhr aus dem Morgenlauf da.
-ICONS.moon = '<path d="M31 12a14 14 0 1 0 9 22 11 11 0 0 1-9-22z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>';
+ICONS.moon = '<path d="M31 12a14 14 0 1 0 9 22 11 11 0 0 1-9-22z" fill="#fff"/>';
 const W = D.weather;
 function wxShow(icon, text, temp, title) {
   $("wx").innerHTML = `<svg viewBox="0 0 52 52" role="img" aria-label="${esc(text)}">${ICONS[icon] || ICONS.cloud}</svg>
@@ -122,10 +123,12 @@ for (let i = 0; i < places.length; i++) for (let j = i + 1; j < places.length; j
   if (d < 20) { const ang = d ? Math.atan2(b._y - a._y, b._x - a._x) : j; const push = (20 - d) / 2;
     a._x -= Math.cos(ang) * push; a._y -= Math.sin(ang) * push; b._x += Math.cos(ang) * push; b._y += Math.sin(ang) * push; }
 }
-// Kein Pin direkt auf dem Nose-Punkt: zu nahe Pins (z. B. Salotto im selben Haus) ein Stück wegschieben
-for (const p of places) { if (p.kind === "trucks") continue;
-  // rechts neben dem Punkt steht das Logo: solche Pins kommen direkt über den Nose-Punkt
-  if (Math.hypot(p._x, p._y) < 40) { p._x = 0; p._y = -30; } }
+// Kein Pin unter dem Nose-Kreis: zu nahe Pins (z. B. Salotto im selben Haus) strahlenförmig nach aussen schieben,
+// in ihrer eigenen Richtung; liegen mehrere fast auf Nose, werden sie im Kreis verteilt
+{ const R = 36, near = places.filter(p => p.kind !== "trucks" && Math.hypot(p._x, p._y) < R);
+  near.forEach((p, i) => { const d = Math.hypot(p._x, p._y);
+    const ang = d > 4 ? Math.atan2(p._y, p._x) : -Math.PI / 2 + i * 2 * Math.PI / near.length;
+    p._x = Math.cos(ang) * R; p._y = Math.sin(ang) * R; }); }
 // Zeichen der Kategorien (Variante H): Schale = Tagesmenü, Besteck = feste Karte, Wagen = Foodtruck
 const DEFS = el("defs", {});
 DEFS.innerHTML = `<symbol id="gl-daily" viewBox="-10 -10 20 20" overflow="visible"><path d="M-6 .6h12c0 3.5-2.7 5.4-6 5.4s-6-1.9-6-5.4z" fill="currentColor"/><path d="M-2.6-1.2c-1.2-1.3 1.2-2.4 0-3.9M.4-1.2c-1.2-1.3 1.2-2.4 0-3.9M3.4-1.2c-1.2-1.3 1.2-2.4 0-3.9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></symbol>
@@ -150,8 +153,7 @@ for (const p of places) {
   pinEls[p.id] = g;
 }
 off.parentNode.appendChild(off);   // Nose-Markierung immer zuoberst
-$("legend").innerHTML = [["daily", "Tagesmenü", "wechselt täglich"], ["fixed", "Feste Karte", "immer gleich"], ["trucks", "Foodtruck", "heute vor dem Toni-Areal"]]
-  .map(([k, a, b]) => `<span>${badgeSVG(k)}${a} <em>${b}</em></span>`).join("");
+// Legende: steht bei den Gruppenköpfen der Liste (siehe renderList)
 
 // ---------- Ansicht: Start auf Nose zentriert, verschieben, zoomen
 let vb;
@@ -241,7 +243,36 @@ svg.addEventListener("pointermove", e => {
 const up = e => { ptr.delete(e.pointerId); if (ptr.size < 2) { pinch = null; mid = null; } if (!ptr.size) svg.classList.remove("drag"); };
 svg.addEventListener("pointerup", e => { const tap = moved < 6 && ptr.size === 1; up(e); if (tap) close(); });
 svg.addEventListener("pointercancel", up);
-new ResizeObserver(() => vb && apply()).observe(svg);
+// Höhe ändert sich (z. B. Karte wächst beim Scrollen): Massstab und obere Kante behalten, nur unten mehr zeigen
+new ResizeObserver(() => { if (!vb) return; const r = svg.getBoundingClientRect(); if (r.width && r.height) vb.h = vb.w * r.height / r.width; apply(); }).observe(svg);
+// Nebeneinander-Ansicht: Karte reicht von ihrer Oberkante bis 16 px vor den Fensterrand
+const wide = matchMedia("(min-width: 1024px)");
+let mhRaf = 0;
+function mapHeight() {
+  mhRaf = 0;
+  const w = $("mapwrap");
+  if (!wide.matches) { w.style.removeProperty("--mh"); return; }
+  const top = Math.max(16, w.parentElement.querySelector(".finder").getBoundingClientRect().top);
+  w.style.setProperty("--mh", Math.round(innerHeight - top - 16) + "px");
+}
+const mhLater = () => { if (!mhRaf) mhRaf = requestAnimationFrame(mapHeight); };
+addEventListener("scroll", mhLater, {passive: true}); addEventListener("resize", mhLater); wide.addEventListener?.("change", mhLater);
+mapHeight();
+// Am Computer: Lokale, deren Zeilen gerade im Bild sind, stehen auf der Karte voll da, die übrigen treten zurück
+const inView = new Set();
+const spy = new IntersectionObserver(es => {
+  for (const e of es) { const id = e.target.dataset.id; if (e.isIntersecting) inView.add(id); else inView.delete(id); }
+  spyPaint();
+}, {threshold: 0.3});
+function spyWatch() { spy.disconnect(); inView.clear(); document.querySelectorAll("#rows [data-id]").forEach(r => spy.observe(r)); }
+function spyPaint() {
+  const lw = document.querySelector(".listwrap");
+  const on = wide.matches && (lw.scrollTop > 120 || scrollY > 120) && inView.size > 0;
+  $("map").classList.toggle("spy", on);
+  for (const [id, g] of Object.entries(pinEls)) g.classList.toggle("inview", on && inView.has(id));
+}
+addEventListener("scroll", () => requestAnimationFrame(spyPaint), {passive: true});
+document.querySelector(".listwrap").addEventListener("scroll", () => requestAnimationFrame(spyPaint), {passive: true});
 
 // (Bewertung entfernt am 18.12.2026 – der Stand mit Bewertung liegt im Zweig «mit-bewertung»)
 
@@ -256,10 +287,13 @@ function dishHTML(d) {
    ${sub ? `<div class="d">${esc(sub)}</div>` : ""}${tg ? `<div class="tags">${tg}</div>` : ""}</div></div>`;
 }
 function popHTML(p) {
-  const meta = [p.kind === "fixed" ? `${p.group} · ${p.hint}` : (p.kind === "trucks" ? ["Foodtruck", p.hint, "vor dem Toni-Areal"].filter(Boolean).join(" · ") : ""),
-    p.hours ? "heute " + p.hours : "",
-    p.priceMin != null ? (p.priceMin === p.priceMax ? `Hauptgerichte CHF ${p.priceMin.toFixed(2)}` : `Hauptgerichte CHF ${p.priceMin.toFixed(2)}–${p.priceMax.toFixed(2)}, typisch ${p.typPrice.toFixed(2)}`) : "",
-    `${p.walk} Min. zu Fuss` + (p.meters ? ` (${p.meters < 1000 ? p.meters + " m" : (p.meters / 1000).toFixed(1) + " km"})` : "")].filter(Boolean).map(esc).join(" · ");
+  // Kopf in ruhigen Zeilen: Art des Lokals, dann Zeit und Weg, dann Preise
+  const dist = p.meters ? ` (${p.meters < 1000 ? p.meters + " m" : (p.meters / 1000).toFixed(1) + " km"})` : "";
+  const meta = [
+    p.kind === "fixed" ? `${p.group} · ${p.hint}` : (p.kind === "trucks" ? ["Foodtruck", p.hint, "vor dem Toni-Areal"].filter(Boolean).join(" · ") : ""),
+    [p.hours ? "Heute " + p.hours : "", `${p.walk} Min. zu Fuss${dist}`].filter(Boolean).join(" · "),
+    p.priceMin != null ? (p.priceMin === p.priceMax ? `Hauptgerichte ${p.priceMin.toFixed(2)} CHF` : `Hauptgerichte ${p.priceMin.toFixed(2)}–${p.priceMax.toFixed(2)} CHF · typisch ${p.typPrice.toFixed(2)}`) : "",
+  ].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("");
   let body;
   if (p.status) body = `<p class="closed">${esc(p.status)}</p>`;
   // Foodtruck: Link zur eigenen Website des Trucks (so wie auf der Gastronomie-Seite der ZHdK verlinkt)
@@ -365,7 +399,8 @@ function status(p) {
   return {t: `offen bis ${m[2]}`, c: "on"};
 }
 const weak = p => /Richtwert|Screenshot|Foto|Uber Eats|Just Eat|zuri\.net/i.test((p.menuNote || "") + (p.menuFrom || ""));
-const priceHTML = p => p.typPrice == null ? "" : `<span class="um">ca.</span> ${p.typPrice.toFixed(2)}<small>${weak(p) ? "Richtwert" : "CHF"}</small>`;
+// Einheiten stehen in der Kopfzeile («Gehzeit», «Preis CHF»); in der Zeile nur die Zahl, «Richtwert» wenn geschätzt
+const priceHTML = p => p.typPrice == null ? "" : `${p.typPrice.toFixed(2)}${weak(p) ? "<small>Richtwert</small>" : ""}`;
 const dishesOf = p => (p.dishes || []).filter(d => !d.soup && d.line !== "Buffet");
 const openNow = p => { if (!p.open || !p.hours) return false; const z = clock(); if (z.day !== D.date) return false;
   const m = p.hours.match(/(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})/); if (!m) return p.open; return z.min >= toMin(m[1]) && z.min < toMin(m[2]); };
@@ -445,26 +480,30 @@ function renderList() {
     const st = status(p), hits = matchDishes(p), ds = hits.length ? hits : dishesOf(p);
     let ang;
     if (p.kind === "trucks") ang = `<span class="a1">${esc(p.hint || "Foodtruck")}</span><span class="a2">Steht heute vor dem Toni-Areal</span>`;
-    else if (p.kind !== "fixed" && ds.length) ang = `<span class="dl">${ds.slice(0, 3).map(d => `<span>${esc(d.name)}</span><i>${esc(d.price || "")}</i>`).join("")}${ds.length > 3 ? `<span class="mr">+${ds.length - 3} weitere</span>` : ""}</span>`;
+    else if (p.kind !== "fixed" && ds.length) ang = `<span class="dl">${ds.slice(0, 3).map(d => dishCells(d)).join("")}${ds.length > 3 ? `<span class="mr">+${ds.length - 3} weitere</span>` : ""}</span>`;
     else if (p.kind !== "fixed") ang = `<span class="a1">${esc(p.status || "Tagesmenü noch nicht online")}</span>`;
     else ang = `<span class="a1">${esc(p.hint || "")}</span><span class="a2">${esc(p.group || "")}</span>`;
     if ((p.kind === "fixed" || p.kind === "trucks") && hits.length)
-      ang = `<span class="dl">${hits.slice(0, 3).map(d => `<span>${esc(d.name)}</span><i>${esc(d.price || "")}</i>`).join("")}${hits.length > 3 ? `<span class="mr">+${hits.length - 3} weitere Treffer</span>` : ""}</span>`;
+      ang = `<span class="dl">${hits.slice(0, 3).map(d => dishCells(d)).join("")}${hits.length > 3 ? `<span class="mr">+${hits.length - 3} weitere Treffer</span>` : ""}</span>`;
     return `<button class="row${p.open ? "" : " off"}" data-id="${esc(p.id)}">
       <span><span class="nm">${badgeSVG(p.kind)}${esc(p.name)}</span><br><span class="k st ${st.c}" style="padding-left:24px">${esc(st.t)}</span></span>
       <span class="sub">${ang}</span>
-      <span class="num">${p.walk} Min.<small>zu Fuss</small></span>
+      <span class="num">${p.walk} Min.</span>
       <span class="num">${priceHTML(p)}</span></button>`;
   };
+  const dishCells = d => `<span>${esc(d.name)}</span><i>${esc(d.price || "")}</i>`;
   const parts = [nD && `${nD} ${nD === 1 ? "Tagesmenü" : "Tagesmenüs"}`, nT && `${nT} ${nT === 1 ? "Foodtruck" : "Foodtrucks"}`].filter(Boolean).join(" · ");
   // Beide Abschnitte bleiben immer stehen (auch bei der Suche), damit die Tabelle nicht springt
   const none = `<p class="none">Keine Treffer.</p>`;
-  $("rows").innerHTML = `<div class="grp"><h3>Heute aktuell</h3><span title="${esc(parts)}">${now.length}</span></div>` + (now.length ? now.map(rowHTML).join("") : none)
-    + `<div class="grp"><h3>Feste Karte</h3><span>${fixed.length}</span></div>` + (fixed.length ? fixed.map(rowHTML).join("") : none);
+  // Die Gruppenköpfe erklären die Kartensymbole (statt einer Legende auf der Karte)
+  const key = (k, t) => `<em class="key">${badgeSVG(k)}${t}</em>`;
+  $("rows").innerHTML = `<div class="grp"><h3>Heute aktuell</h3><span title="${esc(parts)}">${now.length}</span><span class="keys">${key("daily", "Tagesmenü")}${key("trucks", "Foodtruck vor dem Toni-Areal")}</span></div>` + (now.length ? now.map(rowHTML).join("") : none)
+    + `<div class="grp"><h3>Feste Karte</h3><span>${fixed.length}</span><span class="keys">${key("fixed", "immer gleiche Karte")}</span></div>` + (fixed.length ? fixed.map(rowHTML).join("") : none);
   $("count").textContent = `${vis.length} ${vis.length === 1 ? "Lokal" : "Lokale"}${filter === "today" ? " heute offen" : filter === "open" ? " jetzt offen" : ""}`;
   for (const p of places) { pinEls[p.id].classList.toggle("dim", !visible0(p)); pinEls[p.id].classList.toggle("gone", !hit(p)); }
+  spyWatch();
   $("rows").querySelectorAll("[data-id]").forEach(b => {
-    b.addEventListener("click", () => { $("mapwrap").scrollIntoView({behavior:"smooth", block:"start"}); open(b.dataset.id, true); });
+    b.addEventListener("click", () => { if (!wide.matches) $("mapwrap").scrollIntoView({behavior:"smooth", block:"start"}); open(b.dataset.id, true); });
     b.addEventListener("mouseenter", () => { pinEls[b.dataset.id]?.classList.add("hl"); edgeShow(b.dataset.id); });
     b.addEventListener("mouseleave", () => { pinEls[b.dataset.id]?.classList.remove("hl"); $("edge").classList.remove("on"); });
   });
@@ -494,7 +533,8 @@ seg("data-s", v => { sortDir = v === sortBy ? -sortDir : 1; sortBy = v; }); seg(
 // ---------- Glücksrad
 let wMode = "open", wCheap = false, wRot = 0, wSpin = false, wList = [], wTotal = 0;
 // Alle passenden Lokale kommen ins Rad (keine Obergrenze mehr); «Ab 4 Punkten»: Durchschnitt mindestens 4
-const wPick = () => { const all = places.filter(p => p.open && (wMode === "near" ? p.walk < 10 : true) && (!wCheap || (p.typPrice != null && p.typPrice < 20))); wTotal = all.length;
+// Rad nimmt, was die Liste gerade zeigt (Filter und Suche), plus die eigenen Optionen
+const wPick = () => { const all = places.filter(p => p.open && visible0(p) && hit(p) && (wMode === "near" ? p.walk < 10 : true) && (!wCheap || (p.typPrice != null && p.typPrice < 20))); wTotal = all.length;
   return all.sort((a, b) => a.name.localeCompare(b.name, "de")); };
 function wDraw() {
   wList = wPick(); const n = wList.length, svg = $("wheel-svg");
@@ -511,9 +551,9 @@ function wDraw() {
     let [c, ink] = WCOL[i % WCOL.length]; if (i === n - 1 && i % WCOL.length === 0) [c, ink] = WCOL[3];
     const mid = (i + .5) * a * 180 / Math.PI, nm = p.name.length > 15 ? p.name.slice(0, 14) + "…" : p.name;
     return `<path d="M0 0L${pt(i * a)}A98 98 0 ${a > Math.PI ? 1 : 0} 1 ${pt((i + 1) * a)}Z" fill="${c}" stroke="#000" stroke-width=".8"/>`
-      + `<text transform="${mid > 180 ? `rotate(${(mid + 90).toFixed(2)}) translate(-92 0)` : `rotate(${(mid - 90).toFixed(2)}) translate(92 0)`}" text-anchor="${mid > 180 ? "start" : "end"}" dominant-baseline="middle" fill="${ink}" font-size="${fsAll.toFixed(1)}" font-weight="600" letter-spacing=".2">${esc(nm)}</text>`;
+      + (n > 12 ? "" : `<text transform="${mid > 180 ? `rotate(${(mid + 90).toFixed(2)}) translate(-92 0)` : `rotate(${(mid - 90).toFixed(2)}) translate(92 0)`}" text-anchor="${mid > 180 ? "start" : "end"}" dominant-baseline="middle" fill="${ink}" font-size="${fsAll.toFixed(1)}" font-weight="600" letter-spacing=".2">${esc(nm)}</text>`);
   }).join("") + '<circle r="98" fill="none" stroke="#fff" stroke-width="1.5"/>';
-  $("wheel-res").textContent = n + " Lokale im Rad.";
+  $("wheel-res").textContent = n + " Lokale im Rad" + (n > 12 ? " – Namen erst nach dem Drehen." : ".");
 }
 function wOpen() { wDraw(); $("wheel").classList.add("on"); $("wheel-go").focus(); }
 function wClose() { $("wheel").classList.remove("on"); $("spinbtn").focus(); }
@@ -529,7 +569,7 @@ function wGo() {
     wSpin = false; $("wheel-go").disabled = false; const p = wList[k];
     const info = [p.kind === "fixed" ? p.group : p.kind === "trucks" ? ["Foodtruck", p.hint].filter(Boolean).join(" · ") : p.dishes.filter(d => !d.soup).slice(0, 2).map(d => d.name).join(" · "), p.walk + " Min. zu Fuss"].filter(Boolean).join(" · ");
     $("wheel-res").innerHTML = `<b>${esc(p.name)}</b>${esc(info)}<br><button type="button" id="wheel-show">Auf der Karte zeigen</button>`;
-    $("wheel-show").onclick = () => { wClose(); $("mapwrap").scrollIntoView({behavior: "smooth", block: "start"}); open(p.id, true); };
+    $("wheel-show").onclick = () => { wClose(); if (!wide.matches) $("mapwrap").scrollIntoView({behavior: "smooth", block: "start"}); open(p.id, true); };
   }, reduce ? 50 : 4300);
 }
 $("spinbtn").addEventListener("click", wOpen);

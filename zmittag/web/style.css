@@ -23,13 +23,13 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Kopf: links Titel und darunter eine Infozeile (Datum · Wetter), rechts das Rad als Knopf mit Text.
    Gleicher Aufbau auf Computer und Handy; eine Textgrösse für die Infozeile, eine Symbolgrösse. */
-.top{display:flex;align-items:center;gap:16px;padding:24px 0}
+.top{display:flex;align-items:center;gap:16px;padding:32px 0 16px}
 .lead{min-width:0;flex:1}
 .brand{display:flex;align-items:baseline;gap:.3em;font-size:28px;line-height:1;white-space:nowrap}
 .brand .n{color:#e10e15;font-weight:600;letter-spacing:-.015em}
 .brand .z{color:#d2d2d2;font-weight:600;letter-spacing:-.015em}  /* wie «design experience» auf nose.ch: fett, hellgrau */
 .info{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:15px;line-height:20px;white-space:nowrap}
-.day{font-size:inherit;line-height:inherit;font-weight:300;color:var(--ink)}
+.day{font-size:inherit;line-height:inherit;font-weight:400;color:var(--ink)}
 .day .ds{display:none}
 .info .sep{width:1px;height:14px;background:#3a3a3a;margin:0 4px;flex:none}
 .wx{text-decoration:none;cursor:pointer;display:flex;align-items:center;gap:6px;color:var(--ink)}
@@ -40,14 +40,14 @@ a{color:inherit}
 .spinbtn svg{width:28px;height:28px;display:block;animation:wspin 12s linear infinite}
 .spinbtn:hover{background:var(--fill2)}
 .spinbtn:hover svg{animation-duration:2s}
-@media(max-width:560px){.top{padding:20px 0;gap:10px}.brand{font-size:19px}.info{font-size:14px;gap:6px}.day .dl{display:none}.day .ds{display:inline}.wx .wt{display:none}.lead{overflow:hidden}
+@media(max-width:560px){.top{padding:16px 0;gap:8px}.brand{font-size:19px}.info{font-size:14px;gap:6px}.day .dl{display:none}.day .ds{display:inline}.wx .wt{display:none}.lead{overflow:hidden}
   .spinbtn{font-size:14px;gap:6px;padding:0 10px 0 5px}.spinbtn svg{width:26px;height:26px}}
 @keyframes wspin{to{transform:rotate(360deg)}}
 .wheel-dlg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;padding:16px}
 .wheel-dlg.on{display:flex}
 .wheel-box{background:#0d0d0d;border:0;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.7);width:min(560px,100%);max-height:100%;overflow:auto;overflow-x:hidden;padding:20px;position:relative;text-align:center}
 .wheel-box h2{font-size:26px;text-align:left;padding-right:44px}
-.wheel-box h2 span{color:#64dbe4}
+.wheel-box h2 span{color:var(--ink)}
 .wheel-box .x,.pop .x{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--fill);border:0;font-size:20px;line-height:1;color:var(--sub);display:flex;align-items:center;justify-content:center}
 .wheel-box .x:hover,.pop .x:hover{background:var(--fill2);color:var(--ink)}
 .wheel-stage{position:relative;width:min(440px,100%,calc(100vh - 320px));min-width:240px;margin:16px auto 26px;aspect-ratio:1;overflow:hidden}
@@ -57,8 +57,8 @@ a{color:inherit}
 .wheel-stage .hub:disabled{opacity:.6;cursor:default}
 .wheel-res{min-height:96px;font-size:15px;color:var(--sub)}
 .wheel-res b{display:block;font-weight:300;font-size:32px;color:var(--ink);margin-bottom:4px}
-.wheel-res button{margin-top:12px;background:#e30003;border:0;border-radius:999px;color:#fff;padding:10px 20px}
-.wheel-res button:hover{background:#ff2a2a}
+.wheel-res button{margin-top:12px;background:#fff;border:0;border-radius:999px;color:#000;padding:10px 20px;font-weight:600}
+.wheel-res button:hover{background:#d8d8d8}
 .wheel-opts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:13px;margin-bottom:16px}
 .wheel-opts button{background:var(--fill);border:0;border-radius:999px;padding:7px 14px;color:var(--sub)}
 .wheel-opts button:hover{color:var(--ink)}
@@ -78,10 +78,11 @@ a{color:inherit}
 .fiesta-mute{position:absolute;left:16px;top:48px;z-index:5;background:#121212;color:#fff;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer}.fiesta-mute:hover{background:#2a2a2a}.fiesta-mute:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .mapwrap text{user-select:none;-webkit-user-select:none}
 #map.drag{cursor:grabbing}
-.ctrl{position:absolute;right:12px;top:12px;display:grid;gap:6px;z-index:3}
-.ctrl{gap:0;background:rgba(26,26,26,.92);border-radius:var(--r);overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.5)}
-.ctrl button{width:40px;height:40px;background:none;border:0;font-size:20px;line-height:1;color:#ddd}
-.ctrl button+button{border-top:1px solid #2c2c2c}
+.ctrl{position:absolute;right:12px;bottom:28px;display:grid;gap:6px;z-index:3}
+.ctrl{gap:8px}
+/* Symbole Variante A: runde Knöpfe, kräftiger Strich */
+.ctrl button{width:40px;height:40px;border-radius:50%;background:rgba(26,26,26,.94);border:0;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+
 .ctrl button:hover{background:var(--fill2);color:#fff}
 .legend{position:absolute;left:16px;top:12px;font-size:12px;color:var(--sub);display:flex;gap:14px;flex-wrap:wrap;padding:4px 0;z-index:2}
 .legend i{margin-right:6px;vertical-align:-1px}
@@ -106,17 +107,17 @@ a{color:inherit}
 .pin.dim{opacity:.22}
 .pin text,.office text,.street{pointer-events:none;stroke:none}
 .pin text{fill:#fff;letter-spacing:.2px;font-weight:300}  /* gleicher Schnitt wie die Namen in der Liste */
-.street{fill:#777;font-size:11px;letter-spacing:.3px;font-weight:300}
+.street{fill:#777;font-size:11px;letter-spacing:.3px;font-weight:400}
 /* Popup */
 .pop{position:absolute;z-index:4;width:340px;max-height:calc(100% - 24px);overflow:hidden;background:#121212;border:0;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.7);padding:16px 16px 12px;display:none}
 .pop.on{display:flex;flex-direction:column}
-.pop .body{overflow-y:auto;overflow-x:hidden;min-height:0;flex:1 1 auto;overscroll-behavior:contain;margin-right:-8px;padding-right:8px}
+.pop .body{overflow-y:auto;overflow-x:hidden;min-height:0;flex:1 1 auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding-right:4px}
 .pop h2{color:var(--ink);font-size:26px;padding-right:40px}
 .pop .menu{border-bottom:1px solid #222}
 .pop .menu h3.sec{font-size:13px;letter-spacing:.4px;color:var(--sub);font-weight:600;margin:14px 0 2px}
 .pop .menu .dish{grid-template-columns:minmax(0,1fr)}
 .pop .mnote{font-size:11px;color:#888;margin-top:6px}
-.pop .meta{color:var(--sub);font-size:13px;margin:6px 0 10px}
+.pop .meta{color:var(--sub);font-size:13px;line-height:18px;margin:6px 0 10px;display:flex;flex-direction:column}
 .pop .acts{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:0;padding-top:12px;border-top:1px solid #222;font-size:14px;flex:none}
 .pop .acts a{text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:1px}
 .pop .acts a:hover{color:var(--ink);border-color:var(--ink)}
@@ -124,16 +125,17 @@ a{color:inherit}
 .dish{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid #222}
 .dish.noimg{grid-template-columns:minmax(0,1fr)}
 .dish img{width:72px;height:54px;object-fit:cover;display:block;background:#222;border-radius:6px}
-.dish .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.dish .p{white-space:nowrap}
+.dish .t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline}
+.dish .p{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .dish .d{color:var(--sub);font-size:13px}
 .tags{font-size:12px;margin-top:2px;color:#7ad67a}
 .closed{color:var(--sub)}
 .st{font-size:13px;line-height:16px;color:var(--sub)}
-.st.on{color:var(--sub)}.st.soon{color:var(--red)}.st.off{color:#6a6a6a}
+.st.on{color:var(--sub)}.st.soon{color:var(--red)}.st.off{color:#8f8f8f}
 .prevnote{background:var(--fill);color:var(--sub);font-size:13px;line-height:16px;padding:8px var(--m);text-align:center}
-.listhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px var(--g);padding:64px 0 24px}
-.listhead h2{color:var(--ink);font-size:clamp(28px,3vw,40px);line-height:1.2}
+.listhead{padding:32px 0 0}
+.finder{padding-bottom:16px}.finder .opts{gap:16px}
+.listhead h2{color:var(--ink);font-size:clamp(24px,2.4vw,32px);line-height:1.2}
 .opts{display:flex;flex-direction:column;gap:8px;align-items:stretch}
 .search{font:inherit;font-size:16px;letter-spacing:0;background:var(--fill);color:var(--ink);border:0;border-radius:999px;padding:10px 16px;min-height:44px;width:100%}
 .search::placeholder{color:#8a8a8a}
@@ -164,13 +166,14 @@ a{color:inherit}
 .row .a1{display:block;font-size:15px;line-height:24px;color:var(--ink)}
 .row .a2{display:block;font-size:13px;line-height:16px;color:var(--sub)}
 .row .num .q{display:block;color:#8a8a8a;font-size:11px}
-.grp{display:flex;gap:12px;align-items:baseline;padding:48px 0 16px;border-bottom:1px solid var(--line)}
+.grp{display:flex;gap:8px 16px;align-items:baseline;padding:32px 0 16px;border-bottom:1px solid var(--line)}
 .grp:first-child{padding-top:8px}
 .grp h3{font-size:20px;line-height:24px;font-weight:600}
 .grp span{font-size:20px;line-height:24px;font-weight:300;color:var(--sub)}
 .grp+.none{padding:16px 0;color:var(--sub);font-size:15px;border-bottom:1px solid var(--line)}
-.row .dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;font-size:15px;line-height:24px}
-.row .dl i{font-style:normal;color:var(--sub);text-align:right}
+.row /* Gerichte: eine Spalte für den Namen, eine feste Spalte für den Preis (breit genug für «3.60 / 100 g») */
+.dl{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:0 24px;font-size:15px;line-height:24px}
+.row .dl i{font-style:normal;color:var(--sub);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .row .dl .mr{grid-column:1/-1;font-size:13px;color:var(--sub)}
 .pin .core{pointer-events:none}
 /* Zeigt zum Lokal, wenn es beim Überfahren der Liste ausserhalb des Kartenausschnitts liegt */
@@ -185,7 +188,8 @@ a{color:inherit}
 .row .num{text-align:right;white-space:nowrap;font-size:15px;line-height:24px}
 .row .num small{display:block;color:var(--sub);font-size:12px;line-height:16px}
 .row .num .um{color:var(--sub);font-size:12px}
-.row.off{opacity:.45}
+/* heute geschlossen: abgeblendet über Farbe statt Transparenz, damit der Text lesbar bleibt (mind. 4.5:1) */
+.row.off,.row.off *{color:#8f8f8f}.row.off .nm{color:#b4b4b4}.row.off .mk{opacity:.6}
 @media(max-width:767px){.listwrap{--cols:minmax(0,1fr) 56px 64px}.row>:nth-child(5),.rowhead>:nth-child(5){display:none}.row .num .um{display:none}.row .nm{font-size:18px}.row>*,.rowhead>*{grid-column:auto!important}.row,.rowhead{gap:4px 8px}.row .sub{grid-column:1/-1!important;order:5}.rowhead .hsub{display:none}.rowhead button{font-size:12px}.rowhead .long{display:none}.rowhead .short{display:inline}}
 .foot{font-size:13px;color:#888;padding:22px 0 6px;max-width:80ch}
 .more{font-size:12px;color:#777;max-width:80ch;margin:0 0 40px}
@@ -195,3 +199,38 @@ a{color:inherit}
 .more[open] summary::before{content:"– "}
 .more summary:hover{color:var(--ink)}
 .more p{margin:6px 0}
+
+/* Computer ab 1024 px: Kopf oben über die ganze Breite; darunter links die Karte, rechts die Liste.
+   Karte und Suche beginnen auf derselben Höhe. Die Karte bleibt beim Scrollen stehen und wächst bis zur vollen
+   Fensterhöhe (Höhe --mh setzt app.js). Die Liste wird höchstens 720 px breit, die Karte nimmt den Rest. */
+@media(min-width:1024px){
+  /* Die Seite selbst scrollt nicht: Kopf, Suche und Karte bleiben stehen, nur die Liste rechts scrollt */
+  html,body{height:100%;overflow:hidden}
+  body{display:flex;flex-direction:column}
+  .split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(480px,50%,720px);grid-template-rows:auto auto minmax(0,1fr);gap:0 var(--g);padding:0 var(--m);align-items:stretch}
+  .split>header{grid-column:1/-1;grid-row:1;max-width:none;margin:0;padding:0}
+  .split .finder{grid-column:2;grid-row:2;max-width:none;margin:0;padding:0 0 8px}
+  .split .listwrap{grid-column:2;grid-row:3;max-width:none;margin:0;padding:0 8px 0 0;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+  .split .listhead{padding:0}
+  .split .mapwrap{grid-column:1;grid-row:2/4;width:auto;margin:0 0 16px;height:auto!important;max-height:none;min-height:0}
+  .split .listwrap{--cols:minmax(0,1fr) 72px 88px}
+  .split .row>*,.split .rowhead>*{grid-column:auto!important}.split .row{gap:6px var(--g)}
+  .split .row .sub{grid-column:1/-1!important;order:5}.split .rowhead .hsub{display:none}
+}
+
+/* Legende in den Gruppenköpfen der Liste */
+.grp .keys{margin-left:0;display:flex;gap:16px;flex-wrap:wrap}  /* direkt hinter Titel und Anzahl: eine zusammenhängende Angabe */
+.grp .key{display:flex;align-items:center;gap:6px;font-style:normal;font-size:13px;line-height:16px;color:var(--sub)}
+.grp .key .mk{width:16px;height:16px;flex:none}
+@media(max-width:767px){.grp{flex-wrap:wrap;row-gap:8px}.grp .keys{margin-left:0;flex-basis:100%}}
+
+/* «44 Lokale heute offen» nur noch für Screenreader: die Anzahl steht bei den Gruppen */
+.listhead h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.grp{flex-wrap:wrap;row-gap:8px}.grp h3,.grp>span:not(.keys){white-space:nowrap}
+
+/* Namen, die wegen Platzmangel ausgeblendet sind, beim Zeigen auf den Pin oder die Zeile trotzdem anzeigen */
+.pin:hover text,.pin.hl text,.pin.sel text,.pin:focus-visible text{display:inline!important}
+
+/* Karte folgt der Liste (Computer): nicht sichtbare Lokale treten zurück */
+#map.spy .pin:not(.inview):not(.sel):not(.hl):not(:hover){opacity:.35;transition:opacity .25s}
+#map.spy .pin.inview{opacity:1;transition:opacity .25s}
