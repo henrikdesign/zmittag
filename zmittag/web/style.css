@@ -232,8 +232,6 @@ a{color:inherit}
 .pin:hover text,.pin.hl text,.pin.sel text,.pin:focus-visible text{display:inline!important}
 
 /* Karte folgt der Liste (Computer): nicht sichtbare Lokale treten zurück */
-#map.spy .pin:not(.inview):not(.sel):not(.hl):not(:hover){opacity:.35;transition:opacity .25s}
-#map.spy .pin.inview{opacity:1;transition:opacity .25s}
 
 /* Drehrad: zeigt, wenn Suche oder Filter aus der Liste gelten */
 .wheel-scope{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 0;padding:10px 12px 10px 16px;background:var(--fill);border-radius:999px;font-size:13px;color:var(--sub);text-align:left}
@@ -243,3 +241,6 @@ a{color:inherit}
 .grp .key.off{color:#6f6f6f}.grp .key.off .mk{opacity:.35}  /* heute keine Foodtrucks: ausgegraut */
 /* Eine Textlinie pro Zeile: Symbol hängt links in eigener Spalte, Name, Öffnungszeit und Gerichte beginnen gemeinsam */
 .row{padding-left:24px}.row .nm .mk{margin-left:-24px;margin-right:8px}
+/* Gruppenköpfe: Titel und Anzahl in festen Breiten, damit Zahlen und Legenden-Symbole untereinander stehen */
+.grp h3{min-width:7.2em}.grp>span:not(.keys){min-width:2.2ch;font-variant-numeric:tabular-nums}
+@media(min-width:768px){.grp .keys{flex:1 1 0;min-width:0;row-gap:4px}}  /* Legende bleibt in ihrer Spalte und bricht dort um */

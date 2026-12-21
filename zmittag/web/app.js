@@ -201,7 +201,6 @@ function apply() {
     t.style.display = "";
   }
   offR.setAttribute("transform", `scale(${13 * s})`);
-  if (spyReady) requestAnimationFrame(spyPaint);   // nach Verschieben/Zoomen prüfen, ob die Zeilen-Lokale im Kartenausschnitt sind
   // «n» 11 px hoch, in der Kreismitte (Pfad-Mitte bei x 8.6, y 15.8)
   const ls = 11 * s / 18.8;
   offT.setAttribute("transform", `scale(${ls}) translate(-8.6 -15.8)`);
@@ -259,27 +258,6 @@ function mapHeight() {
 const mhLater = () => { if (!mhRaf) mhRaf = requestAnimationFrame(mapHeight); };
 addEventListener("scroll", mhLater, {passive: true}); addEventListener("resize", mhLater); wide.addEventListener?.("change", mhLater);
 mapHeight();
-// Am Computer: Lokale, deren Zeilen gerade im Bild sind, stehen auf der Karte voll da, die übrigen treten zurück
-const inView = new Set();
-const spy = new IntersectionObserver(es => {
-  for (const e of es) { const id = e.target.dataset.id; if (e.isIntersecting) inView.add(id); else inView.delete(id); }
-  spyPaint();
-}, {threshold: 0.3});
-var spyReady = true;
-function spyWatch() { spy.disconnect(); inView.clear(); document.querySelectorAll("#rows [data-id]").forEach(r => spy.observe(r)); }
-function spyPaint() {
-  const lw = document.querySelector(".listwrap");
-  // Nur abdunkeln, wenn mindestens ein Lokal der sichtbaren Zeilen auch im Kartenausschnitt liegt –
-  // sonst wäre die ganze Karte grau (z. B. Markthalle-Stände ausserhalb des Ausschnitts)
-  const inMap = [...inView].some(id => { const c = pinEls[id]?.querySelector(".dot"); if (!c || getComputedStyle(pinEls[id]).display === "none") return false;
-    const x = +c.getAttribute("cx"), y = +c.getAttribute("cy"); return x >= vb.x && x <= vb.x + vb.w && y >= vb.y && y <= vb.y + vb.h; });
-  const on = wide.matches && (lw.scrollTop > 120 || scrollY > 120) && inMap;
-  $("map").classList.toggle("spy", on);
-  for (const [id, g] of Object.entries(pinEls)) g.classList.toggle("inview", on && inView.has(id));
-}
-addEventListener("scroll", () => requestAnimationFrame(spyPaint), {passive: true});
-document.querySelector(".listwrap").addEventListener("scroll", () => requestAnimationFrame(spyPaint), {passive: true});
-
 // (Bewertung entfernt am 18.12.2026 – der Stand mit Bewertung liegt im Zweig «mit-bewertung»)
 
 
@@ -507,7 +485,6 @@ function renderList() {
     + `<div class="grp"><h3>Feste Karte</h3><span>${fixed.length}</span><span class="keys">${key("fixed", "immer gleiche Karte")}</span></div>` + (fixed.length ? fixed.map(rowHTML).join("") : none);
   $("count").textContent = `${vis.length} ${vis.length === 1 ? "Lokal" : "Lokale"}${filter === "today" ? " heute offen" : filter === "open" ? " jetzt offen" : ""}`;
   for (const p of places) { pinEls[p.id].classList.toggle("dim", !visible0(p)); pinEls[p.id].classList.toggle("gone", !hit(p)); }
-  spyWatch();
   $("rows").querySelectorAll("[data-id]").forEach(b => {
     b.addEventListener("click", () => { if (!wide.matches) $("mapwrap").scrollIntoView({behavior:"smooth", block:"start"}); open(b.dataset.id, true); });
     b.addEventListener("mouseenter", () => { pinEls[b.dataset.id]?.classList.add("hl"); edgeShow(b.dataset.id); });
