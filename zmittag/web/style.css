@@ -37,9 +37,8 @@ a{color:inherit}
 .wx b{font-weight:600}.wx i{font-style:normal}
 .wx:hover span,.wx:focus-visible span{text-decoration:underline;text-underline-offset:3px}
 .spinbtn{flex:none;display:flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 6px;border:0;border-radius:999px;background:var(--fill);color:var(--ink);font-size:15px}
-.spinbtn svg{width:28px;height:28px;display:block;animation:wspin 12s linear infinite}
+.spinbtn svg{width:28px;height:28px;display:block;will-change:transform}   /* Drehung per Script, damit sie beim Hovern weich beschleunigt */
 .spinbtn:hover{background:var(--fill2)}
-.spinbtn:hover svg{animation-duration:2s}
 @media(max-width:560px){.top{padding:16px 0;gap:8px}.brand{font-size:19px}.info{font-size:14px;gap:6px}.day .dl{display:none}.day .ds{display:inline}.wx .wt{display:none}.lead{overflow:hidden}
   .spinbtn{font-size:14px;gap:6px;padding:0 10px 0 5px}.spinbtn svg{width:26px;height:26px}}
 @keyframes wspin{to{transform:rotate(360deg)}}
