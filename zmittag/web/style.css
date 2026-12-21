@@ -241,3 +241,5 @@ a{color:inherit}
 .wheel-scope button{flex:none;background:none;border:0;color:var(--ink);font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:4px}
 .wheel-scope[hidden]{display:none}
 .grp .key.off{color:#6f6f6f}.grp .key.off .mk{opacity:.35}  /* heute keine Foodtrucks: ausgegraut */
+/* Eine Textlinie pro Zeile: Symbol hängt links in eigener Spalte, Name, Öffnungszeit und Gerichte beginnen gemeinsam */
+.row{padding-left:24px}.row .nm .mk{margin-left:-24px;margin-right:8px}

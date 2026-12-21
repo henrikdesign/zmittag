@@ -486,7 +486,7 @@ function renderList() {
     if ((p.kind === "fixed" || p.kind === "trucks") && hits.length)
       ang = `<span class="dl">${hits.slice(0, 3).map(d => dishCells(d)).join("")}${hits.length > 3 ? `<span class="mr">+${hits.length - 3} weitere Treffer</span>` : ""}</span>`;
     return `<button class="row${p.open ? "" : " off"}" data-id="${esc(p.id)}">
-      <span><span class="nm">${badgeSVG(p.kind)}${esc(p.name)}</span><br><span class="k st ${st.c}" style="padding-left:24px">${esc(st.t)}</span></span>
+      <span><span class="nm">${badgeSVG(p.kind)}${esc(p.name)}</span><br><span class="k st ${st.c}">${esc(st.t)}</span></span>
       <span class="sub">${ang}</span>
       <span class="num">${p.walk} Min.</span>
       <span class="num">${priceHTML(p)}</span></button>`;
