@@ -172,7 +172,9 @@ FIXED = [
     Fixed("Wurst & Moritz", "wurst", "Currywurst", "ChIJFWaUMkAKkEcRsn-E7jkauPE", Hours(_days("0-6 11:00-22:00")), url="https://www.wurstundmoritz.com/"),
     Fixed("Spoon Hardturm", "asia", "Thai", "ChIJfeIrE5wLkEcRmw2Y_GBO3Zs", Hours(_days("0-4 11:00-14:00")),
           url="https://www.spoonthaikitchen.ch/hardturm"),
-    Fixed("Banh Mi", "asia", "Vietnam, Limmatstr.", "ChIJxZuHJmsKkEcRA_DAbMyzTfc", Hours(_days("0-4 11:30-14:00")), url="https://limmatladen.ch/"),
+    # Banh Mi: Betriebsferien über die Feiertage, «ab dem 11. Januar wieder für Euch da» (limmatladen.ch, 21.12.2026)
+    Fixed("Banh Mi", "asia", "Vietnam, Limmatstr.", "ChIJxZuHJmsKkEcRA_DAbMyzTfc",
+          Hours(_days("0-4 11:30-14:00"), closed=[(date(2026, 12, 21), date(2027, 1, 10))]), url="https://limmatladen.ch/"),
     Fixed("kaisin.", "asia", "Poke Bowls", "ChIJO4AORB0LkEcRnW8vk-9TTmI", Hours(_days("0-4 11:30-20:00")), url="https://kaisin.ch/"),
     # Ergänzt am 18.12.2026 (Hinweis von Henrik); Zeiten: Peking Garden und Bibim Shack laut zuri.net, Tacos Plaza laut eigener Website
     Fixed("Peking Garden", "asia", "Chinesisch, Buffet & Sushi-Laufband", "", Hours(_days("0-5 11:00-14:00")),
