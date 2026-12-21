@@ -573,19 +573,19 @@ function wGo() {
   }, reduce ? 50 : 4300);
 }
 $("spinbtn").addEventListener("click", wOpen);
-// Rädchen im Knopf: dreht ruhig (1 Umdrehung / 12 s); beim Hovern beschleunigt es gleichmässig auf 1 / 2 s und rollt danach aus
+// Rädchen im Knopf: dreht ruhig (1 Umdrehung / 12 s); beim Hovern beschleunigt es zügig auf 1.5 Umdrehungen / s und rollt danach aus
 (() => {
   const btn = $("spinbtn"), ico = btn.querySelector("svg");
   if (!ico || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const SLOW = 30, FAST = 180;          // Grad pro Sekunde
+  const SLOW = 30, FAST = 540;          // Grad pro Sekunde
   let ang = 0, v = SLOW, target = SLOW, last = 0;
   const on = () => { target = FAST; }, off = () => { target = SLOW; };
   btn.addEventListener("pointerenter", on); btn.addEventListener("pointerleave", off);
   btn.addEventListener("focus", () => { if (btn.matches(":focus-visible")) on(); }); btn.addEventListener("blur", off);
   const step = t => {
     const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
-    // gleichmässig beschleunigen (≈1.2 s bis voll) und sanft auf die Grundgeschwindigkeit ausrollen (≈2 s)
-    const acc = target > v ? 125 : 75;   // Grad pro Sekunde²
+    // zügig und gleichmässig beschleunigen (≈0.5 s bis voll) und sanft auf die Grundgeschwindigkeit ausrollen (≈2 s)
+    const acc = target > v ? 1000 : 250;   // Grad pro Sekunde²
     v = target > v ? Math.min(target, v + acc * dt) : Math.max(target, v - acc * dt);
     ang = (ang + v * dt) % 360;
     ico.style.transform = `rotate(${ang.toFixed(2)}deg)`;
