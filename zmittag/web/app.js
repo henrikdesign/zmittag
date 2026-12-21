@@ -496,8 +496,8 @@ function renderList() {
   // Beide Abschnitte bleiben immer stehen (auch bei der Suche), damit die Tabelle nicht springt
   const none = `<p class="none">Keine Treffer.</p>`;
   // Die Gruppenköpfe erklären die Kartensymbole (statt einer Legende auf der Karte)
-  const key = (k, t) => `<em class="key">${badgeSVG(k)}${t}</em>`;
-  $("rows").innerHTML = `<div class="grp"><h3>Heute aktuell</h3><span title="${esc(parts)}">${now.length}</span><span class="keys">${nD ? key("daily", "Tagesmenü") : ""}${nT ? key("trucks", "Foodtruck vor dem Toni-Areal") : ""}</span></div>` + (now.length ? now.map(rowHTML).join("") : none)
+  const key = (k, t, off) => `<em class="key${off ? " off" : ""}"${off ? ' title="Heute stehen keine Foodtrucks vor dem Toni-Areal"' : ""}>${badgeSVG(k)}${t}</em>`;
+  $("rows").innerHTML = `<div class="grp"><h3>Heute aktuell</h3><span title="${esc(parts)}">${now.length}</span><span class="keys">${key("daily", "Tagesmenü")}${key("trucks", nT ? "Foodtruck vor dem Toni-Areal" : "heute kein Foodtruck", !nT)}</span></div>` + (now.length ? now.map(rowHTML).join("") : none)
     + `<div class="grp"><h3>Feste Karte</h3><span>${fixed.length}</span><span class="keys">${key("fixed", "immer gleiche Karte")}</span></div>` + (fixed.length ? fixed.map(rowHTML).join("") : none);
   $("count").textContent = `${vis.length} ${vis.length === 1 ? "Lokal" : "Lokale"}${filter === "today" ? " heute offen" : filter === "open" ? " jetzt offen" : ""}`;
   for (const p of places) { pinEls[p.id].classList.toggle("dim", !visible0(p)); pinEls[p.id].classList.toggle("gone", !hit(p)); }

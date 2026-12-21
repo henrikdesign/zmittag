@@ -240,3 +240,4 @@ a{color:inherit}
 .wheel-scope b{color:var(--ink);font-weight:600}
 .wheel-scope button{flex:none;background:none;border:0;color:var(--ink);font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:4px}
 .wheel-scope[hidden]{display:none}
+.grp .key.off{color:#6f6f6f}.grp .key.off .mk{opacity:.35}  /* heute keine Foodtrucks: ausgegraut */
