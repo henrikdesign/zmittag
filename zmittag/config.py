@@ -110,10 +110,11 @@ class Venue:
     place_id: Optional[str] = None   # Google Place ID für den Route-Link
     walk_min: Optional[int] = None
     url: str = ""                    # Website des Lokals   # Gehzeit ab Hardturmstrasse 171 – bitte selbst messen und eintragen
+    address: str = ""                # Adresse als Routenziel, wenn keine Place ID bekannt ist
 
     @property
     def route(self) -> str:
-        return route_url(self.name, self.place_id)
+        return route_url(f"{self.name}, {self.address}" if self.address and not self.place_id else self.name, self.place_id)
 
 
 VENUES = [
@@ -125,7 +126,7 @@ VENUES = [
     Venue("roots", "Roots Kitchen", "Roots Kitchen", "", "ChIJf7Wo8NQLkEcRJDAvFiJsHSo", url="https://rootsandfriends.com/food/RootsKitchen"),
     Venue("markthalle", "Restaurant Markthalle", "Markthalle", "", "ChIJzfXvJGsKkEcRXdxK_k7BqT4", url="https://www.restaurant-markthalle.ch/essen-trinken/"),
     Venue("quartier5", "Quartier5", "Quartier5", "", "ChIJcU_qIQALkEcRrwhQ8Ss_Cw0", url="https://www.quartier5.ch/mittagsmenue"),
-    Venue("bigben", "Big Ben Westside", "Big Ben", "", None, url="https://bigbenwestside.ch/"),
+    Venue("bigben", "Big Ben Westside", "Big Ben", "", None, url="https://bigbenwestside.ch/", address="Hardstrasse 234"),
     Venue("naanu", "naanu", "naanu", "", "ChIJ0YuoUEgKkEcRpI39OaBrBYg", url="https://naanu.ch/"),
     Venue("foodtrucks", "Foodtrucks Toni-Areal", "Foodtrucks", "", url="https://www.zhdk.ch/campustoniareal/gastronomie"),
 ]
