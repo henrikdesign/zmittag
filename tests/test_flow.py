@@ -16,7 +16,7 @@ def days(fake_web):
 
 def test_collect_all_sources(days):
     by = {v.venue_id: v for v in days}
-    assert [v.venue_id for v in days] == ["molki", "tonino", "topolino", "viadukt", "westhive", "roots", "naanu", "foodtrucks"]
+    assert [v.venue_id for v in days] == ["molki", "tonino", "topolino", "viadukt", "westhive", "markthalle", "roots", "naanu", "foodtrucks"]
     assert all(v.ok for v in days), [v.error for v in days]
     assert len(by["molki"].dishes) == 4 and by["molki"].hours == "11:00–14:00"
     assert len(by["tonino"].dishes) == 4

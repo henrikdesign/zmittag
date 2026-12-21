@@ -135,14 +135,15 @@ def build_data(days: list[VenueDay], d: date,
     for vd in days:
         v = VENUE_BY_ID[vd.venue_id]
         lat, lng = COORDS[vd.venue_id]
+        soft = vd.venue_id == "markthalle"   # Lokal hat auch ohne lesbare Mittagskarte offen (à la carte)
         places.append({
             "id": vd.venue_id, "name": v.name, "short": v.short, "emoji": v.emoji,
             "kind": "trucks" if vd.venue_id == "foodtrucks" else "daily",
             "lat": lat, "lng": lng, "walk": walk(vd.venue_id, lat, lng)[0], "meters": walk(vd.venue_id, lat, lng)[1],
-            "open": bool(vd.open and vd.ok), "hours": vd.hours,
-            "status": ("" if vd.ok else "Menü konnte heute nicht gelesen werden.")
+            "open": bool(vd.open and (vd.ok or soft)), "hours": vd.hours,
+            "status": ("" if vd.ok or soft else "Menü konnte heute nicht gelesen werden.")
                       or ("" if vd.open else (vd.note if vd.note.startswith("Heute") else "Heute geschlossen.")),
-            "note": vd.note if vd.venue_id in ("topolino", "viadukt", "westhive", "naanu", "roots") else "",
+            "note": vd.note if vd.venue_id in ("topolino", "viadukt", "westhive", "naanu", "roots", "markthalle") else "",
             "source": vd.source_url, "route": v.route if v.place_id else None,
             "dishes": [_dish(x, image) for x in vd.dishes] if vd.ok else [],
             **_price_stats(_daily_prices(vd.dishes) if vd.ok and vd.open else []),

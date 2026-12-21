@@ -60,6 +60,34 @@ def make_topolino_pdf(runs_json: dict) -> bytes:
     return buf.getvalue()
 
 
+def make_markthalle_pdf(day: str = "17. DEZEMBER 2026") -> bytes:
+    """PDF im Aufbau der Markthalle-Mittagskarte (A4): Titel links, Preis rechts, gebogene Stempelschrift."""
+    import io
+
+    from reportlab.pdfgen import canvas
+
+    rows = [("MITTAGSKARTE VOM " + day, None, 15), ("VORSPEISEN", None, 13), ("Salat oder Suppe kombinierbar", "4.50", 11),
+            ("PLATS DU JOUR", None, 13), ("Rigatoni von Pasta Mercato", "21.00", 11),
+            ("mit sautierten Shiitake, Schwarzwurzeln,", None, 9), ("Chili und Bio Onsen Ei", None, 9),
+            ("PLATS DE LA SEMAINE", None, 13), ("Vegi-Omelette", "20.50", 11), ("mit Gemüse, Pilzen und Bergkäse", None, 9),
+            ("Rindstatar mit getoastetem Baguette 100g / 200g", "24.00 / 39.50", 11), ("mit Pommes frites + 9.50", None, 9),
+            ("Über Zutaten die Allergien auslösen können", None, 8)]
+    buf = io.BytesIO()
+    c = canvas.Canvas(buf, pagesize=(595, 842))
+    y = 760
+    for text, price, size in rows:
+        c.setFont("Helvetica-Bold" if price else "Helvetica", size)
+        c.drawString(60, y, text)
+        if price:
+            c.drawRightString(540, y, price)
+        y -= size + 9
+    c.saveState(); c.translate(430, 700); c.rotate(35)      # schräge Stempelschrift wie beim QR-Code
+    c.setFont("Helvetica", 7); c.drawString(0, 0, "Unsere Tagesgerichte können auch hier bestellt werden.")
+    c.restoreState()
+    c.save()
+    return buf.getvalue()
+
+
 TOPOLINO_PAGE_HTML = """
 <a href="/media/41bnggrw/menuplan-herdern.pdf" class="dl">pdf (115.4 KB)</a>
 <a href="/media/30hekkvy/kw52_menuplan_screen.pdf" class="dl">pdf (115.3 KB)</a>
@@ -98,6 +126,8 @@ def fake_web(molki_day_html, molki_week_html, tonino_day_html, topolino_runs):
         calls.append(url)
         if "menuplan-herdern" in url:
             return pdf
+        if "api2.lunchgate.ch" in url:
+            return make_markthalle_pdf()
         if "kw52" in url:
             raise IOError("404")
         raise IOError(f"404 {url}")

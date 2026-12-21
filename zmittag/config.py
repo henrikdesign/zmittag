@@ -70,6 +70,8 @@ HOURS = {
     # naanu: Mo–Fr 10.00–14.00 (naanu.ch), Betriebsferien 21.12.2026–3.1.2027; Mittagsmenü täglich auf der Startseite
     # Roots Kitchen (On Labs): Mo–Fr 11.30–14.00 (rootsandfriends.com), zu 21.–23.12.2026
     "roots": Hours(weekly=_week("11:30-14:00", "11:30-14:00"), closed=[(date(2026, 12, 21), date(2026, 12, 23))]),
+    # Restaurant Markthalle im Viadukt: Mo–Sa ab 11:30 warme Küche bis 23:00 (zuerich.com); Mittagskarte täglich als PDF
+    "markthalle": Hours(weekly={i: (_t("11:30"), _t("23:00")) for i in range(5)}),   # Sa Brunch, keine Mittagskarte
     "naanu": Hours(weekly=_week("10:00-14:00", "10:00-14:00"), closed=[(date(2026, 12, 21), date(2027, 1, 3))]),
     # Foodtrucks vor dem Toni-Areal: werktags 11:30–13:30, nur während des Semesters.
     "foodtrucks": Hours(
@@ -113,6 +115,7 @@ VENUES = [
     Venue("viadukt", "Restaurant Viadukt", "Viadukt", "", "ChIJ83nLYxUKkEcRZjj6fpa85JQ", url="https://www.restaurant-viadukt.ch/"),
     Venue("westhive", "Westhive Kitchen", "Westhive", "", "ChIJZ8UC5loLkEcR72jSjfJkqXg", url="https://www.westhive.com/de/eat-drink/westhive-kitchen-zuerich-hardturm/"),
     Venue("roots", "Roots Kitchen", "Roots Kitchen", "", "ChIJf7Wo8NQLkEcRJDAvFiJsHSo", url="https://rootsandfriends.com/food/RootsKitchen"),
+    Venue("markthalle", "Restaurant Markthalle", "Markthalle", "", "ChIJzfXvJGsKkEcRXdxK_k7BqT4", url="https://www.restaurant-markthalle.ch/essen-trinken/"),
     Venue("naanu", "naanu", "naanu", "", "ChIJ0YuoUEgKkEcRpI39OaBrBYg", url="https://naanu.ch/"),
     Venue("foodtrucks", "Foodtrucks Toni-Areal", "Foodtrucks", "", url="https://www.zhdk.ch/campustoniareal/gastronomie"),
 ]
@@ -182,7 +185,6 @@ FIXED = [
     Fixed("Ribelli", "italia", "im 25hours", "ChIJn1qbYEgKkEcR653mMljM7mE", Hours(_days("0-6 12:00-23:00")), url="https://25hours-hotels.com/en/restaurants-bars/zurich/ribelli"),
     Fixed("anne.", "meze", "türkische Mezze", "ChIJJ8vkfLALkEcRUinUWkZR7K4", Hours(_days("0-4 11:30-13:30")),
           url="http://www.anne-kueche.ch/"),  # leitet auf instagram.com/anne.kueche weiter
-    Fixed("Markthalle", "viadukt", "Restaurant, Tagesgerichte", "ChIJzfXvJGsKkEcRXdxK_k7BqT4", Hours(_days("0-5 11:30-23:00")), url="https://www.restaurant-markthalle.ch/"),
     Fixed("Gyoza Yokocho", "viadukt", "Gyoza, japanische Bowls", "ChIJvS9h_SILkEcRfmSZCS6ofNU", Hours(_days("0-5 11:00-19:30")), url="https://im-viadukt.ch/bogen/gyoza-yokocho"),
     Fixed("PUCI'S", "viadukt", "frische Pasta, Pizza al taglio", "ChIJcRmvGhYLkEcRhVHMN3MipVg", Hours(_days("0-5 09:00-20:00")), url="https://im-viadukt.ch/bogen/pasta-mercato"),
     Fixed("The Pie Shop", "viadukt", "Pies, Shepherd's Pie", "ChIJUdwPMmsKkEcRlbQlsX6VDmU", Hours(_days("0-5 09:00-20:00")), url="https://im-viadukt.ch/bogen/the-pie-shop"),
@@ -282,7 +284,7 @@ COORDS = {
     "naanu": (47.3908333, 8.5091667), "Banh Mi": (47.3882916, 8.5259895),
     "kaisin.": (47.3876166, 8.5190889), "Kitchen Republic": (47.3889408, 8.5222619),
     "Antonio": (47.3929430, 8.5134789), "Ribelli": (47.3910551, 8.5098308),
-    "anne.": (47.3889005, 8.5266568), "Markthalle": (47.3875900, 8.5260717),
+    "anne.": (47.3889005, 8.5266568), "markthalle": (47.3875900, 8.5260717),
     "les halles": (47.3878294, 8.5186164), "Lunch 5": (47.3920150, 8.5150050),
     "roots": (47.3923227, 8.5103773), "Kantine Bom e Belli": (47.3867205, 8.5206275),
     "westhive": (47.3933493, 8.5121607),
@@ -329,7 +331,7 @@ _WALK_M = {
     "Antonio": 240,
     "Ribelli": 397,
     "anne.": 1461,
-    "Markthalle": 1631,
+    "markthalle": 1631,
     "Gyoza Yokocho": 1604,
     "PUCI'S": 1464,
     "The Pie Shop": 1615,

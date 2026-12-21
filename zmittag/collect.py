@@ -8,7 +8,7 @@ from typing import Callable, Optional
 from . import config
 from .config import HOURS, VENUE_BY_ID
 from .models import Dish, VenueDay
-from .sources import food2050, migros, naanu, roots, viadukt, westhive
+from .sources import food2050, markthalle, migros, naanu, roots, viadukt, westhive
 
 log = logging.getLogger("zmittag")
 
@@ -96,6 +96,22 @@ def collect(d: date, get_text: Callable[[str], str], get_bytes: Callable[[str], 
                 vd.note = "Heute kein Menü publiziert."
         except Exception as e:  # noqa: BLE001
             vd.error = f"{type(e).__name__}: {e}"
+    out.append(vd)
+
+    v = VENUE_BY_ID["markthalle"]
+    is_open, hours = _hours_str("markthalle", d)
+    vd = VenueDay("markthalle", v.name, d, open=is_open, hours=hours, source_url=markthalle.PAGE,
+                  note="Tagesgerichte und Wochengerichte laut Mittagskarte; abends à la carte.")
+    if is_open and today and d != today:
+        vd.note = "Mittagskarte erscheint erst am Tag selbst – Karte auf der Website."
+    elif is_open:
+        try:
+            vd.dishes = markthalle.fetch(d, get_bytes)
+            if not vd.dishes:      # offen, aber keine Mittagskarte für heute (z. B. Samstag: Brunch)
+                vd.note = "Heute keine Mittagskarte publiziert – Karte auf der Website."
+        except Exception as e:  # noqa: BLE001 – das Lokal ist trotzdem offen (à la carte), nur ohne Tagesgerichte
+            vd.error = f"{type(e).__name__}: {e}"
+            vd.note = "Mittagskarte heute nicht lesbar – Karte auf der Website."
     out.append(vd)
 
     v = VENUE_BY_ID["roots"]
