@@ -77,6 +77,9 @@ HOURS = {
     "markthalle": Hours(weekly={i: (_t("11:30"), _t("23:00")) for i in range(5)}),   # Sa Brunch, keine Mittagskarte
     # Quartier5: Mittag Mo–Fr 11:30–14:00 (quartier5.ch, 21.12.2026); Mittagsmenüs täglich in der Lunchgate-Menübox
     "quartier5": Hours(weekly=_week("11:30-14:00", "11:30-14:00")),
+    # Big Ben Westside (Hardstrasse 234): Mittag Mo–Fr 11:00–14:00 (bigbenwestside.ch); 24.12. zu, 25.12. erst ab 17 Uhr
+    # (Lunchgate-Profil, 21.12.2026); weitere Feiertagszeiten 21.12.–4.1. nur als Bild auf der Website
+    "bigben": Hours(weekly=_week("11:00-14:00", "11:00-14:00"), closed=[(date(2026, 12, 24), date(2026, 12, 25))]),
     "naanu": Hours(weekly=_week("10:00-14:00", "10:00-14:00"), closed=[(date(2026, 12, 21), date(2027, 1, 3))]),
     # Foodtrucks vor dem Toni-Areal: werktags 11:30–13:30, nur während des Semesters.
     "foodtrucks": Hours(
@@ -122,6 +125,7 @@ VENUES = [
     Venue("roots", "Roots Kitchen", "Roots Kitchen", "", "ChIJf7Wo8NQLkEcRJDAvFiJsHSo", url="https://rootsandfriends.com/food/RootsKitchen"),
     Venue("markthalle", "Restaurant Markthalle", "Markthalle", "", "ChIJzfXvJGsKkEcRXdxK_k7BqT4", url="https://www.restaurant-markthalle.ch/essen-trinken/"),
     Venue("quartier5", "Quartier5", "Quartier5", "", "ChIJcU_qIQALkEcRrwhQ8Ss_Cw0", url="https://www.quartier5.ch/mittagsmenue"),
+    Venue("bigben", "Big Ben Westside", "Big Ben", "", None, url="https://bigbenwestside.ch/"),
     Venue("naanu", "naanu", "naanu", "", "ChIJ0YuoUEgKkEcRpI39OaBrBYg", url="https://naanu.ch/"),
     Venue("foodtrucks", "Foodtrucks Toni-Areal", "Foodtrucks", "", url="https://www.zhdk.ch/campustoniareal/gastronomie"),
 ]
@@ -301,7 +305,7 @@ COORDS = {
     "les halles": (47.3878294, 8.5186164), "Lunch 5": (47.3920150, 8.5150050),
     "roots": (47.3923227, 8.5103773), "Kantine Bom e Belli": (47.3867205, 8.5206275),
     "westhive": (47.3933493, 8.5121607),
-    "Salotto": (47.393454, 8.511219), "quartier5": (47.3939462, 8.5130885),
+    "Salotto": (47.393454, 8.511219), "quartier5": (47.3939462, 8.5130885), "bigben": (47.387345, 8.519208),   # Big Ben: Hardstrasse 234 (sygic/OSM)
     "Himalaya Burger & Co.": (47.3922255, 8.5126895), "Route twenty-six": (47.3904831, 8.5101754),
     "Pizzeria Fortuna": (47.3900822, 8.5178609), "Angkor": (47.3902801, 8.5173215),
     "Marmar": (47.3905012, 8.5174318), "La Penisola": (47.3909941, 8.51845), "Noodle House": (47.3903866, 8.5173856), "The Flave Of Zurich": (47.3891345, 8.5167546),
@@ -356,7 +360,8 @@ _WALK_M = {
     "roots": 140,
     "Kantine Bom e Belli": 1380,
     "westhive": 128,
-    "Salotto": 52, "quartier5": 229, "Himalaya Burger & Co.": 288, "Route twenty-six": 463,
+    "Salotto": 52, "quartier5": 229, "bigben": 1200,   # Big Ben geschätzt (Luftlinie 910 m × 1.3), nicht per OSRM berechnet
+    "Himalaya Burger & Co.": 288, "Route twenty-six": 463,
     "Pizzeria Fortuna": 844, "Angkor": 818, "Marmar": 800, "La Penisola": 763, "Noodle House": 813, "The Flave Of Zurich": 880, "Nooch Steinfels": 1272,
     "Peking Garden": 106, "Bibim Shack": 1090, "Tacos Plaza": 1086,   # OSRM, 18.12.2026
 }

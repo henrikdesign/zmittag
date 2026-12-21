@@ -23,3 +23,14 @@ def test_other_first_tab_is_skipped():
 
 def test_fetch(fake_web):
     assert len(quartier5.fetch(date(2026, 12, 17), fake_web[0])) == 4
+
+
+def test_dish_as_heading_layout():
+    page = (FIX / "bigben_box_2026-12-21.html").read_text(encoding="utf-8")
+    ds = quartier5.parse_today(page)
+    assert [(d.name, d.price_chf, d.line) for d in ds] == [
+        ("Spaghetti aglio e olio", 19.5, "Mittagsmenü"),
+        ("Schweizer Schweins Cordon bleu mit Pommes frites oder Salat", 21.5, "Mittagsmenü"),
+        ("Schweizer Rinds Entrecôte 200g", 35.5, "Mittagsmenü")]
+    assert ds[0].description == "serviert mit Parmesan" and ds[0].included == ""
+    assert ds[2].description == "mit hausgemachter Knoblauch-Kräuterbutter serviert mit Pommes frites oder Salat"

@@ -114,21 +114,23 @@ def collect(d: date, get_text: Callable[[str], str], get_bytes: Callable[[str], 
             vd.note = "Mittagskarte heute nicht lesbar – Karte auf der Website."
     out.append(vd)
 
-    v = VENUE_BY_ID["quartier5"]
-    is_open, hours = _hours_str("quartier5", d)
-    vd = VenueDay("quartier5", v.name, d, open=is_open, hours=hours, source_url=quartier5.PAGE,
-                  note="Mittagsmenüs laut Lunchgate; Salat oder Tagessuppe inbegriffen.")
-    if is_open and today and d != today:
+    # Lokale mit Lunchgate-Menübox: (ID, Seite mit dem Menü, Hinweis)
+    for vid, gid, page, note in (("quartier5", 10847, quartier5.PAGE, "Mittagsmenüs laut Lunchgate; Salat oder Tagessuppe inbegriffen."),
+                                 ("bigben", 956, "https://bigbenwestside.ch/", "Mittagsmenüs laut Lunchgate.")):
+      v = VENUE_BY_ID[vid]
+      is_open, hours = _hours_str(vid, d)
+      vd = VenueDay(vid, v.name, d, open=is_open, hours=hours, source_url=page, note=note)
+      if is_open and today and d != today:
         vd.note = "Mittagsmenüs erscheinen erst am Tag selbst – Karte auf der Website."
-    elif is_open:
+      elif is_open:
         try:
-            vd.dishes = quartier5.fetch(d, get_text)
+            vd.dishes = quartier5.fetch(d, get_text, gid)
             if not vd.dishes:
                 vd.note = "Heute keine Mittagsmenüs publiziert – Karte auf der Website."
         except Exception as e:  # noqa: BLE001
             vd.error = f"{type(e).__name__}: {e}"
             vd.note = "Mittagsmenüs heute nicht lesbar – Karte auf der Website."
-    out.append(vd)
+      out.append(vd)
 
     v = VENUE_BY_ID["roots"]
     is_open, hours = _hours_str("roots", d)

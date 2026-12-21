@@ -19,10 +19,15 @@ from typing import Callable
 
 from ..models import Dish
 
-URL = "https://api2.lunchgate.ch/menu/box/id/10847/alacarte/no/type/standardpremium/lang/de/"
+def box_url(gid: int) -> str:
+    """Lunchgate-Menübox eines Restaurants (ID aus dem Abo-Link «Mittagsmenüs abonnieren»)."""
+    return f"https://api2.lunchgate.ch/menu/box/id/{gid}/alacarte/no/type/standardpremium/lang/de/"
+
+
+URL = box_url(10847)
 PAGE = "https://www.quartier5.ch/mittagsmenue"
 
-PRICE_RE = re.compile(r"^(?:CHF\s*)?(\d{1,3}\.\d{2})$")
+PRICE_RE = re.compile(r"^(?:CHF\s*)?(\d{1,3}\.\d{2})$")   # «CHF 19.50» oder «19.50»
 TAB_RE = re.compile(r'<li[^>]*class="[^"]*tab[^"]*"[^>]*>\s*<a[^>]*>(.*?)</a>', re.S | re.I)
 H2_RE = re.compile(r"<h2[^>]*>(.*?)</h2>", re.S | re.I)
 STARTER_RE = re.compile(r"TAGESSUPPE|SALAT\s*/|SUPPE ODER SALAT|SALAT ODER", re.I)
@@ -99,7 +104,10 @@ def parse_today(page: str) -> list[Dish]:
             break
         nxt = heads[i + 1].start() if i + 1 < len(heads) else stop
         block = page[h.end():min(nxt, stop)]
-        title = _text(h.group(1))
+        title = nice(_text(h.group(1))) if _text(h.group(1)).isupper() and len(_text(h.group(1))) > 30 else _text(h.group(1))
+        # Zwei Arten, die Box zu füllen: Quartier5 setzt die Menülinie («VEGI PLATE») als Überschrift und das Gericht
+        # darunter; andere (z. B. Big Ben) setzen das Gericht als Überschrift und darunter nur Beschreibung und Preis.
+        label = title.isupper() and len(title) <= 30
         price, starter, extras, names = None, "", [], []
         for ln in _lines(block):
             pm = PRICE_RE.match(ln)
@@ -113,9 +121,12 @@ def parse_today(page: str) -> list[Dish]:
                 continue
             else:
                 names.append(ln)
+        if not label:
+            names, line = [title] + names, "Mittagsmenü"
         if not names:
             continue
-        line = " ".join(w.capitalize() for w in title.split())
+        if label:
+            line = " ".join(w.capitalize() for w in title.split())
         dishes.append(Dish(
             name=names[0], line=line, description=" ".join(names[1:] + extras),
             price_chf=price, included=re.split(r"\s+\+\s+", starter)[0].strip() if starter else "",
@@ -125,5 +136,5 @@ def parse_today(page: str) -> list[Dish]:
     return dishes
 
 
-def fetch(d: date, get_text: Callable[[str], str]) -> list[Dish]:
-    return parse_today(get_text(URL))
+def fetch(d: date, get_text: Callable[[str], str], gid: int = 10847) -> list[Dish]:
+    return parse_today(get_text(box_url(gid)))
