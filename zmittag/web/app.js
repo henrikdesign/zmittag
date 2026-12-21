@@ -319,7 +319,13 @@ function open(id, center) {
   for (const [k, g] of Object.entries(pinEls)) g.classList.toggle("sel", k === id);
   $("pop").classList.add("on"); refreshPop();
   if (id === "truck-el-turpial") fiesta(id);
-  if (center) { glide(p._x - vb.w / 2 + vb.w * (innerWidth > 700 ? .12 : 0), p._y - vb.h / 2); return histSet(id); }
+  // Handy: das Popup liegt fest über der Karte – den Pin in die freie Fläche darüber schieben, damit man sieht, welches Lokal es ist
+  if (matchMedia("(max-width:700px)").matches) {
+    const m = $("mapwrap").getBoundingClientRect(), pr = $("pop").getBoundingClientRect();
+    const f = Math.max(.1, (pr.top - m.top) / 2 / m.height);
+    glide(p._x - vb.w / 2, p._y - f * vb.h); return histSet(id);
+  }
+  if (center) { glide(p._x - vb.w / 2 + vb.w * .12, p._y - vb.h / 2); return histSet(id); }
   apply();
   histSet(id);
 }
@@ -537,13 +543,17 @@ function wDraw() {
   const a = 2 * Math.PI / n, pt = t => `${(98 * Math.sin(t)).toFixed(2)} ${(-98 * Math.cos(t)).toFixed(2)}`;
   const fs = Math.max(7, Math.min(11, 150 / n));
   // eine Schriftgrösse für alle Felder: so gross, dass auch der längste Name zwischen Nabe und Rand passt
-  const longest = Math.max(...wList.map(p => Math.min(p.name.length, 15)));
+  // lange Namen auf zwei Zeilen statt abschneiden (Umbruch am Leerzeichen nahe der Mitte)
+  const wLines = nm => { if (nm.length <= 13 || !nm.includes(" ")) return [nm.length > 18 ? nm.slice(0, 17) + "…" : nm];
+    let best = -1; for (let i = 0; i < nm.length; i++) if (nm[i] === " " && (best < 0 || Math.abs(i - nm.length / 2) < Math.abs(best - nm.length / 2))) best = i;
+    return [nm.slice(0, best), nm.slice(best + 1)].map(l => l.length > 18 ? l.slice(0, 17) + "…" : l); };
+  const longest = Math.max(...wList.map(p => Math.max(...wLines(p.name).map(l => l.length))));
   const fsAll = Math.max(6, Math.min(fs, 64 / (longest * .62)));
   svg.innerHTML = wList.map((p, i) => {
     let [c, ink] = WCOL[i % WCOL.length]; if (i === n - 1 && i % WCOL.length === 0) [c, ink] = WCOL[3];
-    const mid = (i + .5) * a * 180 / Math.PI, nm = p.name.length > 15 ? p.name.slice(0, 14) + "…" : p.name;
+    const mid = (i + .5) * a * 180 / Math.PI, ls = wLines(p.name);
     return `<path d="M0 0L${pt(i * a)}A98 98 0 ${a > Math.PI ? 1 : 0} 1 ${pt((i + 1) * a)}Z" fill="${c}" stroke="#000" stroke-width=".8"/>`
-      + (n > 12 ? "" : `<text transform="${mid > 180 ? `rotate(${(mid + 90).toFixed(2)}) translate(-92 0)` : `rotate(${(mid - 90).toFixed(2)}) translate(92 0)`}" text-anchor="${mid > 180 ? "start" : "end"}" dominant-baseline="middle" fill="${ink}" font-size="${fsAll.toFixed(1)}" font-weight="600" letter-spacing=".2">${esc(nm)}</text>`);
+      + (n > 12 ? "" : `<text transform="${mid > 180 ? `rotate(${(mid + 90).toFixed(2)}) translate(-92 0)` : `rotate(${(mid - 90).toFixed(2)}) translate(92 0)`}" text-anchor="${mid > 180 ? "start" : "end"}" dominant-baseline="middle" fill="${ink}" font-size="${fsAll.toFixed(1)}" font-weight="600" letter-spacing=".2">${ls.length < 2 ? esc(ls[0]) : ls.map((l, k) => `<tspan x="0" dy="${k ? "1.1em" : "-.55em"}">${esc(l)}</tspan>`).join("")}</text>`);
   }).join("") + '<circle r="98" fill="none" stroke="#fff" stroke-width="1.5"/>';
   $("wheel-res").textContent = n + " Lokale im Rad" + (n > 12 ? " – Namen erst nach dem Drehen." : ".");
 }
