@@ -8,7 +8,9 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const NS = "http://www.w3.org/2000/svg";
 const WCOL = [["#e30003", "#fff"], ["#64dbe4", "#000"], ["#7100cb", "#fff"], ["#e4de00", "#000"], ["#e400e4", "#fff"], ["#d0c597", "#000"], ["#bc00d7", "#fff"], ["#e48420", "#000"]];   // Farben der animierten Nose-Marke (nose.ch)   // Farben der animierten Nose-Marke (nose.ch)
 const places = D.places || [];
-$("day").textContent = D.dateLabel || "";
+// Datum: lang («Montag, 21. Dezember»), auf dem Handy kurz («Mo, 21. Dezember»)
+{ const L = D.dateLabel || "", S = L.replace(/^(\S{2})\S*,/, "$1,");
+  $("day").innerHTML = `<span class="dl">${esc(L)}</span><span class="ds">${esc(S)}</span>`; }
 $("credit").textContent = M.credit || "";
 
 // ---------- Wetter
@@ -27,7 +29,7 @@ ICONS.moon = '<path d="M31 12a14 14 0 1 0 9 22 11 11 0 0 1-9-22z" fill="none" st
 const W = D.weather;
 function wxShow(icon, text, temp, title) {
   $("wx").innerHTML = `<svg viewBox="0 0 52 52" role="img" aria-label="${esc(text)}">${ICONS[icon] || ICONS.cloud}</svg>
-    <span><b>${esc(temp)}°</b> ${esc(text)}</span>`;
+    <span><b>${esc(temp)}°</b><i class="wt"> ${esc(text)}</i></span>`;
   $("wx").title = title + " Klick: ganzer Wetterbericht bei MeteoSchweiz";
 }
 function wxClassify(code, day) {

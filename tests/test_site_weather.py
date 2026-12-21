@@ -60,7 +60,7 @@ def test_every_place_has_routed_walk_time():
 
 def test_page_has_spin_wheel_next_to_weather(tmp_path):
     html = site.render({"date": "2026-12-17", "dateLabel": "", "places": []})
-    side = html[html.index('<div class="side">'):html.index('<div class="warn"')]
+    side = html[html.index('<div class="top">'):html.index('<div class="warn"')]
     assert 'id="spinbtn"' in side and 'id="wx"' in side
     for c in ("#e30003", "#e48420", "#7100cb", "#e400e4", "#bc00d7", "#64dbe4", "#e4de00", "#d0c597"):
         assert c in html

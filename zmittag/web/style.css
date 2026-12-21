@@ -21,25 +21,28 @@ a{color:inherit}
 :focus-visible{outline:2px solid #fff;outline-offset:2px}
 .wrap{max-width:1440px;margin:0 auto;padding:0 var(--m)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0 var(--g);padding-top:32px;padding-bottom:32px}
-.top .side{grid-column:2;grid-row:1/3}
-@media(max-width:560px){.top .lead{display:contents}.top .brand{grid-column:1/-1;grid-row:1;margin-bottom:10px}.top .day{grid-column:1/-1;grid-row:2;font-size:20px;line-height:26px;margin-top:0}.top .side{grid-column:1/-1;grid-row:3;margin-top:16px;gap:24px}.top .side svg{width:32px;height:32px}.top .side .spinbtn,.top .side .wx{flex-direction:row;gap:8px;align-items:center}}
+/* Kopf: links Titel und darunter eine Infozeile (Datum · Wetter), rechts das Rad als Knopf mit Text.
+   Gleicher Aufbau auf Computer und Handy; eine Textgrösse für die Infozeile, eine Symbolgrösse. */
+.top{display:flex;align-items:center;gap:16px;padding:24px 0}
+.lead{min-width:0;flex:1}
 .brand{display:flex;align-items:baseline;gap:.3em;font-size:28px;line-height:1;white-space:nowrap}
-@media(max-width:560px){.brand{font-size:clamp(20px,6.4vw,26px)}}
 .brand .n{color:#e10e15;font-weight:600;letter-spacing:-.015em}
 .brand .z{color:#d2d2d2;font-weight:600;letter-spacing:-.015em}  /* wie «design experience» auf nose.ch: fett, hellgrau */
-.day{color:#fff;font-size:clamp(22px,2vw,28px);line-height:1.15;margin-top:6px}
-.wx{text-decoration:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;font-size:13px;line-height:16px;color:var(--sub);white-space:nowrap}
-.wx svg{width:52px;height:52px;display:block}
-.wx b{color:var(--ink);font-weight:600}
-.wx:hover span,.wx:focus-visible span{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.spinbtn span{line-height:16px}
-.side{display:flex;align-items:flex-start;gap:22px;flex:none}
-.spinbtn{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--sub)}
-.spinbtn svg{width:52px;height:52px;display:block;animation:wspin 12s linear infinite}
+.info{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:15px;line-height:20px;white-space:nowrap}
+.day{font-size:inherit;line-height:inherit;font-weight:300;color:var(--ink)}
+.day .ds{display:none}
+.info .sep{width:1px;height:14px;background:#3a3a3a;margin:0 4px;flex:none}
+.wx{text-decoration:none;cursor:pointer;display:flex;align-items:center;gap:6px;color:var(--ink)}
+.wx svg{width:20px;height:20px;display:block;flex:none}
+.wx b{font-weight:600}.wx i{font-style:normal}
+.wx:hover span,.wx:focus-visible span{text-decoration:underline;text-underline-offset:3px}
+.spinbtn{flex:none;display:flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 6px;border:0;border-radius:999px;background:var(--fill);color:var(--ink);font-size:15px}
+.spinbtn svg{width:28px;height:28px;display:block;animation:wspin 12s linear infinite}
+.spinbtn:hover{background:var(--fill2)}
 .spinbtn:hover svg{animation-duration:2s}
+@media(max-width:560px){.top{padding:20px 0;gap:10px}.brand{font-size:19px}.info{font-size:14px;gap:6px}.day .dl{display:none}.day .ds{display:inline}.wx .wt{display:none}.lead{overflow:hidden}
+  .spinbtn{font-size:14px;gap:6px;padding:0 10px 0 5px}.spinbtn svg{width:26px;height:26px}}
 @keyframes wspin{to{transform:rotate(360deg)}}
-.spinbtn:hover{color:var(--ink)}
 .wheel-dlg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;padding:16px}
 .wheel-dlg.on{display:flex}
 .wheel-box{background:#0d0d0d;border:0;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.7);width:min(560px,100%);max-height:100%;overflow:auto;overflow-x:hidden;padding:20px;position:relative;text-align:center}
@@ -60,7 +63,7 @@ a{color:inherit}
 .wheel-opts button{background:var(--fill);border:0;border-radius:999px;padding:7px 14px;color:var(--sub)}
 .wheel-opts button:hover{color:var(--ink)}
 .wheel-opts button[aria-pressed="true"]{background:#fff;color:#000}
-@media (max-width:560px){.side{gap:12px}.spinbtn svg,.wx svg{width:40px;height:40px}.spinbtn span{display:none}}
+
 .warn{display:none;border:0;border-left:3px solid var(--red);background:#1a0606;color:var(--ink);padding:10px 14px;margin:0 0 14px;font-size:15px}
 .warn.on{display:flex;gap:10px;align-items:center}
 .warn b{color:var(--red)}
