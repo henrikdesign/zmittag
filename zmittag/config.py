@@ -237,6 +237,9 @@ FIXED = [
           Hours(_days("0-4 11:30-15:00")), url="https://puls5.ch/restaurants"),
     Fixed("The Flave Of Zurich", "andere", "im Novotel, Burger, Brasato", "ChIJZVdqdVgLkEcROpYGNHNxQXA",
           Hours(_days("0-6 07:00-23:00")), url="https://www.zuerich.com/en/visit/restaurants/the-flave-of-zurich"),
+    # Indian BBQ, Breitensteinstrasse 21 (Wipkingen, über die Limmat): Lunch Mo–Fr 11:30–14:00 (indian-bbq.ch, 21.12.2026)
+    Fixed("Indian BBQ", "asia", "Indisch, Lunch-Buffet à discrétion", "",
+          Hours(_days("0-4 11:30-14:00")), url="https://indian-bbq.ch/"),
     Fixed("Nooch Steinfels", "asia", "Asian Kitchen, Sushi", "ChIJyxjjDEAKkEcRpPZ0Vwvz-as",
           Hours(_days("0-5 11:00-23:00") | _days("6-6 12:00-22:00")), url="https://www.nooch.ch/de/zuerich-steinfels"),
 ]
@@ -307,6 +310,7 @@ COORDS = {
     "roots": (47.3923227, 8.5103773), "Kantine Bom e Belli": (47.3867205, 8.5206275),
     "westhive": (47.3933493, 8.5121607),
     "Salotto": (47.393454, 8.511219), "quartier5": (47.3939462, 8.5130885), "bigben": (47.387345, 8.519208),   # Big Ben: Hardstrasse 234 (sygic/OSM)
+    "Indian BBQ": (47.39195, 8.52680),   # Lage geschätzt (Breitensteinstrasse 21, beim Wipkingerplatz)
     "Himalaya Burger & Co.": (47.3922255, 8.5126895), "Route twenty-six": (47.3904831, 8.5101754),
     "Pizzeria Fortuna": (47.3900822, 8.5178609), "Angkor": (47.3902801, 8.5173215),
     "Marmar": (47.3905012, 8.5174318), "La Penisola": (47.3909941, 8.51845), "Noodle House": (47.3903866, 8.5173856), "The Flave Of Zurich": (47.3891345, 8.5167546),
@@ -361,7 +365,8 @@ _WALK_M = {
     "roots": 140,
     "Kantine Bom e Belli": 1380,
     "westhive": 128,
-    "Salotto": 52, "quartier5": 229, "bigben": 1200,   # Big Ben geschätzt (Luftlinie 910 m × 1.3), nicht per OSRM berechnet
+    "Salotto": 52, "quartier5": 229, "Indian BBQ": 1450,   # Indian BBQ geschätzt: über die Wipkingerbrücke, nicht per OSRM berechnet
+    "bigben": 1200,   # Big Ben geschätzt (Luftlinie 910 m × 1.3), nicht per OSRM berechnet
     "Himalaya Burger & Co.": 288, "Route twenty-six": 463,
     "Pizzeria Fortuna": 844, "Angkor": 818, "Marmar": 800, "La Penisola": 763, "Noodle House": 813, "The Flave Of Zurich": 880, "Nooch Steinfels": 1272,
     "Peking Garden": 106, "Bibim Shack": 1090, "Tacos Plaza": 1086,   # OSRM, 18.12.2026
