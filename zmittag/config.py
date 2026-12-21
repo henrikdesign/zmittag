@@ -51,7 +51,8 @@ def _week(mo_do: str, fr: str) -> dict[int, tuple[time, time]]:
 
 HOURS = {
     # Mensa Molki: Mo–Fr 11:00–14:00 (Semester). Ferien erkennt der Sammler am leeren Menüplan.
-    "molki": Hours(weekly=_week("11:00-14:00", "11:00-14:00")),
+    # ZFV: Betriebsferien Molki und Tonino 19.12.2026–3.1.2027 (zfv.ch, Gastronomie im Toni-Areal, 21.12.2026)
+    "molki": Hours(weekly=_week("11:00-14:00", "11:00-14:00"), closed=[(date(2026, 12, 19), date(2027, 1, 3))]),
     # Bistro Tonino: Mo–Do 09–15, Fr 09–18; Betriebsferien 19.12.2026–03.01.2027.
     # Mittagsmenü wird für 11:30–14:00 angezeigt (Annahme, Bistro ist ganztags offen).
     "tonino": Hours(
@@ -64,7 +65,9 @@ HOURS = {
         special=[(date(2026, 12, 21), date(2026, 12, 31), _week("11:00-13:30", "11:00-13:30"))],
     ),
     # Restaurant Viadukt: Mittagessen 11:30–14:30 (Angabe auf restaurant-viadukt.ch/mittag)
-    "viadukt": Hours(weekly=_week("11:30-14:30", "11:30-14:30")),
+    # Viadukt: «Restaurant geschlossen 24. bis 27.12., 31.12. (ab 16 Uhr) bis 02.01.» (Banner auf restaurant-viadukt.ch, 21.12.2026)
+    "viadukt": Hours(weekly=_week("11:30-14:30", "11:30-14:30"),
+                     closed=[(date(2026, 12, 24), date(2026, 12, 27)), (date(2027, 1, 1), date(2027, 1, 2))]),
     # Westhive Kitchen Hardturm (neben Nose): warme Küche Mo–Fr 11:30–14:00 (westhive.com)
     "westhive": Hours(weekly=_week("11:30-14:00", "11:30-14:00")),
     # naanu: Mo–Fr 10.00–14.00 (naanu.ch), Betriebsferien 21.12.2026–3.1.2027; Mittagsmenü täglich auf der Startseite
@@ -168,7 +171,9 @@ XMAS = (date(2026, 12, 21), date(2027, 1, 3))
 FIXED = [
     Fixed("Bill's Burger", "burger", "Burger, Wraps", "ChIJI_buNg0LkEcRM9RyrkBUjKE",
           Hours(_days("0-4 11:00-14:00"), closed=[XMAS]), url="https://www.billsburger.ch/"),
-    Fixed("Burgermeister", "burger", "Escher Wyss", "ChIJl_roH6ILkEcRlO0VYUmaVNc", Hours(_days("0-6 11:00-22:30")), url="https://burger-meister.ch/"),
+    Fixed("Burgermeister", "burger", "Escher Wyss", "ChIJl_roH6ILkEcRlO0VYUmaVNc",
+          Hours(_days("0-6 11:00-22:30"), closed=[(date(2026, 12, 24), date(2026, 12, 26))]),   # 24.–26.12. zu (Standortseite)
+          url="https://burger-meister.ch/"),
     Fixed("Wurst & Moritz", "wurst", "Currywurst", "ChIJFWaUMkAKkEcRsn-E7jkauPE", Hours(_days("0-6 11:00-22:00")), url="https://www.wurstundmoritz.com/"),
     Fixed("Spoon Hardturm", "asia", "Thai", "ChIJfeIrE5wLkEcRmw2Y_GBO3Zs", Hours(_days("0-4 11:00-14:00")),
           url="https://www.spoonthaikitchen.ch/hardturm"),
@@ -184,10 +189,14 @@ FIXED = [
     Fixed("Tacos Plaza", "mexiko", "Tacos, Burritos", "",
           Hours({**_days("0-3 11:00-21:15"), **_days("4-5 11:00-22:15"), **_days("6-6 11:00-21:15")}),
           url="https://www.tacos-plaza-zuerich.ch/"),
-    Fixed("Kitchen Republic", "asia", "Fusion, Sushi", "ChIJD3RIGEAKkEcR5sp9CoR-nEo", Hours(_days("0-6 11:00-22:00")), url="https://www.kitchen-republic.ch/de/zuerich-west"),
+    Fixed("Kitchen Republic", "asia", "Fusion, Sushi", "ChIJD3RIGEAKkEcR5sp9CoR-nEo",
+          Hours(_days("0-6 11:00-22:00"), closed=[(date(2026, 12, 24), date(2026, 12, 25))]),   # 24./25.12. zu (Website)
+          url="https://www.kitchen-republic.ch/de/zuerich-west"),
     Fixed("Antonio", "italia", "Pizza", "ChIJzb62DEYKkEcR5rMrCOUTefE", Hours(_days("0-4 11:30-14:00")),
           url="https://www.pizzeria-antonio.ch/"),
-    Fixed("Ribelli", "italia", "im 25hours", "ChIJn1qbYEgKkEcR653mMljM7mE", Hours(_days("0-6 12:00-23:00")), url="https://25hours-hotels.com/en/restaurants-bars/zurich/ribelli"),
+    Fixed("Ribelli", "italia", "im 25hours", "ChIJn1qbYEgKkEcR653mMljM7mE",
+          # Lunch Mo–Fr «except public holidays» (25hours-hotels.com): Weihnachten und Neujahr ohne Mittag
+          Hours(_days("0-6 12:00-23:00"), closed=[(date(2026, 12, 25), date(2026, 12, 25)), (date(2027, 1, 1), date(2027, 1, 1))]), url="https://25hours-hotels.com/en/restaurants-bars/zurich/ribelli"),
     Fixed("anne.", "meze", "türkische Mezze", "ChIJJ8vkfLALkEcRUinUWkZR7K4", Hours(_days("0-4 11:30-13:30")),
           url="http://www.anne-kueche.ch/"),  # leitet auf instagram.com/anne.kueche weiter
     Fixed("Gyoza Yokocho", "viadukt", "Gyoza, japanische Bowls", "ChIJvS9h_SILkEcRfmSZCS6ofNU", Hours(_days("0-5 11:00-19:30")), url="https://im-viadukt.ch/bogen/gyoza-yokocho"),
