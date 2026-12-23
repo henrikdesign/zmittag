@@ -243,7 +243,3 @@ a{color:inherit}
 /* Gruppenköpfe: Titel und Anzahl in festen Breiten, damit Zahlen und Legenden-Symbole untereinander stehen */
 .grp h3{min-width:7.2em}.grp>span:not(.keys){min-width:2.2ch;font-variant-numeric:tabular-nums}
 @media(min-width:768px){.grp .keys{flex:1 1 0;min-width:0;row-gap:4px}}  /* Legende bleibt in ihrer Spalte und bricht dort um */
-/* Grosse pinke Pille auf der Karte (Wunsch 23.12.2026) – klickt nicht, Karte bleibt bedienbar */
-.mama-pill{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg);z-index:6;pointer-events:none;
-  background:#ff3fa4;color:#fff;font-weight:700;font-size:clamp(22px,4.2vw,44px);letter-spacing:.01em;white-space:nowrap;
-  padding:.45em 1.1em;border-radius:999px;box-shadow:0 10px 30px rgba(255,63,164,.45)}
